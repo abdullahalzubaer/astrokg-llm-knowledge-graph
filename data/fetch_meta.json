@@ -1,0 +1,20 @@
+{
+  "fetched": "2026-11-25",
+  "api": "https://inspirehep.net/api/literature",
+  "query": "collaboration:\"{collab}\" and de > 2015",
+  "per_experiment": {
+    "IceCube": 105,
+    "KM3NeT": 105,
+    "ANTARES": 105,
+    "H.E.S.S.": 105,
+    "MAGIC": 105,
+    "VERITAS": 105,
+    "HAWC": 105,
+    "LHAASO": 105,
+    "Pierre Auger": 105,
+    "Fermi-LAT": 105
+  },
+  "n_test": 250,
+  "n_train": 800,
+  "rules": "abstract >= 50 words; labelled with the queried experiment; seed 42"
+}

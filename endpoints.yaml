@@ -1,0 +1,16 @@
+# LLM routing: every model used must be listed here (keys in .env, never committed).
+# endpoints: name -> base_url (OpenAI-compatible), token_env (env var with the API key)
+# models:    model key used in code and logs -> endpoint, model_id sent to the API (if different)
+
+endpoints:
+  nhr_fau:
+    base_url: "https://hub.nhr.fau.de/api/llmgw/v1"
+    token_env: "nhr_fau_api"
+  innkube:
+    base_url: "https://llms.innkube.fim.uni-passau.de"
+    token_env: "innkube_api"
+  openrouter:   # paid: only with approval
+    base_url: "https://openrouter.ai/api/v1"
+    token_env: "openrouter_api"
+
+models: {}    # filled in at step 2

@@ -1,0 +1,65 @@
+# Controlled vocabulary: one canonical name per experiment (hand-made, see docs/basics.md).
+#   collaboration: search term for INSPIRE (step 1)
+#   inspire_names: how INSPIRE labels the experiment (field accelerator_experiments; compared in upper case)
+#   aliases:       names that may appear in an abstract (step 2 maps LLM output onto the canonical name)
+#   messengers:    what the experiment detects
+
+IceCube:
+  collaboration: "IceCube"
+  inspire_names: ["ICECUBE"]
+  aliases: ["IceCube", "IceCube Neutrino Observatory", "IceCube-DeepCore", "DeepCore"]
+  messengers: [neutrino]
+
+KM3NeT:
+  collaboration: "KM3NeT"
+  inspire_names: ["KM3NET"]
+  aliases: ["KM3NeT", "KM3NeT/ARCA", "KM3NeT/ORCA", "ARCA", "ORCA"]
+  messengers: [neutrino]
+
+ANTARES:
+  collaboration: "ANTARES"
+  inspire_names: ["ANTARES"]
+  aliases: ["ANTARES"]
+  messengers: [neutrino]
+
+H.E.S.S.:
+  collaboration: "H.E.S.S."
+  inspire_names: ["HESS"]
+  aliases: ["H.E.S.S.", "HESS", "High Energy Stereoscopic System"]
+  messengers: [gamma ray]
+
+MAGIC:
+  collaboration: "MAGIC"
+  inspire_names: ["MAGIC"]
+  aliases: ["MAGIC", "MAGIC telescopes"]
+  messengers: [gamma ray]
+
+VERITAS:
+  collaboration: "VERITAS"
+  inspire_names: ["VERITAS"]
+  aliases: ["VERITAS"]
+  messengers: [gamma ray]
+
+HAWC:
+  collaboration: "HAWC"
+  inspire_names: ["HAWC"]
+  aliases: ["HAWC", "High-Altitude Water Cherenkov Observatory"]
+  messengers: [gamma ray]
+
+LHAASO:
+  collaboration: "LHAASO"
+  inspire_names: ["LHAASO"]
+  aliases: ["LHAASO", "LHAASO-KM2A", "LHAASO-WCDA", "KM2A", "WCDA", "Large High Altitude Air Shower Observatory"]
+  messengers: [gamma ray, cosmic ray]
+
+Pierre Auger:
+  collaboration: "Pierre Auger"
+  inspire_names: ["AUGER"]
+  aliases: ["Pierre Auger Observatory", "Auger Observatory", "Auger"]
+  messengers: [cosmic ray]
+
+Fermi-LAT:
+  collaboration: "Fermi-LAT"
+  inspire_names: ["FERMI-LAT"]
+  aliases: ["Fermi-LAT", "Fermi LAT", "Large Area Telescope"]
+  messengers: [gamma ray]
