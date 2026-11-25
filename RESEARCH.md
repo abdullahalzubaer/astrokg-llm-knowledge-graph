@@ -47,6 +47,7 @@ Controlled vocabulary: each experiment and messenger has one canonical name plus
 | 5 | Benchmark 3–4 LLMs on Q1 and Q2; bootstrap CIs; error analysis | deep |
 | 6 | QLoRA (PEFT, TRL) on Qwen2.5-1.5B with silver labels (optional) | simple |
 | 7 | README with results and limitations; GitHub | simple |
+| 8 | Public demo (optional): Streamlit on HF Spaces, Neo4j AuraDB Free; separate LLM key with spending cap (never the university keys), read-only DB user + query timeout, keys as platform secrets | simple |
 
 ## Limitations (known so far)
 

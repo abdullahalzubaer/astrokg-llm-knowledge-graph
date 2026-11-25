@@ -14,6 +14,7 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 | 5 | Benchmark (Q1, Q2) | open |
 | 6 | QLoRA fine-tuning (optional) | open |
 | 7 | README results, GitHub | open |
+| 8 | Public demo: Streamlit on HF Spaces + Neo4j AuraDB Free (optional) | open |
 
 ## Findings
 
@@ -31,6 +32,8 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-25
+
+- **22:00** **Step 8 planned** — optional public demo after step 5; capped paid key, read-only queries.
 
 - **21:30** **Step 1 done: 1,050 INSPIRE papers** — `scripts/01_fetch_inspire.py` (cached raw pages in `data/raw/`),
   controlled vocabulary `vocab/experiments.yaml` (INSPIRE spells names differently, e.g. KM3Net / KM3NeT), 1 test.
