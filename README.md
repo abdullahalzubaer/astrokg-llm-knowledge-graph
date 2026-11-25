@@ -10,6 +10,7 @@ natural-language-to-Cypher querying, and a benchmark of several LLMs (plus a QLo
 | `PROGRESS.md` | steps done / open, decisions, latest log (**read first**) |
 | `RESEARCH.md` | questions, data, graph schema, plan per step |
 | `AGENTS.md` | rules for working in this repo (people and coding agents) |
+| `docs/step1_data.md` | step 1: how the papers were fetched, data format |
 | `docs/basics.md` | astroparticle physics in simple words (Q&A) |
 | `docs/log.md` | older log entries |
 
