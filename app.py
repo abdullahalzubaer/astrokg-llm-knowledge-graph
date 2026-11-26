@@ -87,8 +87,9 @@ def latex_text(text: str) -> str:
 
 @st.cache_data
 def raw_files() -> tuple[dict, dict]:
-    """Abstracts (data/papers.jsonl) and the LLM's raw answers (step 2 run), if present; {} otherwise."""
-    papers_file = ROOT / "data" / "papers.jsonl"
+    """The republishable abstracts (CC0: arXiv, CERN; scripts/06_public_abstracts.py) and the LLM's raw answers
+    (step 2 run), if present; {} otherwise. Only CC0 abstracts, also locally: the page shows what the public one does."""
+    papers_file = ROOT / "data" / "public" / "abstracts_cc0.jsonl"
     run_file = ROOT / "runs" / "extract" / "extract_v1" / "Qwen__Qwen3.6-35B-A3B-FP8.jsonl"
     papers = {p["inspire_id"]: p for p in map(json.loads, papers_file.read_text().splitlines())} \
         if papers_file.exists() else {}
@@ -249,9 +250,13 @@ def paper_page():
 
     st.markdown(f"**{latex_text(str(g.value(paper, DCTERMS.title)))}** ({g.value(paper, DCTERMS.date)}) · "
                 f"[INSPIRE]({paper})")
-    if pid in papers:
-        with st.expander("Abstract", expanded=True):
+    with st.expander("Abstract", expanded=True):
+        if pid in papers:
             st.markdown(latex_text(papers[pid]["abstract"]))
+            st.caption(f"Source: {papers[pid]['abstract_source']}, via INSPIRE-HEP (CC0).")
+        else:
+            st.caption(f"Not shown: this abstract does not come from arXiv or CERN, and INSPIRE's terms allow "
+                       f"republishing only those. [Read it on INSPIRE]({paper}).")
 
     st.subheader("Experiments: LLM vs INSPIRE")
     st.caption("What the LLM read from the abstract (does the paper analyse an experiment's data, or only name it?) "

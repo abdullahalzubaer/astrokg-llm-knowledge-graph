@@ -43,7 +43,8 @@ step 5 (optional): QLoRA small model trained on the best model's extraction
 ## Layout
 
 ```
-data/        papers.jsonl (1,050 INSPIRE papers), raw API pages; built by step 1, never edited by hand
+data/        papers.jsonl (1,050 INSPIRE papers), raw API pages; built by step 1, never edited by hand, not in git
+             public/abstracts_cc0.jsonl: the 588 abstracts INSPIRE allows to republish (arXiv source)
 vocab/       controlled vocabulary of experiments (hand-made)
 graph/       astrokg.ttl (the RDF graph) and the SIMBAD cache; built by step 3
 questions/   q2_v1.yaml: the 30 frozen test questions with correct SPARQL (step 4b)

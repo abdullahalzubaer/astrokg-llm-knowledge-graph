@@ -16,7 +16,7 @@ shows what steps 1–4 built and measured.
 | `src/astrokg/sparql.py` | question → query → check → answer, unchanged from step 4 ([D2](#d2)) |
 | `src/astrokg/view.py` (pyvis) | the pictures; shared with `scripts/visualize.py` |
 | `graph/astrokg.ttl`, `results/*.csv` | the graph and the benchmark numbers, read when the page loads ([D8](#d8)) |
-| `data/papers.jsonl`, step 2 run | abstracts and the LLM's raw answers for the Paper inspector ([W2](#w2)) |
+| `data/public/abstracts_cc0.jsonl`, step 2 run | the republishable abstracts and the LLM's raw answers for the Paper inspector ([W2](#w2)) |
 
 ## Pages
 
@@ -74,8 +74,10 @@ questions; with a new event loop per question they belonged to a closed loop and
 <a id="w1"></a>**W1. "Papers behind the answer" is a rule of thumb.** Exact for questions like "experiments with papers
 on the Crab"; approximate for others (counts, vocabulary questions).
 
-<a id="w2"></a>**W2. Abstracts and raw answers are not in git.** Without them the Paper inspector shows only what the
-graph holds (no abstract, no raw JSON).
+<a id="w2"></a>**W2. Only 588 of 1,050 abstracts are shown.** INSPIRE's terms allow republishing abstracts from
+arXiv and CERN only (step 1, D12); for the others the page links to INSPIRE. The app uses only these also locally, so
+it shows what the public version will. The LLM's raw answers (`runs/`) are not in git yet: without them the
+inspector has no raw JSON.
 
 <a id="w3"></a>**W3. The LLM can answer the same question differently.** E.g. gemma once read "papers on" as any link
 to an experiment. The query is shown, so this is visible, not hidden.
@@ -89,7 +91,7 @@ to an experiment. The query is shown, so this is visible, not hidden.
 | Topic | Plan |
 |---|---|
 | Hosting | Hugging Face Spaces (free, Streamlit supported), built from the GitHub repo |
-| Files | the graph, `results/`, the prompt; abstracts only if INSPIRE's terms allow (CC0 metadata, to check) |
+| Files | the graph, `results/`, the prompt, the 588 CC0 abstracts (step 1, D12) |
 | LLM key | a separate key with a spending cap, stored as a platform secret; never the university keys |
 | Model | one model, chosen by Q2 score and price |
 | Cost guard | answers cached (same question, same model → no new call); a question limit per visitor |

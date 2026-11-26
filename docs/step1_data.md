@@ -62,7 +62,7 @@ one paper:
 "metadata": {
   "control_number": 3226579,                               → inspire_id
   "titles":    [{"source": "arXiv", "title": "Measurement of the Neutrino Spectrum ..."}],
-  "abstracts": [{"source": "arXiv", "value": "We present the first measurement ..."}],
+  "abstracts": [{"source": "arXiv", "value": "We present the first measurement ..."}],  → abstract, abstract_source
   "earliest_date": "2026-11-09",                           → year
   "document_type": ["article"],
   "accelerator_experiments": [{"legacy_name": "ICECUBE"}], → gold_experiments (after name mapping)
@@ -81,6 +81,7 @@ One request = 100 papers. Every experiment needed 2 pages (not all of the first 
 {"inspire_id": 2945034,
  "title": "Prospects for sub-GeV astrophysical neutrino detection with IceCube",
  "abstract": "The IceCube Neutrino Observatory is currently the largest ...",
+ "abstract_source": "arXiv",
  "year": 2025, "document_type": "conference paper", "arxiv_id": "2507.08569",
  "gold_experiments": ["IceCube"], "inspire_experiments": ["ICECUBE"],
  "collaborations": ["IceCube"], "keywords": [],
@@ -91,6 +92,7 @@ One request = 100 papers. Every experiment needed 2 pages (not all of the first 
 |---|---|
 | `inspire_id` | the paper's number on INSPIRE (inspirehep.net/literature/2945034) |
 | `title`, `abstract`, `year` | the text the LLM will read; the arXiv version of the abstract if there is one |
+| `abstract_source` | where the abstract comes from (arXiv, SISSA, IOP, ...): decides if it may be republished ([D12](#d12)) |
 | `document_type` | `article` (journal) or `conference paper` |
 | `gold_experiments` | **the correct answer**: INSPIRE's labels, official names, only our 10 experiments ([W3](#w3)) |
 | `inspire_experiments` | INSPIRE's labels as they are (can include others, e.g. `CTAO`, `LIGO`) |
@@ -167,6 +169,12 @@ H.E.S.S.:                                   # official name
   aliases: ["H.E.S.S.", "HESS", "High Energy Stereoscopic System"]   # names in abstracts  (step 2)    
   messengers: [gamma ray]                   # what it detects: graph edge     (step 3)
 ```
+
+<a id="d12"></a>**D12. Which abstracts may be republished.** INSPIRE's metadata is CC0 (public domain), but abstracts
+only "if abstracts.source is 'arXiv' or 'CERN'" (terms of use, point 5). So `abstract_source` is kept: 588 of the
+1,050 abstracts are from arXiv. All are used to build the graph; only these 588 are republished
+(`scripts/06_public_abstracts.py` → `data/public/abstracts_cc0.jsonl`). `data/papers.jsonl` stays out of git and
+is rebuilt by this script from `data/raw/`.
 
 ## Weaknesses
 

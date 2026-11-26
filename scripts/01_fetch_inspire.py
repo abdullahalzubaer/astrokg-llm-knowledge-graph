@@ -57,11 +57,12 @@ def fetch_page(client: httpx.Client, experiment: str, collab: str, page: int, re
     return resp.json()
 
 
-def pick_abstract(meta: dict) -> str:
-    """Prefer the arXiv abstract; otherwise take the first one. Collapse whitespace."""
+def pick_abstract(meta: dict) -> tuple[str, str | None]:
+    """Prefer the arXiv abstract; otherwise take the first one. Collapse whitespace. Returns (text, source): the
+    source decides whether the abstract may be republished (INSPIRE terms: CC0 only for arXiv and CERN, D12)."""
     abstracts = meta.get("abstracts", [])
     chosen = next((a for a in abstracts if a.get("source") == "arXiv"), abstracts[0] if abstracts else {})
-    return " ".join(chosen.get("value", "").split())
+    return " ".join(chosen.get("value", "").split()), chosen.get("source")
 
 
 def to_paper(meta: dict, experiments: dict) -> dict:
@@ -69,10 +70,12 @@ def to_paper(meta: dict, experiments: dict) -> dict:
     inspire_exps = sorted({e.get("legacy_name", "") for e in meta.get("accelerator_experiments", [])} - {""})
     gold = sorted({c for c in (canonical_from_inspire(n, experiments) for n in inspire_exps) if c})
     arxiv = meta.get("arxiv_eprints", [])
+    abstract, abstract_source = pick_abstract(meta)
     return {
         "inspire_id": meta["control_number"],
         "title": meta["titles"][0]["title"],
-        "abstract": pick_abstract(meta),
+        "abstract": abstract,
+        "abstract_source": abstract_source,            # arXiv, SISSA, IOP, ... (D12)
         "year": int(meta["earliest_date"][:4]) if meta.get("earliest_date") else None,
         "document_type": (meta.get("document_type") or [None])[0],
         "arxiv_id": arxiv[0]["value"] if arxiv else None,
@@ -121,8 +124,11 @@ def main() -> None:
     with open(ROOT / "data" / "papers.jsonl", "w") as f:
         for paper in papers:
             f.write(json.dumps(paper, ensure_ascii=False) + "\n")
+    old = ROOT / "data" / "fetch_meta.json"
+    fetched = (json.loads(old.read_text())["fetched"] if old.exists() and not args.refresh
+               else date.today().isoformat())                 # a rebuild from data/raw/ keeps the fetch date
     meta = {
-        "fetched": date.today().isoformat(), "api": API, "query": QUERY, "per_experiment": counts,
+        "fetched": fetched, "api": API, "query": QUERY, "per_experiment": counts,
         "n_test": sum(p["split"] == "test" for p in papers), "n_train": sum(p["split"] == "train" for p in papers),
         "rules": f"abstract >= {MIN_ABSTRACT_WORDS} words; labelled with the queried experiment; seed {SEED}",
     }

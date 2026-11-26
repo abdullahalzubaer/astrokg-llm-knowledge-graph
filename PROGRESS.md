@@ -28,7 +28,7 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 
 ## Decisions waiting on you
 
-1. Before GitHub: commit the abstracts to the repo, or only the fetch script?
+None.
 
 ## Log (latest; older entries in `docs/log.md`)
 
@@ -36,6 +36,9 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-26
 
+- **Abstracts: which may be published** — INSPIRE's terms: metadata CC0, abstracts only from arXiv/CERN. Step 1
+  now records `abstract_source` (rebuild from cache identical otherwise); `scripts/06_public_abstracts.py` writes
+  the 588 CC0 abstracts to `data/public/` (committed); `papers.jsonl` stays out of git. App shows only these.
 - **Demo doc** — `docs/step7_demo.md` (pages, D1–D10, W1–W4, public deployment plan, interview); app committed.
 - **Demo app, local** — `app.py` (Streamlit): tab Ask (question → query → answer, papers behind the answer,
   their picture), tab Explore (one source or experiment), tab How it works. Drawing code shared with
