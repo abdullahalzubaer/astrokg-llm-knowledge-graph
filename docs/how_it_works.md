@@ -3,7 +3,7 @@
 # How it works (start here)
 
 The whole project end to end: what each step does, one paper followed through all steps, what is hand-made vs
-automatic. Steps 3–5 are not built yet (marked *planned*).
+automatic. Steps 4–5 are not built yet (marked *planned*).
 
 **In one sentence:** LLMs read physics abstracts and fill a knowledge graph; people ask the graph questions in plain
 language, an LLM turns them into database queries; every LLM step is measured against INSPIRE's labels.
@@ -15,7 +15,7 @@ language, an LLM turns them into database queries; every LLM step is measured ag
 | 1 | INSPIRE API | search per experiment → 1,050 papers: title, abstract and INSPIRE's experiment label (= **the correct answer**) | done |
 | 2a | **LLM** | title + abstract → JSON: experiments used / mentioned, messengers, sources; the vocabulary fixes spelling ("Fermi Large Area Telescope (LAT)" → Fermi-LAT) | done |
 | 2b | script | LLM answer vs INSPIRE label → precision / recall / F1 per model, and a text search (Ctrl+F, no LLM) as baseline → choose the best model | done |
-| 3 | script (rdflib) | best model's answers for all papers → RDF knowledge graph: facts as triples (Paper, Experiment, Messenger, Source); vocabulary as SKOS | planned |
+| 3 | script (rdflib) | best model's answers for all papers → RDF knowledge graph: facts as triples (Paper, Experiment, Messenger, Source); vocabulary as SKOS | done |
 | 4a | **LLM** | question in plain language + graph schema → SPARQL query → run on the graph → answer | planned |
 | 4b | script | LLM's answer vs the answer of a hand-written correct query (~25 questions) | planned |
 | 5 | small LLM | QLoRA fine-tune of a 1.5B model on the step 2 answers; scored like 2b | optional |
@@ -42,7 +42,7 @@ Step 2a  LLM (Claude Sonnet 5.5) answers:
           "messengers": ["gamma ray"], "sources": ["Crab Nebula"]}
 Step 2b  MAGIC = INSPIRE's label → correct (Gammapy is software; ignored, not one of our 10)
 
-Step 3   in the graph (planned), as triples: subject  predicate  object
+Step 3   in the graph, as triples: subject  predicate  object
          paper:2635561  ak:usesDataFrom  exp:MAGIC
          paper:2635561  ak:studies       src:M_1              SIMBAD's ID for "Crab Nebula"
          exp:MAGIC      ak:detects       msg:gamma_ray        from the vocabulary
@@ -64,5 +64,5 @@ Step 4b  same answer as the hand-written query? → correct
 | Hand-made | the 10 experiments, their other names and messengers | `vocab/experiments.yaml` |
 | Hand-made | what the LLM must return, and its instructions | `src/astrokg/schema.py`, `prompts/extract_v1.md` |
 | Hand-made (planned) | graph schema; ~25 questions with correct SPARQL for step 4 | `RESEARCH.md`; step 4 files |
-| Code (no AI) | fetch papers, fix spelling, score, build the graph (source names via SIMBAD) | `scripts/01_fetch_inspire.py`, `src/astrokg/vocab.py`, `scripts/02b_score_extraction.py` |
+| Code (no AI) | fetch papers, fix spelling, score, build the graph (source names via SIMBAD) | `scripts/01_fetch_inspire.py`, `src/astrokg/vocab.py`, `scripts/02b_score_extraction.py`, `scripts/03_build_graph.py` |
 | LLM | read abstracts (2a); write SPARQL (4a, planned) | `scripts/02_extract.py`, models in `endpoints.yaml` |

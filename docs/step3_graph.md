@@ -1,9 +1,9 @@
 [README](../README.md) · ← [Step 2: extraction + benchmark](step2_extraction.md) · Step 4: questions → SPARQL (not written yet) →
 
-# Step 3: RDF knowledge graph (planned)
+# Step 3: RDF knowledge graph
 
 **Goal:** put the best model's answers for all 1,050 papers into one RDF graph, so facts from different papers
-connect and can be asked with SPARQL (step 4). Not built yet: this doc is the plan.
+connect and can be asked with SPARQL (step 4). Counts: printed by the script; results in the report.
 
 `[Dn]` = design decision, `[Wn]` = weakness; all at the end.
 
@@ -15,7 +15,7 @@ connect and can be asked with SPARQL (step 4). Not built yet: this doc is the pl
 | `runs/extract/extract_v1/Qwen__Qwen3.6-35B-A3B-FP8.jsonl` | input: Qwen3.6's answers for all papers ([D2](#d2)) |
 | `vocab/experiments.yaml` | experiments, their other names and messengers → SKOS ([D4](#d4)) |
 | SIMBAD name resolver (CDS Strasbourg; public, no key) | one ID per sky object: "Crab", "Crab Nebula", "M1" → M 1 ([D7](#d7)) |
-| `scripts/03_build_graph.py` | the whole step, one script (to write) |
+| `scripts/03_build_graph.py` | the whole step, one script; output `graph/astrokg.ttl` (no API keys, free) |
 
 ## RDF in two lines
 
@@ -27,7 +27,7 @@ graph is the set of all triples; two facts about the same URI are connected auto
 ```
 add the vocabulary as SKOS: one URI per experiment and messenger, names, ak:detects      [D4]
 for each of the 1,050 papers:                                                           [D2]
-  <paper> is an ak:Paper; title; date                                                   [D3]
+  <paper> is an ak:Paper; title; year                                                   [D3]
   <paper> ak:inspireLabel <experiment>          INSPIRE's label, for comparison only     [D6]
   LLM call failed? → nothing more for this paper                                         [W3]
   uses_data_from → map onto the vocabulary, drop names outside our 10 → <paper> ak:usesDataFrom <experiment>  [D5]
@@ -100,7 +100,8 @@ The graph can then show where LLM and INSPIRE disagree.
 <a id="d7"></a>**D7. Source names via SIMBAD.** SIMBAD (CDS Strasbourg) is the astronomers' public catalog of sky
 objects; it maps every name of an object to one ID: "Crab", "Crab Nebula", "M1" → M 1, while "Crab pulsar" is
 correctly a different object. Domain knowledge we lack, from an external source, not built from our outputs. One
-lookup per distinct name, saved to `graph/simbad_cache.json` so a rerun gives the same graph. Names SIMBAD does
+lookup per distinct name, saved to `graph/simbad_cache.json` so a rerun gives the same graph. The node is named
+after SIMBAD's main ID (`M   1` → `src:M_1`), labelled with the spelling the LLM used most. Names SIMBAD does
 not know stay as written, case ignored ([W1](#w1)).
 
 <a id="d8"></a>**D8. The LLM's per-paper messengers are not stored.** A paper's messenger follows from its
@@ -111,12 +112,14 @@ file instead of a database.
 
 ## Weaknesses
 
-<a id="w1"></a>**W1. Not every source resolves.** Classes ("blazars") and nicknames ("BOAT GRB" = GRB 221009A) are not
-SIMBAD names; they stay as written, so some objects can still appear twice.
+<a id="w1"></a>**W1. Not every source resolves, and a few resolve wrongly.** Classes ("blazars", "blazar") and nicknames
+("BOAT GRB" = GRB 221009A) are not SIMBAD names; they stay as written, so some still appear twice. A hand check of
+all resolved names found 3 wrong: "BL Lacs" (a class) → the single object BL Lac; "Sculptor galaxy" (NGC 253) →
+the Sculptor dwarf galaxy; "Sgr A" (a cloud complex) → Sgr A\* (11/2026).
 
 <a id="w2"></a>**W2. The facts are machine-made.** The graph is exactly as good as the extraction measured in step 2.
 
-<a id="w3"></a>**W3. Failed calls.** 3 papers have no LLM answer (time-outs): only title, date and INSPIRE label.
+<a id="w3"></a>**W3. Failed calls.** 4 papers have no LLM answer (time-outs): only title, year and INSPIRE label.
 
 <a id="w4"></a>**W4. Placeholder namespace.** Our URIs (`example.org`) do not resolve; a real project would use a
 permanent address (e.g. w3id.org) and reuse existing vocabularies where they exist, instead of its own predicates.

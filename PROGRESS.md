@@ -9,7 +9,7 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 | 0 | Repo structure, docs | done |
 | 1 | Fetch INSPIRE-HEP papers | done |
 | 2 | LLM extraction (2a) + benchmark Q1 (2b) | done: 8 models × 250 test, Q1 scored, Qwen3.6 chosen; Qwen3.6 × 800 train: 797 valid, 3 time-outs |
-| 3 | RDF knowledge graph (rdflib, SKOS vocabulary) | open |
+| 3 | RDF knowledge graph (rdflib, SKOS vocabulary) | done: `graph/astrokg.ttl`, 1,050 papers, 9,441 triples |
 | 4 | NL → SPARQL (4a) + benchmark Q2 (4b) | open |
 | 5 | QLoRA fine-tuning (optional) | open |
 | 6 | README results, GitHub | open |
@@ -33,6 +33,9 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-26
 
+- **Step 3 built** — `scripts/03_build_graph.py` → `graph/astrokg.ttl` (9,441 triples). SIMBAD resolved 302 of
+  852 source names (cache `graph/simbad_cache.json`); hand check: 3 wrong (W1). Crab, Crab Nebula, Crab nebula →
+  one node `src:M_1`; 4 papers without LLM answer (W3).
 - **Graph: RDF instead of Neo4j** — the posting asks for FAIR, controlled vocabularies, semantic enrichment →
   RDF + SKOS + SPARQL (rdflib, no server, no Docker). Step 4 becomes NL → SPARQL. Schema in `RESEARCH.md`.
   Step 3 plan in `docs/step3_graph.md`: only our 10 experiments (D5); source names via SIMBAD (D7).

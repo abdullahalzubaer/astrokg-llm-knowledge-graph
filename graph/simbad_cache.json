@@ -1,0 +1,2062 @@
+{
+ "$\u03b3 Cassiopeiae": null,
+ "$\u03b3\u00b2 Velorum": null,
+ "$\u03b7 Carinae": null,
+ "1A 0535+262": {
+  "main_id": "HD 245770",
+  "oid": "822463",
+  "otype": "HXB"
+ },
+ "1ES 0229+200": {
+  "main_id": "RX J0232.8+2017",
+  "oid": "1486078",
+  "otype": "BLL"
+ },
+ "1ES 0647+250": {
+  "main_id": "RX J0650.7+2502",
+  "oid": "919955",
+  "otype": "BLL"
+ },
+ "1ES 1028+511": {
+  "main_id": "RX J1031.3+5053",
+  "oid": "4495056",
+  "otype": "BLL"
+ },
+ "1ES 1118+424": {
+  "main_id": "RX J1120.7+4212",
+  "oid": "1797924",
+  "otype": "BLL"
+ },
+ "1ES 1215+303": {
+  "main_id": "RX J1217.8+3007",
+  "oid": "1907606",
+  "otype": "BLL"
+ },
+ "1ES 1218+304": {
+  "main_id": "PG 1218+304",
+  "oid": "1906457",
+  "otype": "BLL"
+ },
+ "1ES 1959+650": {
+  "main_id": "QSO B1959+650",
+  "oid": "263773",
+  "otype": "BLL"
+ },
+ "1ES 2344+514": {
+  "main_id": "QSO B2344+514",
+  "oid": "44104",
+  "otype": "BLL"
+ },
+ "1ES2344+514": {
+  "main_id": "QSO B2344+514",
+  "oid": "44104",
+  "otype": "BLL"
+ },
+ "1LHAASO J0007+7303u": null,
+ "1LHAASO J0056+6346u": null,
+ "1LHAASO J1219+2915": null,
+ "1LHAASO J1740+0948u": null,
+ "1LHAASO J1831-1007u*": null,
+ "1LHAASO J1852+0050u": null,
+ "1LHAASO J1857+0203u": null,
+ "1LHAASO J2027+3657": null,
+ "1RXS0812.0+0237": null,
+ "2HWC J2019+367": {
+  "main_id": "2HWC J2019+367",
+  "oid": "12493048",
+  "otype": "gam"
+ },
+ "30 Dor C": {
+  "main_id": "NAME 30 Dor C",
+  "oid": "3775608",
+  "otype": "Rad"
+ },
+ "3C 264": {
+  "main_id": "NGC  3862",
+  "oid": "1845130",
+  "otype": "Sy2"
+ },
+ "3C 279": {
+  "main_id": "3C 279",
+  "oid": "1999444",
+  "otype": "Bla"
+ },
+ "3C 84": {
+  "main_id": "NGC  1275",
+  "oid": "88947",
+  "otype": "Bla"
+ },
+ "3FGL J0318.1+0252": {
+  "main_id": "PSR J0318+0253",
+  "oid": "13871005",
+  "otype": "Psr"
+ },
+ "3HWC J1857+027": {
+  "main_id": "4FGL J1857.7+0246e",
+  "oid": "17624482",
+  "otype": "Psr"
+ },
+ "3HWC J1908+063": {
+  "main_id": "ARGO J1907+0627",
+  "oid": "16631082",
+  "otype": "gam"
+ },
+ "3HWC J1928+178": {
+  "main_id": "2HWC J1928+177",
+  "oid": "17624490",
+  "otype": "gam"
+ },
+ "3HWC J1930+188": {
+  "main_id": "SNR G054.1+00.3",
+  "oid": "17624491",
+  "otype": "SNR"
+ },
+ "3HWC J2031+415": {
+  "main_id": "TeV J2032+4130",
+  "oid": "16631085",
+  "otype": "gam"
+ },
+ "4C+01.02": {
+  "main_id": "4C 01.02",
+  "oid": "1392244",
+  "otype": "Bla"
+ },
+ "4C+06.41": {
+  "main_id": "4C 06.41",
+  "oid": "1750953",
+  "otype": "BLL"
+ },
+ "4FGL J0248.0+2232": {
+  "main_id": "1RXS J024800.1+223136",
+  "oid": "16018876",
+  "otype": "BL?"
+ },
+ "4FGL J0658.6+0636": {
+  "main_id": "NVSS J065844+063711",
+  "oid": "9617875",
+  "otype": "BLL"
+ },
+ "4FGL J1745.6-2859": {
+  "main_id": "NAME Sgr A East",
+  "oid": "2417552",
+  "otype": "SNR"
+ },
+ "4FGL J1958+2846": null,
+ "4FGL point sources": null,
+ "AGN": null,
+ "AGN flares": null,
+ "AGN of other types": null,
+ "AGN-type counterparts": null,
+ "AGNs": null,
+ "AT 2021uqv": {
+  "main_id": "AT 2021uqv",
+  "oid": "23378497",
+  "otype": "ev "
+ },
+ "AT2019aalc": {
+  "main_id": "Z  49-155",
+  "oid": "2679043",
+  "otype": "Sy1"
+ },
+ "AT2019dfr": null,
+ "AT2019dsg": {
+  "main_id": "2MASX J20570298+1412165",
+  "oid": "11122223",
+  "otype": "G  "
+ },
+ "AT2019fdr": {
+  "main_id": "SN 2019fdr",
+  "oid": "13699115",
+  "otype": "SN*"
+ },
+ "AT2019krl": {
+  "main_id": "AT 2019krl",
+  "oid": "13699081",
+  "otype": "SN?"
+ },
+ "AT2021afpi": {
+  "main_id": "SDSS J030227.29+191754.7",
+  "oid": "17929330",
+  "otype": "No*"
+ },
+ "Active Galactic Nuclei": null,
+ "Active Galactic Nuclei (AGN)": null,
+ "Active Galaxies": null,
+ "Andromeda galaxy": {
+  "main_id": "M  31",
+  "oid": "1575544",
+  "otype": "AGN"
+ },
+ "Arches cluster": {
+  "main_id": "NAME Arches Cluster",
+  "oid": "2415993",
+  "otype": "Cl*"
+ },
+ "B stars": null,
+ "B2 0912+29": {
+  "main_id": "Ton  397",
+  "oid": "1615046",
+  "otype": "BLL"
+ },
+ "B2 1420+32": {
+  "main_id": "6C 142016+323628",
+  "oid": "4130643",
+  "otype": "Bla"
+ },
+ "B2 1811+31": {
+  "main_id": "7C 181142.79+314318.00",
+  "oid": "2841224",
+  "otype": "BLL"
+ },
+ "B2 2234+28A": {
+  "main_id": "QSO B2232+282",
+  "oid": "1499494",
+  "otype": "BLL"
+ },
+ "BCUs": null,
+ "BL Lac": {
+  "main_id": "NAME BL Lac",
+  "oid": "3256",
+  "otype": "BLL"
+ },
+ "BL Lac blazar": null,
+ "BL Lac object": null,
+ "BL Lac objects": null,
+ "BL Lac type object": null,
+ "BL Lac type objects": null,
+ "BL Lac-type objects": null,
+ "BL Lacertae": {
+  "main_id": "NAME BL Lac",
+  "oid": "3256",
+  "otype": "BLL"
+ },
+ "BL Lacertae objects": null,
+ "BL Lacs": {
+  "main_id": "NAME BL Lac",
+  "oid": "3256",
+  "otype": "BLL"
+ },
+ "BOAT GRB": null,
+ "Be stars": null,
+ "Bet CMa": {
+  "main_id": "* bet CMa",
+  "oid": "895236",
+  "otype": "bC*"
+ },
+ "Binary black hole merger events": null,
+ "Blazars": null,
+ "Blazars of Uncertain Type": null,
+ "Boomerang": null,
+ "Boomerang PWN": null,
+ "CALIPSO satellite": null,
+ "CMZ": null,
+ "CTA1": {
+  "main_id": "SNR G119.5+10.2",
+  "oid": "239672",
+  "otype": "SNR"
+ },
+ "CTA102": {
+  "main_id": "4C 11.69",
+  "oid": "1429941",
+  "otype": "Bla"
+ },
+ "CTB 109": {
+  "main_id": "SNR G109.1-01.0",
+  "oid": "123969",
+  "otype": "SNR"
+ },
+ "CTB 37A": {
+  "main_id": "SNR G348.5+00.1",
+  "oid": "2344632",
+  "otype": "SNR"
+ },
+ "CTB 87": {
+  "main_id": "SNR G074.9+01.2",
+  "oid": "2953847",
+  "otype": "SNR"
+ },
+ "CXOU J061705.3+222127": {
+  "main_id": "2XMM J061705.2+222129",
+  "oid": "870720",
+  "otype": "XB*"
+ },
+ "Cas A": {
+  "main_id": "NAME Cas A",
+  "oid": "127807",
+  "otype": "SNR"
+ },
+ "Cassiopeia A": {
+  "main_id": "NAME Cas A",
+  "oid": "127807",
+  "otype": "SNR"
+ },
+ "Cen A radio lobes": null,
+ "Centaurus A": {
+  "main_id": "NAME Centaurus A",
+  "oid": "3392496",
+  "otype": "BLL"
+ },
+ "Centaurus region": null,
+ "Central Molecular Zone": null,
+ "Chamaleon regions": null,
+ "Circinus galaxy": {
+  "main_id": "NAME Circinus Galaxy",
+  "oid": "3363220",
+  "otype": "Sy2"
+ },
+ "Coma": null,
+ "Coma Berenices": null,
+ "Compact Steep Spectrum radio source": null,
+ "Crab": {
+  "main_id": "M   1",
+  "oid": "795871",
+  "otype": "SNR"
+ },
+ "Crab Nebula": {
+  "main_id": "M   1",
+  "oid": "795871",
+  "otype": "SNR"
+ },
+ "Crab Pulsar": {
+  "main_id": "V* CM Tau",
+  "oid": "6339838",
+  "otype": "Psr"
+ },
+ "Crab nebula": {
+  "main_id": "M   1",
+  "oid": "795871",
+  "otype": "SNR"
+ },
+ "Crab pulsar": {
+  "main_id": "V* CM Tau",
+  "oid": "6339838",
+  "otype": "Psr"
+ },
+ "Crater II": null,
+ "Crater II Dwarf Galaxy": {
+  "main_id": "NAME Crater II Dwarf Galaxy",
+  "oid": "10605951",
+  "otype": "G  "
+ },
+ "Cyg X-1": {
+  "main_id": "HD 226868",
+  "oid": "2905066",
+  "otype": "HXB"
+ },
+ "Cyg X-3": {
+  "main_id": "V* V1521 Cyg",
+  "oid": "52987",
+  "otype": "HXB"
+ },
+ "Cygnus Cocoon": {
+  "main_id": "NAME Cyg X",
+  "oid": "54129",
+  "otype": "Cld"
+ },
+ "Cygnus Cocoon region": null,
+ "Cygnus OB2": {
+  "main_id": "Ass Cyg OB 2",
+  "oid": "56330",
+  "otype": "As*"
+ },
+ "Cygnus Superbubble": {
+  "main_id": "NAME Cyg Superbubble",
+  "oid": "2116251",
+  "otype": "PoC"
+ },
+ "Cygnus X": {
+  "main_id": "NAME Cyg X",
+  "oid": "54129",
+  "otype": "Cld"
+ },
+ "Cygnus X-1": {
+  "main_id": "HD 226868",
+  "oid": "2905066",
+  "otype": "HXB"
+ },
+ "Cygnus X-3": {
+  "main_id": "V* V1521 Cyg",
+  "oid": "52987",
+  "otype": "HXB"
+ },
+ "Cygnus cocoon": null,
+ "Cygnus region": {
+  "main_id": "NAME Cyg Complex",
+  "oid": "92396",
+  "otype": "reg"
+ },
+ "Cygnus star-forming region": null,
+ "Cygnus-X": null,
+ "DA 495": {
+  "main_id": "SNR G065.7+01.2",
+  "oid": "2848640",
+  "otype": "SNR"
+ },
+ "DA 495 region": null,
+ "Dark Neutral Medium": null,
+ "Diffuse Gamma-Ray Background": null,
+ "Draco": null,
+ "Dragonfly nebula": {
+  "main_id": "PSR J2021+3651",
+  "oid": "2956536",
+  "otype": "Psr"
+ },
+ "Dwarf Spheroidal galaxies": null,
+ "Dwarf spheroidal galaxies": null,
+ "EHBLs": null,
+ "Earth": null,
+ "Earth core": null,
+ "Eps Ori": {
+  "main_id": "* eps Ori",
+  "oid": "799866",
+  "otype": "s*b"
+ },
+ "Eta Carinae": {
+  "main_id": "* eta Car",
+  "oid": "3201912",
+  "otype": "s*b"
+ },
+ "Extragalactic gamma-ray Emission": null,
+ "Extreme BL Lac objects": null,
+ "Extreme High-frequency-peaked BL Lacs (EHBLs)": null,
+ "Extreme blazars": null,
+ "Extreme high synchrotron peaked blazars": null,
+ "Extreme high-frequency-peaked BL Lac objects": null,
+ "Extreme high-synchrotron-peak blazars": null,
+ "FRB 121102": {
+  "main_id": "FRB 20181119D",
+  "oid": "9630568",
+  "otype": "rB "
+ },
+ "FRB 180814.J0422+73": {
+  "main_id": "NAME FRB 180814.J0422+73",
+  "oid": "14742769",
+  "otype": "rB "
+ },
+ "FRB 20200428D": null,
+ "FRBs": null,
+ "FSRQ": null,
+ "FSRQs": null,
+ "Fanaroff-Riley I radio galaxy": null,
+ "Fast Radio Bursts": null,
+ "Fast radio bursts": null,
+ "Fermi Bubbles": {
+  "main_id": "NAME Fermi Bubbles",
+  "oid": "12342044",
+  "otype": "bub"
+ },
+ "Fermi bubbles": {
+  "main_id": "NAME Fermi Bubbles",
+  "oid": "12342044",
+  "otype": "bub"
+ },
+ "Flat Spectrum Radio Quasar": null,
+ "Flat Spectrum Radio Quasars": null,
+ "Flat Spectrum Radio Quasars (FSRQs)": null,
+ "Flat spectrum radio quasars": null,
+ "G0.9+0.1": null,
+ "G106.3+2.7": null,
+ "G124.0+1.4": null,
+ "G150.3+4.5": null,
+ "G172.8+1.5": null,
+ "G32.64+0.53": null,
+ "G34.26+0.15": null,
+ "G35.6-0.4": null,
+ "G35.6-0.5": null,
+ "G40.5-0.5": null,
+ "G65.7+1.2": null,
+ "GB6 J1040+0617": {
+  "main_id": "87GB 103758.5+063247",
+  "oid": "7834904",
+  "otype": "BLL"
+ },
+ "GB6 J1058+2817": {
+  "main_id": "RX J1058.5+2817",
+  "oid": "1766134",
+  "otype": "BLL"
+ },
+ "GRB 080916C": {
+  "main_id": "GRB 080916C",
+  "oid": "4503060",
+  "otype": "gB "
+ },
+ "GRB 090510": {
+  "main_id": "Fermi bn090510016",
+  "oid": "6293538",
+  "otype": "G  "
+ },
+ "GRB 090926A": {
+  "main_id": "Fermi bn090926181",
+  "oid": "5150195",
+  "otype": "gB "
+ },
+ "GRB 130427A": {
+  "main_id": "SN 2013cq",
+  "oid": "8397918",
+  "otype": "SN*"
+ },
+ "GRB 131108A": {
+  "main_id": "GRB 131108A",
+  "oid": "8399187",
+  "otype": "gB "
+ },
+ "GRB 150323A": {
+  "main_id": "GRB 150323A",
+  "oid": "9214640",
+  "otype": "gB "
+ },
+ "GRB 160821B": {
+  "main_id": "Fermi bn160821937",
+  "oid": "10605659",
+  "otype": "gB "
+ },
+ "GRB 170206A": {
+  "main_id": "Fermi bn170206453",
+  "oid": "11300599",
+  "otype": "gB "
+ },
+ "GRB 170817A": {
+  "main_id": "GrW 170817",
+  "oid": "11603718",
+  "otype": "GWE"
+ },
+ "GRB 180720B": {
+  "main_id": "GRB 180720B",
+  "oid": "12548642",
+  "otype": "gB "
+ },
+ "GRB 181222841": null,
+ "GRB 190114C": {
+  "main_id": "GRB 190114C",
+  "oid": "13313207",
+  "otype": "gB "
+ },
+ "GRB 190829A": {
+  "main_id": "SN 2019oyw",
+  "oid": "16491250",
+  "otype": "SN*"
+ },
+ "GRB 200415A": {
+  "main_id": "GRB 200415A",
+  "oid": "15307066",
+  "otype": "gB "
+ },
+ "GRB 201216C": {
+  "main_id": "GRB 201216C",
+  "oid": "16016928",
+  "otype": "gB "
+ },
+ "GRB 211211A": {
+  "main_id": "SDSS J140910.47+275320.8",
+  "oid": "21221278",
+  "otype": "G  "
+ },
+ "GRB 221009A": {
+  "main_id": "GRB 221009A",
+  "oid": "19066842",
+  "otype": "gB "
+ },
+ "GRB afterglows": null,
+ "GRB170817A": {
+  "main_id": "GrW 170817",
+  "oid": "11603718",
+  "otype": "GWE"
+ },
+ "GRB190114C": {
+  "main_id": "GRB 190114C",
+  "oid": "13313207",
+  "otype": "gB "
+ },
+ "GRB190829A": {
+  "main_id": "SN 2019oyw",
+  "oid": "16491250",
+  "otype": "SN*"
+ },
+ "GRB221009A": {
+  "main_id": "GRB 221009A",
+  "oid": "19066842",
+  "otype": "gB "
+ },
+ "GRBs": null,
+ "GRB~180720B": null,
+ "GRB~190829A": null,
+ "GRS 1915+105": {
+  "main_id": "Granat 1915+105",
+  "oid": "2721979",
+  "otype": "HXB"
+ },
+ "GW170104": null,
+ "GW170814": {
+  "main_id": "GrW 170814",
+  "oid": "11603737",
+  "otype": "GWE"
+ },
+ "GW170817": {
+  "main_id": "GrW 170817",
+  "oid": "11603718",
+  "otype": "GWE"
+ },
+ "GW190512_180714": null,
+ "GW190728_064510": null,
+ "GW240615_113620": null,
+ "GW241125_010116": null,
+ "Gaia-Sausage/Enceladus": null,
+ "Galactic": null,
+ "Galactic 4FGL sources": null,
+ "Galactic Center": {
+  "main_id": "NAME Galactic Center",
+  "oid": "2419335",
+  "otype": "reg"
+ },
+ "Galactic Center region": null,
+ "Galactic Center ridge": null,
+ "Galactic Centre": {
+  "main_id": "NAME Galactic Center",
+  "oid": "2419335",
+  "otype": "reg"
+ },
+ "Galactic Halo": null,
+ "Galactic PeVatron": null,
+ "Galactic PeVatrons": null,
+ "Galactic Pevatrons": null,
+ "Galactic Plane": null,
+ "Galactic Ridge": null,
+ "Galactic SNRs": null,
+ "Galactic bulge": null,
+ "Galactic center": {
+  "main_id": "NAME Galactic Center",
+  "oid": "2419335",
+  "otype": "reg"
+ },
+ "Galactic center ridge": null,
+ "Galactic cosmic rays": null,
+ "Galactic diffuse emission": null,
+ "Galactic diffuse neutrino flux": null,
+ "Galactic halo": null,
+ "Galactic magnetars": null,
+ "Galactic neutrino flux": null,
+ "Galactic objects": null,
+ "Galactic plane": null,
+ "Galactic plane sources": null,
+ "Galactic radio emission": null,
+ "Galactic sources": null,
+ "Galactic unassociated sources": null,
+ "Galactic \ud835\udefe-ray sources": null,
+ "Galactic-field MSPs": null,
+ "Galaxy": null,
+ "Galaxy clusters": null,
+ "Gamma Cygni supernova remnant": null,
+ "Gamma Ray Bursts": null,
+ "Gamma-Ray Burst": null,
+ "Gamma-Ray Bursts": null,
+ "Gamma-ray Bursts": null,
+ "Gamma-ray bursts": null,
+ "GeV gamma-ray sources": null,
+ "Geminga": {
+  "main_id": "PSR J0633+1746",
+  "oid": "18002861",
+  "otype": "Psr"
+ },
+ "Geminga halo": null,
+ "Geminga pulsar": {
+  "main_id": "PSR J0633+1746",
+  "oid": "18002861",
+  "otype": "Psr"
+ },
+ "Geminga pulsar wind nebula": null,
+ "Giant Molecular Clouds": null,
+ "Giant molecular clouds": null,
+ "Grus II": {
+  "main_id": "NAME Gru II",
+  "oid": "9705395",
+  "otype": "G  "
+ },
+ "HAWC J0615+2213": null,
+ "HAWC J1745-2857": null,
+ "HAWC J1825-138": {
+  "main_id": "HAWC J1825-138",
+  "oid": "16570336",
+  "otype": "gam"
+ },
+ "HAWC J1826-128": {
+  "main_id": "HAWC J1826-128",
+  "oid": "16570338",
+  "otype": "gam"
+ },
+ "HAWC J1843-032": {
+  "main_id": "HAWC J1843-032",
+  "oid": "23962584",
+  "otype": "gam"
+ },
+ "HAWC J1844-034": {
+  "main_id": "HAWC J1844-034",
+  "oid": "23962585",
+  "otype": "gam"
+ },
+ "HAWC J1846-025": {
+  "main_id": "HAWC J1846-025",
+  "oid": "23962586",
+  "otype": "gam"
+ },
+ "HAWC J1928+1750": null,
+ "HAWC J1932+192": {
+  "main_id": "HAWC J1932+192",
+  "oid": "23357317",
+  "otype": "gam"
+ },
+ "HAWC J2016+371": {
+  "main_id": "HAWC J2016+371",
+  "oid": "16601064",
+  "otype": "gam"
+ },
+ "HAWC J2019+368": {
+  "main_id": "HAWC J2019+368",
+  "oid": "16570342",
+  "otype": "gam"
+ },
+ "HB3": null,
+ "HB3/W3 complex": null,
+ "HBL": null,
+ "HBLs": null,
+ "HESS J0632+057": {
+  "main_id": "HD 259440",
+  "oid": "889199",
+  "otype": "HXB"
+ },
+ "HESS J0852-463": {
+  "main_id": "NAME Vela Jr SN",
+  "oid": "3005937",
+  "otype": "SNR"
+ },
+ "HESS J1534-571": {
+  "main_id": "4FGL J1533.9-5712e",
+  "oid": "11520158",
+  "otype": "SNR"
+ },
+ "HESS J1614-518": {
+  "main_id": "PSR J1615-5137",
+  "oid": "9531384",
+  "otype": "Psr"
+ },
+ "HESS J1646-458": {
+  "main_id": "HESS J1646-458",
+  "oid": "6353577",
+  "otype": "gam"
+ },
+ "HESS J1702-420": {
+  "main_id": "HESS J1702-420",
+  "oid": "2317382",
+  "otype": "gam"
+ },
+ "HESS J1702-420A": {
+  "main_id": "HESS J1702-420A",
+  "oid": "17839723",
+  "otype": "gam"
+ },
+ "HESS J1714-385": {
+  "main_id": "SNR G348.5+00.1",
+  "oid": "2344632",
+  "otype": "SNR"
+ },
+ "HESS J1745-290": {
+  "main_id": "NAME Galactic Center",
+  "oid": "2419335",
+  "otype": "reg"
+ },
+ "HESS J1746-285": {
+  "main_id": "3FHL J1746.2-2852",
+  "oid": "2415250",
+  "otype": "LXB"
+ },
+ "HESS J1809-193": {
+  "main_id": "HESS J1809-193",
+  "oid": "3953157",
+  "otype": "gam"
+ },
+ "HESS J1813-178": {
+  "main_id": "NAME AGPS 273.4-17.8",
+  "oid": "2552234",
+  "otype": "SNR"
+ },
+ "HESS J1825-137": {
+  "main_id": "PSR B1823-13",
+  "oid": "2586148",
+  "otype": "Psr"
+ },
+ "HESS J1826-130": {
+  "main_id": "PSR J1826-1256",
+  "oid": "2587105",
+  "otype": "Psr"
+ },
+ "HESS J1831-098": {
+  "main_id": "HESS J1831-098",
+  "oid": "17624476",
+  "otype": "gam"
+ },
+ "HESS J1843-033": {
+  "main_id": "ARGO J1841-0332",
+  "oid": "17624478",
+  "otype": "gam"
+ },
+ "HESS J1849-000": {
+  "main_id": "PSR J1849-0001",
+  "oid": "17624480",
+  "otype": "Psr"
+ },
+ "HESS J1857+026": {
+  "main_id": "4FGL J1857.7+0246e",
+  "oid": "17624482",
+  "otype": "Psr"
+ },
+ "HESS J1857+027": null,
+ "HESS J1858+020": {
+  "main_id": "HESS J1858+020",
+  "oid": "4045103",
+  "otype": "gam"
+ },
+ "HESS J1912+101": {
+  "main_id": "ARGO J1912+1026",
+  "oid": "17624485",
+  "otype": "gam"
+ },
+ "HII regions": null,
+ "HST-1": null,
+ "High Mass X-ray Binary": null,
+ "High-frequency peaked BL Lacs": null,
+ "High-frequency-peaked BL Lacs (HBLs)": null,
+ "High-mass microquasars": null,
+ "Hunga volcano": null,
+ "IC 310": {
+  "main_id": "IC  310",
+  "oid": "51483",
+  "otype": "AGN"
+ },
+ "IC 443": {
+  "main_id": "IC  443",
+  "oid": "870083",
+  "otype": "SNR"
+ },
+ "IC10": {
+  "main_id": "IC   10",
+  "oid": "131436",
+  "otype": "rG "
+ },
+ "IC211125A": null,
+ "IC310": {
+  "main_id": "IC  310",
+  "oid": "51483",
+  "otype": "AGN"
+ },
+ "IR flares": null,
+ "J0026-5445": null,
+ "J0218+4232": null,
+ "J0242+1101": null,
+ "J0433-5548": null,
+ "J0534+3533": null,
+ "J1500 \u2212 2358": null,
+ "J1809-1917": null,
+ "J1846+0919": null,
+ "J1907+0602": null,
+ "J1959+2850": null,
+ "Jet stream": {
+  "main_id": "NAME Jet Stream",
+  "oid": "13301176",
+  "otype": "St*"
+ },
+ "KM3-230213A": {
+  "main_id": "NAME KM3-230213A",
+  "oid": "27525495",
+  "otype": "ev "
+ },
+ "Kepler's SNR": null,
+ "LHAASO J0341+5258": {
+  "main_id": "1LHAASO J0339+5307",
+  "oid": "17522989",
+  "otype": "gam"
+ },
+ "LHAASO J0534+3535": null,
+ "LHAASO J0621+3755": {
+  "main_id": "LHAASO J0621+3755",
+  "oid": "19020471",
+  "otype": "gam"
+ },
+ "LHAASO J1825-1256u": null,
+ "LHAASO J1825-1326": {
+  "main_id": "eHWC J1825-134",
+  "oid": "18288841",
+  "otype": "gam"
+ },
+ "LHAASO J1825-1337u": null,
+ "LHAASO J1825-1418": null,
+ "LHAASO J1843-0338": {
+  "main_id": "LHAASO J1843-0338",
+  "oid": "18288843",
+  "otype": "gam"
+ },
+ "LHAASO J1849-0003": {
+  "main_id": "LHAASO J1849-0003",
+  "oid": "18288844",
+  "otype": "gam"
+ },
+ "LHAASO J1956+2845": {
+  "main_id": "LHAASO J1956+2845",
+  "oid": "18305002",
+  "otype": "gam"
+ },
+ "LHAASO J2002+3238": null,
+ "LHAASO J2013+3610": null,
+ "LHAASO J2016+3712": null,
+ "LHAASO J2018+3641": null,
+ "LHAASO J2018+3651": {
+  "main_id": "LHAASO J2018+3651",
+  "oid": "18288847",
+  "otype": "gam"
+ },
+ "LHAASO J2019+3649": null,
+ "LHAASO J2021+3657": null,
+ "LHAASO J2027+3657": null,
+ "LHAASO J2028+3655": null,
+ "LHAASO J2108+5157": {
+  "main_id": "1FGL J2107.5+5202c",
+  "oid": "6064759",
+  "otype": "Bz?"
+ },
+ "LHAASO J2238+5900": null,
+ "LINER/LLAGN galaxy": null,
+ "LMC N132D": {
+  "main_id": "MCSNR J0525-6938",
+  "oid": "3131986",
+  "otype": "SNR"
+ },
+ "LS 5039": {
+  "main_id": "V* V479 Sct",
+  "oid": "2567410",
+  "otype": "HXB"
+ },
+ "LS I +61 303": {
+  "main_id": "LS   I +61  303",
+  "oid": "209849",
+  "otype": "HXB"
+ },
+ "LS I +61\u00b0 303": {
+  "main_id": "LS   I +61  303",
+  "oid": "209849",
+  "otype": "HXB"
+ },
+ "LS V +44 17": {
+  "main_id": "LS   V +44   17",
+  "oid": "246196",
+  "otype": "HXB"
+ },
+ "Local Bubble": null,
+ "Local Group": null,
+ "Local Superbubbles": null,
+ "Loop1": null,
+ "Low Mass X-ray Binary": null,
+ "M 82": {
+  "main_id": "M  82",
+  "oid": "433918",
+  "otype": "AGN"
+ },
+ "M 87": {
+  "main_id": "M  87",
+  "oid": "1937204",
+  "otype": "AGN"
+ },
+ "M101": {
+  "main_id": "M 101",
+  "oid": "529086",
+  "otype": "GiP"
+ },
+ "M31": {
+  "main_id": "M  31",
+  "oid": "1575544",
+  "otype": "AGN"
+ },
+ "M74": {
+  "main_id": "M  74",
+  "oid": "1465340",
+  "otype": "G  "
+ },
+ "M82": {
+  "main_id": "M  82",
+  "oid": "433918",
+  "otype": "AGN"
+ },
+ "M87": {
+  "main_id": "M  87",
+  "oid": "1937204",
+  "otype": "AGN"
+ },
+ "M87 galaxy": null,
+ "M87*": {
+  "main_id": "M  87",
+  "oid": "1937204",
+  "otype": "AGN"
+ },
+ "MAXI J1820+070": {
+  "main_id": "MAXI J1820+070",
+  "oid": "13829459",
+  "otype": "LXB"
+ },
+ "MG3 J225517+2409": null,
+ "MGRO J1908+06": {
+  "main_id": "ARGO J1907+0627",
+  "oid": "16631082",
+  "otype": "gam"
+ },
+ "MGRO J2019+37": {
+  "main_id": "1LHAASO J2018+3643u",
+  "oid": "3801313",
+  "otype": "gam"
+ },
+ "MSP wind nebulae": null,
+ "MSPs": null,
+ "MT91 213": {
+  "main_id": "[MT91] 213",
+  "oid": "54318",
+  "otype": "Psr"
+ },
+ "Magellanic system": null,
+ "Markarian 421": {
+  "main_id": "Z 184-50",
+  "oid": "21088992",
+  "otype": "BLL"
+ },
+ "Markarian 501": {
+  "main_id": "Z 225-7",
+  "oid": "21088993",
+  "otype": "BLL"
+ },
+ "MeV sources": null,
+ "Merak": {
+  "main_id": "* bet UMa",
+  "oid": "534420",
+  "otype": "PM*"
+ },
+ "Milky Way": null,
+ "Milky Way Galaxy": null,
+ "Milky Way galactic halo": null,
+ "Milky Way halo": null,
+ "Milky Way-sized galaxies": null,
+ "MilkyWay": null,
+ "Millisecond pulsars": null,
+ "Mkn 421": {
+  "main_id": "Z 184-50",
+  "oid": "21088992",
+  "otype": "BLL"
+ },
+ "Mkn 501": {
+  "main_id": "Z 225-7",
+  "oid": "21088993",
+  "otype": "BLL"
+ },
+ "Monogem": null,
+ "Moon": null,
+ "Moon shadow": null,
+ "Mrk 421": {
+  "main_id": "Z 184-50",
+  "oid": "21088992",
+  "otype": "BLL"
+ },
+ "Mrk 501": {
+  "main_id": "Z 225-7",
+  "oid": "21088993",
+  "otype": "BLL"
+ },
+ "Mrk421": {
+  "main_id": "Z 184-50",
+  "oid": "21088992",
+  "otype": "BLL"
+ },
+ "Mrk501": {
+  "main_id": "Z 225-7",
+  "oid": "21088993",
+  "otype": "BLL"
+ },
+ "NGC 1068": {
+  "main_id": "M  77",
+  "oid": "1378180",
+  "otype": "Sy2"
+ },
+ "NGC 1275": {
+  "main_id": "NGC  1275",
+  "oid": "88947",
+  "otype": "Bla"
+ },
+ "NGC 4151": {
+  "main_id": "NGC  4151",
+  "oid": "1877869",
+  "otype": "Sy1"
+ },
+ "NGC 4278": {
+  "main_id": "NGC  4278",
+  "oid": "1907265",
+  "otype": "LIN"
+ },
+ "NGC 4945": {
+  "main_id": "NGC  4945",
+  "oid": "3339813",
+  "otype": "Sy2"
+ },
+ "NGC1068": {
+  "main_id": "M  77",
+  "oid": "1378180",
+  "otype": "Sy2"
+ },
+ "NGC1275": {
+  "main_id": "NGC  1275",
+  "oid": "88947",
+  "otype": "Bla"
+ },
+ "NGC6822": {
+  "main_id": "NGC  6822",
+  "oid": "2576378",
+  "otype": "G  "
+ },
+ "NVSS J065844+063711": {
+  "main_id": "NVSS J065844+063711",
+  "oid": "9617875",
+  "otype": "BLL"
+ },
+ "Northern Fermi bubble": null,
+ "OJ 287": {
+  "main_id": "PG 0851+202",
+  "oid": "1126157",
+  "otype": "BLL"
+ },
+ "OP 313": {
+  "main_id": "US  371",
+  "oid": "2085055",
+  "otype": "BLL"
+ },
+ "OT 081": {
+  "main_id": "4C 09.57",
+  "oid": "2701173",
+  "otype": "BLL"
+ },
+ "PBHs": null,
+ "PG 1553+113": {
+  "main_id": "PG 1553+113",
+  "oid": "2712128",
+  "otype": "BLL"
+ },
+ "PKS 0346-27": {
+  "main_id": "QSO B0346-279",
+  "oid": "685799",
+  "otype": "Bla"
+ },
+ "PKS 0625-354": {
+  "main_id": "QSO B0625-354",
+  "oid": "897574",
+  "otype": "BLL"
+ },
+ "PKS 0735+178": {
+  "main_id": "QSO J0738+1742",
+  "oid": "986911",
+  "otype": "BLL"
+ },
+ "PKS 0903-57": {
+  "main_id": "QSO B0903-573",
+  "oid": "3063996",
+  "otype": "BLL"
+ },
+ "PKS 1007+142": {
+  "main_id": "2MASX J10095550+1401547",
+  "oid": "1689170",
+  "otype": "LIN"
+ },
+ "PKS 1222+216": {
+  "main_id": "7C 122223.5+213929",
+  "oid": "1932212",
+  "otype": "Bla"
+ },
+ "PKS 1424+240": {
+  "main_id": "PG 1424+240",
+  "oid": "2270136",
+  "otype": "BLL"
+ },
+ "PKS 1502+106": {
+  "main_id": "QSO B1502+1041",
+  "oid": "2726779",
+  "otype": "Bla"
+ },
+ "PKS 1510-089": {
+  "main_id": "QSO J1512-0906",
+  "oid": "2578533",
+  "otype": "Bla"
+ },
+ "PKS B1413+135": {
+  "main_id": "QSO B1413+135",
+  "oid": "2253959",
+  "otype": "BLL"
+ },
+ "PKS1510-089": {
+  "main_id": "QSO J1512-0906",
+  "oid": "2578533",
+  "otype": "Bla"
+ },
+ "PSR B0355+54": {
+  "main_id": "PSR B0355+54",
+  "oid": "228943",
+  "otype": "Psr"
+ },
+ "PSR B0656+14": {
+  "main_id": "PSR B0656+14",
+  "oid": "938181",
+  "otype": "Psr"
+ },
+ "PSR B1055-52": {
+  "main_id": "PSR B1055-52",
+  "oid": "3184885",
+  "otype": "Psr"
+ },
+ "PSR B1259-63": {
+  "main_id": "CPD-63  2495",
+  "oid": "3315934",
+  "otype": "HXB"
+ },
+ "PSR B1259-63/LS 2883": null,
+ "PSR B1706-44": {
+  "main_id": "PSR B1706-44",
+  "oid": "3524784",
+  "otype": "Psr"
+ },
+ "PSR J0007+7303": {
+  "main_id": "PSR J0007+7303",
+  "oid": "253416",
+  "otype": "Psr"
+ },
+ "PSR J0218+4232": {
+  "main_id": "PSR J0218+42",
+  "oid": "27407",
+  "otype": "Psr"
+ },
+ "PSR J0248+6021": {
+  "main_id": "PSR J0248+6021",
+  "oid": "5535619",
+  "otype": "Psr"
+ },
+ "PSR J0318+0253": {
+  "main_id": "PSR J0318+0253",
+  "oid": "13871005",
+  "otype": "Psr"
+ },
+ "PSR J0357+3205": {
+  "main_id": "PSR J0357+32",
+  "oid": "5133557",
+  "otype": "Psr"
+ },
+ "PSR J0359+5414": {
+  "main_id": "PSR J0359+5414",
+  "oid": "11234807",
+  "otype": "Psr"
+ },
+ "PSR J0622+3749": {
+  "main_id": "PSR J0622+3749",
+  "oid": "6064043",
+  "otype": "Psr"
+ },
+ "PSR J0633+1746": {
+  "main_id": "PSR J0633+1746",
+  "oid": "18002861",
+  "otype": "Psr"
+ },
+ "PSR J0855-4644": {
+  "main_id": "PSR J0855-4644",
+  "oid": "3005819",
+  "otype": "Psr"
+ },
+ "PSR J1413-6205": {
+  "main_id": "PSR J1413-6205",
+  "oid": "5547250",
+  "otype": "Psr"
+ },
+ "PSR J1740+1000": {
+  "main_id": "PSR J1740+1000",
+  "oid": "17425201",
+  "otype": "Psr"
+ },
+ "PSR J1809-1917": {
+  "main_id": "PSR J1809-1917",
+  "oid": "2550041",
+  "otype": "Psr"
+ },
+ "PSR J1813-1749": {
+  "main_id": "NAME AGPS 273.4-17.8",
+  "oid": "2552234",
+  "otype": "SNR"
+ },
+ "PSR J1826-1256": {
+  "main_id": "PSR J1826-1256",
+  "oid": "2587105",
+  "otype": "Psr"
+ },
+ "PSR J1831-0952": {
+  "main_id": "PSR J1831-0952",
+  "oid": "4035719",
+  "otype": "Psr"
+ },
+ "PSR J1844-0346": {
+  "main_id": "PSR J1844-0346",
+  "oid": "11948503",
+  "otype": "Psr"
+ },
+ "PSR J1849-0001": {
+  "main_id": "PSR J1849-0001",
+  "oid": "17624480",
+  "otype": "Psr"
+ },
+ "PSR J1853+0056": {
+  "main_id": "PSR B1851+00.8",
+  "oid": "2657910",
+  "otype": "Psr"
+ },
+ "PSR J1856+0245": {
+  "main_id": "PSR J1856+0245",
+  "oid": "4491045",
+  "otype": "Psr"
+ },
+ "PSR J1907+0602": {
+  "main_id": "PSR J1907+06",
+  "oid": "2689987",
+  "otype": "Psr"
+ },
+ "PSR J1928+1746": {
+  "main_id": "PSR J1928+1746",
+  "oid": "2753687",
+  "otype": "Psr"
+ },
+ "PSR J1932+1916": {
+  "main_id": "PSR J1932+1916",
+  "oid": "8424222",
+  "otype": "Psr"
+ },
+ "PSR J2021+3651": {
+  "main_id": "PSR J2021+3651",
+  "oid": "2956536",
+  "otype": "Psr"
+ },
+ "PSR J2021+4026": {
+  "main_id": "PSR J2021+4026",
+  "oid": "6062623",
+  "otype": "Psr"
+ },
+ "PSR J2032+4127": {
+  "main_id": "[MT91] 213",
+  "oid": "54318",
+  "otype": "Psr"
+ },
+ "PSR J2229+6114": {
+  "main_id": "PSR J2229+6114",
+  "oid": "159669",
+  "otype": "Psr"
+ },
+ "PSR J2238+5903": {
+  "main_id": "PSR J2238+5903",
+  "oid": "5668010",
+  "otype": "Psr"
+ },
+ "PWN": null,
+ "Pa 30": null,
+ "PeV accelerators": null,
+ "PeV cosmic ray sources": null,
+ "PeV photon sources": null,
+ "PeVatron": null,
+ "PeVatron candidates": null,
+ "PeVatrons": null,
+ "Perseus": null,
+ "Perseus Galaxy Cluster": null,
+ "Pevatron": null,
+ "Pinwheel Galaxy": null,
+ "Primordial Black Holes": null,
+ "Pulsar Wind Nebulae": null,
+ "Pulsar wind nebulae": null,
+ "Pulsars": null,
+ "QSO B0218+357": {
+  "main_id": "6C 021803+354230",
+  "oid": "1580817",
+  "otype": "BLL"
+ },
+ "Quintuplet cluster": {
+  "main_id": "NAME Quintuplet Cluster",
+  "oid": "2412677",
+  "otype": "OpC"
+ },
+ "R136": null,
+ "RBS 1366": {
+  "main_id": "RX J1417.9+2543",
+  "oid": "2251157",
+  "otype": "BLL"
+ },
+ "RS Oph": {
+  "main_id": "V* RS Oph",
+  "oid": "2609659",
+  "otype": "Sy*"
+ },
+ "RS Ophiuchi": {
+  "main_id": "V* RS Oph",
+  "oid": "2609659",
+  "otype": "Sy*"
+ },
+ "RX J0440.9+4431": {
+  "main_id": "LS   V +44   17",
+  "oid": "246196",
+  "otype": "HXB"
+ },
+ "RX J0852.0-4622": {
+  "main_id": "NAME Vela Jr SN",
+  "oid": "3005937",
+  "otype": "SNR"
+ },
+ "RXJ 1713.7-3946": {
+  "main_id": "SNR G347.3-00.5",
+  "oid": "2330706",
+  "otype": "SNR"
+ },
+ "Radio Galaxies": null,
+ "Recurrent Novae": null,
+ "Reticulum II": {
+  "main_id": "NAME Reticulum II",
+  "oid": "9629341",
+  "otype": "G  "
+ },
+ "Reticulum II ultra-faint dwarf galaxy": null,
+ "S106": null,
+ "S2 0109+22": {
+  "main_id": "QSO B0109+224",
+  "oid": "1484568",
+  "otype": "BLL"
+ },
+ "S200224ca": null,
+ "S3 1227+25": {
+  "main_id": "RX J1230.2+2518",
+  "oid": "1931054",
+  "otype": "BLL"
+ },
+ "S5 0716+714": {
+  "main_id": "8C 0716+714",
+  "oid": "369111",
+  "otype": "BLL"
+ },
+ "SGR 1935+2154": {
+  "main_id": "NAME Sgr 1935+2154",
+  "oid": "10123437",
+  "otype": "*  "
+ },
+ "SGR1935+2154": {
+  "main_id": "NAME Sgr 1935+2154",
+  "oid": "10123437",
+  "otype": "*  "
+ },
+ "SGUs": null,
+ "SN 2017egm": {
+  "main_id": "SN 2017egm",
+  "oid": "11530249",
+  "otype": "SN*"
+ },
+ "SN 2024ggi": {
+  "main_id": "SN 2024ggi",
+  "oid": "25456868",
+  "otype": "SN*"
+ },
+ "SN1987A": {
+  "main_id": "SN 1987A",
+  "oid": "3111723",
+  "otype": "SN*"
+ },
+ "SN2015bn": {
+  "main_id": "SN 2015bn",
+  "oid": "10119165",
+  "otype": "SN*"
+ },
+ "SN2017egm": {
+  "main_id": "SN 2017egm",
+  "oid": "11530249",
+  "otype": "SN*"
+ },
+ "SN2023ixf": {
+  "main_id": "SN 2023ixf",
+  "oid": "23647580",
+  "otype": "SN*"
+ },
+ "SNR": null,
+ "SNR CTA 1": null,
+ "SNR G054.1+00.3": {
+  "main_id": "SNR G054.1+00.3",
+  "oid": "17624491",
+  "otype": "SNR"
+ },
+ "SNR G106.3+2.7": {
+  "main_id": "SNR G106.3+02.7",
+  "oid": "159615",
+  "otype": "SNR"
+ },
+ "SNR G11.0-0.0": {
+  "main_id": "SNR G011.0+00.0",
+  "oid": "2550093",
+  "otype": "SNR"
+ },
+ "SNR G11.0\u22120.0": null,
+ "SNR G11.1+0.1": {
+  "main_id": "SNR G011.1+00.1",
+  "oid": "2550058",
+  "otype": "SNR"
+ },
+ "SNR G189.6+3.3": {
+  "main_id": "SNR G189.6+03.3",
+  "oid": "870745",
+  "otype": "SNR"
+ },
+ "SNR G28.6-0.1": {
+  "main_id": "SNR G028.6-00.1",
+  "oid": "2627303",
+  "otype": "SNR"
+ },
+ "SNR G69.7+1.0": {
+  "main_id": "SNR G069.7+01.0",
+  "oid": "2904816",
+  "otype": "SNR"
+ },
+ "SNRs": null,
+ "SRC-1": null,
+ "SS 433": {
+  "main_id": "SS 433",
+  "oid": "2674710",
+  "otype": "HXB"
+ },
+ "Sagittarius A*": {
+  "main_id": "NAME Sgr A*",
+  "oid": "2419046",
+  "otype": "X  "
+ },
+ "Sagittarius stream": {
+  "main_id": "NAME Sagittarius Stream",
+  "oid": "1396301",
+  "otype": "St*"
+ },
+ "Sculptor dwarf spheroidal galaxy": null,
+ "Sculptor galaxy": {
+  "main_id": "NAME Sculptor Dwarf Galaxy",
+  "oid": "1211945",
+  "otype": "G  "
+ },
+ "Segue 1": {
+  "main_id": "NAME Segue 1",
+  "oid": "3785419",
+  "otype": "G  "
+ },
+ "Seyfert II galaxy": null,
+ "Seyfert galaxies": null,
+ "Seyfert galaxy": null,
+ "Sgr A": {
+  "main_id": "NAME Sgr A*",
+  "oid": "2419046",
+  "otype": "X  "
+ },
+ "Sgr A star": null,
+ "Sgr A*": {
+  "main_id": "NAME Sgr A*",
+  "oid": "2419046",
+  "otype": "X  "
+ },
+ "Sgr B": {
+  "main_id": "NAME Sgr B",
+  "oid": "2415600",
+  "otype": "MoC"
+ },
+ "Sgr C": {
+  "main_id": "NAME Sgr C",
+  "oid": "2412744",
+  "otype": "MoC"
+ },
+ "SgrA*": {
+  "main_id": "NAME Sgr A*",
+  "oid": "2419046",
+  "otype": "X  "
+ },
+ "Sharpless 106": null,
+ "Soft Gamma Repeaters": null,
+ "Starburst Galaxies": null,
+ "Steep Spectrum Radio Quasar": null,
+ "Sun": null,
+ "Superluminous supernovae": null,
+ "Supernova 1181": {
+  "main_id": "SNR G130.7+03.1",
+  "oid": "224215",
+  "otype": "SNR"
+ },
+ "Supernova Remnant": null,
+ "Supernova Remnants": null,
+ "Supernova remnants": null,
+ "T Coronae Borealis": {
+  "main_id": "V* T CrB",
+  "oid": "2813105",
+  "otype": "Sy*"
+ },
+ "T CrB": {
+  "main_id": "V* T CrB",
+  "oid": "2813105",
+  "otype": "Sy*"
+ },
+ "TASG J1844-038": {
+  "main_id": "NAME TASG J1844-038",
+  "oid": "18893498",
+  "otype": "gam"
+ },
+ "TDEs": null,
+ "TON 0599": {
+  "main_id": "Ton  599",
+  "oid": "1861732",
+  "otype": "Bla"
+ },
+ "TXS 0506 + 056": null,
+ "TXS 0506+056": {
+  "main_id": "PMN J0509+0541",
+  "oid": "769351",
+  "otype": "BLL"
+ },
+ "TXS 1515-273": {
+  "main_id": "PMN J1518-2731",
+  "oid": "2357079",
+  "otype": "BLL"
+ },
+ "TXS ~0506+056": null,
+ "Tarantula Nebula": {
+  "main_id": "NAME 30 Dor Nebula",
+  "oid": "3117155",
+  "otype": "SFR"
+ },
+ "TeV Gamma-Ray Binary": null,
+ "TeV blazar": null,
+ "TeV blazars": null,
+ "TeV emitters": null,
+ "TeV gamma-ray blazars": null,
+ "TeV gamma-ray sources": null,
+ "TeV halo": null,
+ "TeV halos": null,
+ "TeV sources": null,
+ "Terrestrial Gamma-ray Flashes": null,
+ "The Cygnus Cocoon": null,
+ "Tidal Disruption Events": null,
+ "Ton 599": {
+  "main_id": "Ton  599",
+  "oid": "1861732",
+  "otype": "Bla"
+ },
+ "Tucana II": {
+  "main_id": "NAME Tuc II",
+  "oid": "9644020",
+  "otype": "G  "
+ },
+ "Tucana III": {
+  "main_id": "NAME Tuc III",
+  "oid": "9705398",
+  "otype": "G  "
+ },
+ "Tucana IV": {
+  "main_id": "NAME Tuc IV",
+  "oid": "9705399",
+  "otype": "G  "
+ },
+ "Tycho's SNR": null,
+ "Type I SLSNe": null,
+ "UHE \u03b3-ray Galactic sources": null,
+ "Ultra-Luminous Infrared Galaxies": null,
+ "Ultraheavy dark matter": null,
+ "Unresolved Gamma-Ray Background": null,
+ "Ursa Major II": null,
+ "V4641 Sagittarii": {
+  "main_id": "V* V4641 Sgr",
+  "oid": "2501645",
+  "otype": "HXB"
+ },
+ "V4641 Sgr": {
+  "main_id": "V* V4641 Sgr",
+  "oid": "2501645",
+  "otype": "HXB"
+ },
+ "VER J0521+211": {
+  "main_id": "RX J0521.7+2112",
+  "oid": "782794",
+  "otype": "BLL"
+ },
+ "VER J1230+253": {
+  "main_id": "RX J1230.2+2518",
+  "oid": "1931054",
+  "otype": "BLL"
+ },
+ "VER J1745-290": {
+  "main_id": "NAME Galactic Center",
+  "oid": "2419335",
+  "otype": "reg"
+ },
+ "VER J2032+4127": null,
+ "VHE gamma-ray binaries": null,
+ "VHE sources": null,
+ "Vela Junior": {
+  "main_id": "NAME Vela Jr SN",
+  "oid": "3005937",
+  "otype": "SNR"
+ },
+ "Vela pulsar": {
+  "main_id": "NAME Vela Pulsar",
+  "oid": "2993295",
+  "otype": "Psr"
+ },
+ "Vela pulsars": null,
+ "Virgo": null,
+ "Virgo Cluster": {
+  "main_id": "NAME Virgo Cluster",
+  "oid": "1937165",
+  "otype": "ClG"
+ },
+ "Virgo cluster": {
+  "main_id": "NAME Virgo Cluster",
+  "oid": "1937165",
+  "otype": "ClG"
+ },
+ "W 44": {
+  "main_id": "SNR G034.6-00.5",
+  "oid": "2657860",
+  "otype": "SNR"
+ },
+ "W Comae": {
+  "main_id": "7C 1219+2830",
+  "oid": "1907607",
+  "otype": "BLL"
+ },
+ "W3": {
+  "main_id": "W 3",
+  "oid": "209386",
+  "otype": "MoC"
+ },
+ "W43": {
+  "main_id": "W 43",
+  "oid": "2641273",
+  "otype": "SFR"
+ },
+ "W44": {
+  "main_id": "SNR G034.6-00.5",
+  "oid": "2657860",
+  "otype": "SNR"
+ },
+ "W49B": {
+  "main_id": "W 49b",
+  "oid": "2705717",
+  "otype": "SNR"
+ },
+ "W50": {
+  "main_id": "SNR G039.7-02.0",
+  "oid": "2674705",
+  "otype": "SNR"
+ },
+ "W51 complex": null,
+ "W51B": {
+  "main_id": "W 51b",
+  "oid": "2737492",
+  "otype": "SFR"
+ },
+ "W51C": {
+  "main_id": "SNR G049.1-00.1",
+  "oid": "2737102",
+  "otype": "SNR"
+ },
+ "WLM": null,
+ "WR 11": {
+  "main_id": "* gam02 Vel",
+  "oid": "2994088",
+  "otype": "WR*"
+ },
+ "WR 140": {
+  "main_id": "HD 193793",
+  "oid": "115171",
+  "otype": "WR*"
+ },
+ "WZ Sge-Type": null,
+ "Westerlund 1": {
+  "main_id": "Cl Westerlund    1",
+  "oid": "3521574",
+  "otype": "OpC"
+ },
+ "Wolf-Lundmark-Melotte dwarf irregular galaxy": null,
+ "X-ray binaries": null,
+ "Young massive stellar clusters": null,
+ "accreting supermassive black holes": null,
+ "accretion disk instabilities": null,
+ "accretion flares": null,
+ "active galactic nuclei": null,
+ "active galactic nuclei (AGN)": null,
+ "active galactic nucleus": null,
+ "active galaxies": null,
+ "active nucleus": null,
+ "active sources": null,
+ "anomalous X-ray pulsars": null,
+ "astrophysical neutrino sources": null,
+ "astrophysical source classes": null,
+ "astrophysical sources": null,
+ "astrophysical transient sources": null,
+ "astrophysical transients": null,
+ "atmospheric neutrinos": null,
+ "binaries": null,
+ "binary black hole merger": null,
+ "binary black hole mergers": null,
+ "binary black holes": null,
+ "binary mergers": null,
+ "binary neutron star (BNS) merger candidates": null,
+ "binary neutron star coalescence": null,
+ "binary neutron star merger": null,
+ "binary neutron star system": null,
+ "binary star systems": null,
+ "binary system": null,
+ "binary systems": null,
+ "black holes": null,
+ "black widows": null,
+ "black-hole X-ray binaries": null,
+ "blazar": null,
+ "blazar candidates of uncertain type": null,
+ "blazar candidates of unknown types": null,
+ "blazar flares": null,
+ "blazars": null,
+ "bow-shock pulsar wind nebula": null,
+ "bright $\u03b3-ray emitters": null,
+ "bright optical transients": null,
+ "bright pulsars": null,
+ "bright \u03b3-ray emitters": null,
+ "candidate acceleration sources": null,
+ "central molecular zone": null,
+ "classical nova": null,
+ "collapsars": null,
+ "colliding-wind binaries": null,
+ "colliding-wind binary systems": null,
+ "compact binary coalescences": null,
+ "compact binary mergers": null,
+ "compact object mergers": null,
+ "compact objects": null,
+ "compact objects mergers": null,
+ "composite Seyfert\u2013starburst galaxies": null,
+ "core-collapse supernova": null,
+ "core-collapse supernovae": null,
+ "cosmic accelerators": null,
+ "cosmic high-energy neutrino sources": null,
+ "cosmic neutrino flux": null,
+ "cosmic neutrinos": null,
+ "cosmic ray accelerators": null,
+ "cosmic-ray sources": null,
+ "dSphs": null,
+ "dark galactic subhalos": null,
+ "dark matter": null,
+ "dark matter annihilation": null,
+ "dark matter subhalos": null,
+ "diffuse Galactic flux": null,
+ "diffuse Galactic radio emission": null,
+ "diffuse cosmic neutrino flux": null,
+ "diffuse extragalactic neutrinos": null,
+ "diffuse flux": null,
+ "diffuse galactic neutrino flux": null,
+ "diffuse photons": null,
+ "diffuse sources": null,
+ "dust-echo-like flares": null,
+ "dwarf Spheroidal galaxies": null,
+ "dwarf irregular galaxies": null,
+ "dwarf nova": null,
+ "dwarf spheroidal galaxies": null,
+ "dwarf spheroidal galaxy": null,
+ "dwarf spheroidal galaxy satellites": null,
+ "eHWC J1825-134 region": null,
+ "eHWC J1842-035": null,
+ "eHWC J1850+001": null,
+ "eHWC J1908+63": null,
+ "eta Carinae": {
+  "main_id": "* eta Car",
+  "oid": "3201912",
+  "otype": "s*b"
+ },
+ "extended sources": null,
+ "extra-galactic sources": null,
+ "extragalactic": null,
+ "extragalactic AGN": null,
+ "extragalactic AGNs": null,
+ "extragalactic blazars": null,
+ "extragalactic objects": null,
+ "extragalactic populations of sources": null,
+ "extragalactic sources": null,
+ "extreme BL Lacertae": null,
+ "extreme blazars": null,
+ "extreme high-frequency-peaked BL Lacertae object": null,
+ "extremely high-peaked BL Lacs (EHBLs)": null,
+ "fast radio burst": null,
+ "fast radio bursts": null,
+ "flaring X-ray binaries": null,
+ "flaring quasars": null,
+ "flaring sources": null,
+ "flat spectrum radio quasar": null,
+ "flat spectrum radio quasars": null,
+ "flat-spectrum radio quasar": null,
+ "flat-spectrum radio quasars": null,
+ "galactic $\u03b3-ray sources": null,
+ "galactic PeVatrons": null,
+ "galactic gamma-ray sources": null,
+ "galactic plane": null,
+ "galactic sources": null,
+ "galactic \u03b3-ray sources": null,
+ "galaxies": null,
+ "galaxies outside the Local Group": null,
+ "galaxy clusters": null,
+ "gamma ray burst": null,
+ "gamma-ray binaries": null,
+ "gamma-ray binary": null,
+ "gamma-ray binary systems": null,
+ "gamma-ray blazars": null,
+ "gamma-ray burst": null,
+ "gamma-ray bursts": null,
+ "gamma-ray bursts (GRBs)": null,
+ "gamma-ray emitters": null,
+ "gamma-ray pulsar": null,
+ "gamma-ray pulsars": null,
+ "gamma-ray sources": null,
+ "giant radio-galaxies": null,
+ "gravitational wave sources": null,
+ "gravitational-wave sources": null,
+ "gravitational-wave transients": null,
+ "greater than 100 TeV gamma-ray sources": null,
+ "high synchrotron peaked blazar": null,
+ "high-frequency-peaked BL Lac objects": null,
+ "high-frequency-peaked BL Lacs": null,
+ "high-mass microquasars": null,
+ "high-redshift blazars": null,
+ "high-synchrotron-peaked BL Lacs": null,
+ "high-synchrotron-peaked blazars": null,
+ "hot, massive binary systems": null,
+ "inner region of the Galaxy": null,
+ "interacting binary systems": null,
+ "intermediate active galactic nuclei": null,
+ "intermediate mass black holes": null,
+ "intermediate-frequency-peaked BL Lacertae (IBL) object": null,
+ "intermediate-synchrotron-peaked BL Lacs": null,
+ "intracloud lightning": null,
+ "isolated pulsars": null,
+ "jet-obscured AGN": null,
+ "jetted AGN": null,
+ "kilonova": null,
+ "lightning": null,
+ "local clouds": null,
+ "local cosmic-ray sources": null,
+ "low-luminosity AGN": null,
+ "low-mass X-ray binary": null,
+ "low-mass neutron stars": null,
+ "magnetar": null,
+ "magnetar giant flares": null,
+ "magnetars": null,
+ "magnetic monopoles": null,
+ "massive stars": null,
+ "massive stellar clusters": null,
+ "microquasar": null,
+ "microquasars": null,
+ "middle-aged pulsars": null,
+ "millisecond pulsars": null,
+ "moderately extended gamma-ray sources": null,
+ "molecular clouds": null,
+ "neutrino sources": null,
+ "neutron star - black hole mergers": null,
+ "neutron star binaries": null,
+ "neutron star mergers": null,
+ "neutron star \u2013 neutron star merger": null,
+ "neutron star-black hole mergers": null,
+ "neutron stars": null,
+ "neutron-star mergers": null,
+ "non-blazar AGN": null,
+ "nova": null,
+ "novae": null,
+ "nuclear flares": null,
+ "optical and/or X-ray binary systems": null,
+ "particle dark matter": null,
+ "point sources": null,
+ "point-like sources": null,
+ "primordial black holes": null,
+ "pulsar": null,
+ "pulsar halo": null,
+ "pulsar halos": null,
+ "pulsar tails": null,
+ "pulsar wind nebula": null,
+ "pulsar wind nebula DA 495": null,
+ "pulsar wind nebulae": null,
+ "pulsar-like sources": null,
+ "pulsars": null,
+ "quasars": null,
+ "radio galaxies": null,
+ "radio galaxy": null,
+ "radio-bright blazars": null,
+ "radio-loud AGNs": null,
+ "radio-quiet active galactic nuclei": null,
+ "radio-selected blazars": null,
+ "recurrent nova": null,
+ "redbacks": null,
+ "relativistic jets": null,
+ "remnant of Kepler's SN": null,
+ "remnant of Tycho's SN": null,
+ "repeating Fast Radio Bursts": null,
+ "satellite galaxies": null,
+ "shell-type SNRs": null,
+ "shell-type supernova remnants": null,
+ "short GRBs": null,
+ "short Gamma-Ray Burst": null,
+ "short Gamma-Ray Burst (sGRB)": null,
+ "short gamma-ray burst": null,
+ "soft gamma repeaters": null,
+ "soft gamma-ray repeaters": null,
+ "solar cosmic rays": null,
+ "solar flares": null,
+ "spider millisecond pulsars": null,
+ "star forming galaxies": null,
+ "star forming regions": null,
+ "star-forming galaxies": null,
+ "star-forming regions": null,
+ "starburst galaxies": null,
+ "stars": null,
+ "stellar clusters": null,
+ "stellar collapses": null,
+ "sub-threshold GW events": null,
+ "subthreshold sources": null,
+ "superluminous supernovae": null,
+ "supermassive black holes": null,
+ "supernova bursts": null,
+ "supernova remnant": null,
+ "supernova remnants": null,
+ "supernovae": null,
+ "supernovae remnants": null,
+ "thunderclouds": null,
+ "thunderstorms": null,
+ "tidal disruption events": null,
+ "transient astrophysical phenomena": null,
+ "transient events": null,
+ "transient sources": null,
+ "transients": null,
+ "transients phenomena": null,
+ "transitional blazar": null,
+ "transitional blazars": null,
+ "type IIn supernovae": null,
+ "ultra-faint dwarf galaxies": null,
+ "ultra-luminous infrared galaxies": null,
+ "unidentified Fermi-LAT Objects": null,
+ "unidentified Fermi-LAT Objects (UFOs)": null,
+ "unidentified Fermi-LAT sources": null,
+ "unidentified gamma-ray sources": null,
+ "unidentified objects": null,
+ "unresolved gamma-ray background": null,
+ "young SNRs": null,
+ "young massive stellar clusters": null,
+ "young radio galaxies": null,
+ "young radio sources": null,
+ "young radio-loud pulsars": null,
+ "young star cluster": null,
+ "young star clusters": null,
+ "\u03b2 UMa": {
+  "main_id": "* bet UMa",
+  "oid": "534420",
+  "otype": "PM*"
+ },
+ "\u03b3-Cygni": null,
+ "\ud835\udefc Virginis (Spica)": null,
+ "\ud835\udefe-ray emitters": null
+}
