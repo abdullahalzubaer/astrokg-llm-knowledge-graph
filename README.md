@@ -60,6 +60,7 @@ endpoints.yaml   every model and its endpoint (keys in .env)
 ```bash
 python3.10 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 # API keys in .env (never committed): nhr_fau_api, innkube_api, openrouter_api (names from endpoints.yaml)
+.venv/bin/pip install -e ".[graph,app]" && .venv/bin/streamlit run app.py   # demo app on localhost:8501
 ```
 
 Results: [`report/report.pdf`](report/report.pdf).

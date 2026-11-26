@@ -1,0 +1,116 @@
+"""Interactive pictures of parts of the graph (pyvis), used by scripts/visualize.py and the demo app (app.py).
+
+Two pictures: the neighbourhood of one source or experiment (its papers and what they link to), and the papers
+behind an answer (the papers that link what the question names to what the answer returns).
+"""
+
+import html
+import re
+
+from pyvis.network import Network
+from rdflib import RDF, SKOS, Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS
+
+AK = Namespace("https://example.org/astrokg/")
+MAX_PAPERS = 150                                                     # more is unreadable as a picture
+
+# Okabe–Ito colours (colour-blind safe); shape differs too, so colour is never the only cue
+STYLE = {"source": ("#E69F00", "star"), "paper": ("#9E9E9E", "dot"), "experiment": ("#0072B2", "box")}
+LINKS = {AK.usesDataFrom: "uses data from", AK.studies: "studies", AK.mentions: "mentions"}
+
+
+def kind(g: Graph, node) -> str | None:
+    if (node, RDF.type, AK.Source) in g:
+        return "source"
+    if (node, SKOS.inScheme, AK.experiments) in g:
+        return "experiment"
+    return None
+
+
+def label(g: Graph, node) -> str:
+    return str(g.value(node, SKOS.prefLabel) or node.split("/")[-1])
+
+
+def find(g: Graph, name: str):
+    """The source or experiment with this name (official or other spelling, case ignored), or None."""
+    name = name.strip().lower()
+    for pred in (SKOS.prefLabel, SKOS.altLabel):
+        for node, _, lab in g.triples((None, pred, None)):
+            if str(lab).lower() == name and kind(g, node):
+                return node
+    return None
+
+
+def legend_html() -> str:
+    return " &nbsp; ".join(f'<span style="color:{c}">{"★" if s == "star" else "■" if s == "box" else "●"}</span> {k}'
+                           for k, (c, s) in STYLE.items())
+
+
+def _network(g: Graph, papers, nodes, links) -> Network:
+    """papers and nodes (sources/experiments) as a network; an edge for each link of a paper to one of the nodes."""
+    net = Network(height="600px", width="100%", directed=True, cdn_resources="in_line")
+    for node in nodes:
+        colour, shape = STYLE[kind(g, node)]
+        net.add_node(str(node), label=html.escape(label(g, node)), color=colour, shape=shape, size=26,
+                     font={"size": 18, "color": "white" if shape == "box" else "black"})
+    for paper in papers:
+        pid = paper.split("/")[-1]
+        colour, shape = STYLE["paper"]
+        net.add_node(str(paper), label=pid, color=colour, shape=shape, size=10,
+                     title=html.escape(f"{g.value(paper, DCTERMS.title)} ({g.value(paper, DCTERMS.date)})\n"
+                                             f"inspirehep.net/literature/{pid}"))   # text, never HTML
+        for pred in links:
+            for other in g.objects(paper, pred):
+                if other in nodes:
+                    net.add_edge(str(paper), str(other), title=LINKS[pred], color="#BDBDBD",
+                                 dashes=pred == AK.mentions)
+    net.barnes_hut(gravity=-4000, spring_length=120)
+    return net
+
+
+def neighbourhood(g: Graph, centre) -> tuple[str, list]:
+    """A source: its papers and the experiments whose data they use. An experiment: its papers and the sources they
+    study. Returns (html, papers)."""
+    is_source = kind(g, centre) == "source"
+    to_centre, outward = (AK.studies, AK.usesDataFrom) if is_source else (AK.usesDataFrom, AK.studies)
+    papers = sorted(set(g.subjects(to_centre, centre)))
+    nodes = {centre} | {o for p in papers for o in g.objects(p, outward)}
+    return _network(g, papers, nodes, [to_centre, outward]).generate_html(), papers
+
+
+def nodes_in_query(query: str, g: Graph) -> set:
+    """Sources and experiments the query names: by address (exp:MAGIC, src:M_1) or by a name in quotes."""
+    found = set()
+    for prefix, local in re.findall(r"\b(exp|src):([A-Za-z0-9_.+%-]*[A-Za-z0-9_+%-])", query):
+        found.add(URIRef(dict(g.namespaces())[prefix] + local))
+    found |= {find(g, s) for s in re.findall(r'"([^"]+)"', query)}
+    return {n for n in found if n is not None and kind(g, n)}
+
+
+def nodes_in_answer(rows, g: Graph) -> set:
+    """Sources and experiments in the answer: as addresses or as names."""
+    found = set()
+    for row in rows:
+        for v in row:
+            if isinstance(v, URIRef) and kind(g, v):
+                found.add(v)
+            elif isinstance(v, Literal) and (node := find(g, str(v))):
+                found.add(node)
+    return found
+
+
+def papers_behind(query: str, rows, g: Graph) -> tuple[list, set, list]:
+    """The papers behind an answer: papers linked to something the question names and, if the answer has sources or
+    experiments, to one of those. Returns (papers, nodes, links). A heuristic for the picture, not a proof."""
+    asked, answered = nodes_in_query(query, g), nodes_in_answer(rows, g)
+    links = [AK.usesDataFrom, AK.studies] + ([AK.mentions] if "ak:mentions" in query else [])
+    linked = lambda nodes: {p for n in nodes for pred in links for p in g.subjects(pred, n)}
+    if asked and answered:
+        papers = linked(asked) & linked(answered)
+    else:
+        papers = linked(asked or answered)
+    return sorted(papers), asked | answered, links
+
+
+def answer_picture(g: Graph, papers, nodes, links) -> str:
+    return _network(g, papers, nodes, links).generate_html()

@@ -13,7 +13,7 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 | 4 | NL → SPARQL (4a) + benchmark Q2 (4b) | done: 8 models × 30 questions, `results/q2_questions.csv` |
 | 5 | QLoRA fine-tuning (optional) | open |
 | 6 | README results, GitHub | open |
-| 7 | Public demo: Streamlit on HF Spaces, graph from the Turtle file (optional) | open |
+| 7 | Public demo: Streamlit on HF Spaces, graph from the Turtle file (optional) | local app done; public open |
 
 ## Findings
 
@@ -36,6 +36,12 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-26
 
+- **Demo app, local** — `app.py` (Streamlit): tab Ask (question → query → answer, papers behind the answer,
+  their picture), tab Explore (one source or experiment), tab How it works. Drawing code shared with
+  `visualize.py` in `src/astrokg/view.py`. Free models only; runs on localhost.
+- **Demo app, more pages** — left menu with description and graph numbers; Paper inspector (abstract, LLM vs
+  INSPIRE, sky objects with SIMBAD links, raw LLM answer, picture); Tech stack; detailed How it works
+  (numbers from `results/`); downloads: answer as CSV, whole graph as Turtle.
 - **Report: Q2 section** — `make_report.py` writes the Q2 table and numbers (from `results/q2_*.csv`, incl. the new
   `q2_errors.csv`); `report/report.pdf` rebuilt (Q2 section, abstract, cost, limitations).
 - **Step 4b run** — `scripts/04b_score_questions.py`: 8 models × 30 questions (2 retries, 60 s query limit, scorer
