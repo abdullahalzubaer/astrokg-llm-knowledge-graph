@@ -1,10 +1,10 @@
 [README](../README.md) · ← [Step 3: graph](step3_graph.md) · Step 5: QLoRA (not written yet) →
 
-# Step 4: questions in plain English → SPARQL (Q2) (planned)
+# Step 4: questions in plain English → SPARQL (Q2) (4a built, 4b planned)
 
 **Goal:** anyone can ask the graph a question in plain English; an LLM writes the database query (SPARQL), the script
 runs it on the graph and shows the answer (4a). Then we measure how often each LLM writes a query that gives the
-right answer (4b, research question Q2). Not built yet: this doc is the plan. Results: in the report (LaTeX).
+right answer (4b, research question Q2). 4a is built; 4b is planned. Results: in the report (LaTeX).
 
 **Words used here:**
 - **SPARQL** ("sparkle"): the question language for RDF graphs, like SQL for tables. A query is a pattern with blanks
@@ -22,7 +22,8 @@ right answer (4b, research question Q2). Not built yet: this doc is the plan. Re
 | `questions/q2_v1.yaml` | 30 test questions (10 easy, 10 medium, 10 hard), each with its correct query ([D6](#d6)) |
 | `scripts/04_check_questions.py` | checks every correct query against an independent count from the raw files ([D6](#d6)) |
 | `endpoints.yaml`, `src/astrokg/llm.py` | the same models and routing as step 2 ([D5](#d5)) |
-| `scripts/04_ask.py` | 4a: one question → query → answer (to write) |
+| `src/astrokg/sparql.py` | the shared part of 4a and 4b: prompt → LLM → check → one retry → run |
+| `scripts/04_ask.py` | 4a: one question → query → answer table; on an empty answer, "did you mean ...?" ([W4](#w4)) |
 | `scripts/04b_score_questions.py` | 4b: all models × all test questions → scores (to write) |
 
 ## 4a. Question → query → answer
@@ -104,7 +105,8 @@ We do not compare the **queries** (the same question can be written in many ways
 
 <a id="d1"></a>**D1. The LLM gets a description of the graph, not the graph.** The graph (1,800 nodes) is too large
 for a prompt and the LLM only needs its *shape*: the kinds of things, the links, the 10 experiment names, the
-prefixes. Plus 3 example questions with queries (few-shot), which show the style; none is a test question.
+prefixes. Plus 3 example questions with queries (few-shot), which show the style; none is a test question. It also
+asks for only the columns the question asks for ([W2](#w2)).
 
 <a id="d2"></a>**D2. Sky objects are found by name, not by address.** The LLM cannot know that the Crab Nebula is
 `src:M_1` (SIMBAD's ID). So it matches the names stored in step 3 ("Crab Nebula", "Crab", "Crab nebula"), ignoring
@@ -153,8 +155,15 @@ counts as wrong, though a person would accept it.
 <a id="w3"></a>**W3. Right query, wrong fact.** A correct query on a graph with a wrong fact (step 3, W1–W5) gives a
 wrong answer; Q2 does not see this ([D7](#d7)).
 
-<a id="w4"></a>**W4. Names the graph does not have.** A question saying "M1" finds nothing, because the LLM never
-wrote "M1", so the graph has no such name. Fix with more time: look up the question's object names in SIMBAD too.
+<a id="w4"></a>**W4. Names the graph does not have.** A typo ("Crabb Nebula") or another name ("M1": the LLM never
+wrote it in step 3, so the graph does not have it) finds nothing. Experiments are safe: all 10 are in the prompt, so
+the LLM picks the closest ("IcwCube" → `exp:IceCube`); the ~1,000 source names are not. Now: on an empty answer,
+`04_ask.py` compares the names the query searched for with the graph's names by spelling, without an LLM, and
+suggests the closest ("Did you mean: Crab Nebula?"). It cannot know other names: for "M1" it suggests M31, a
+different galaxy. The LLM is not asked to fix names itself: it would silently change the question, and for rare
+objects it may guess wrong. Fix with more time, *entity linking* (the standard step in question answering over
+graphs): before the LLM, match the question's names against the graph's names and SIMBAD, tell the LLM which source
+is meant, and show the match to the user. That changes the prompt, so the benchmark gets a new version.
 
 <a id="w5"></a>**W5. Prompt written by us.** The 3 examples steer the LLM's style; users who ask very differently may
 get worse queries.

@@ -1,6 +1,9 @@
 """Endpoint routing (endpoints.yaml) and pydantic-ai models for every listed LLM."""
 
 import os
+
+os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")  # no startup banner in the terminal
+
 from dataclasses import dataclass
 from pathlib import Path
 

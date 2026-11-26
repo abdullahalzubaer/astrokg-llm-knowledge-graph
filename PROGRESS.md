@@ -10,7 +10,7 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 | 1 | Fetch INSPIRE-HEP papers | done |
 | 2 | LLM extraction (2a) + benchmark Q1 (2b) | done: 8 models × 250 test, Q1 scored, Qwen3.6 chosen; Qwen3.6 × 800 train: 797 valid, 3 time-outs |
 | 3 | RDF knowledge graph (rdflib, SKOS vocabulary) | done: `graph/astrokg.ttl`, 1,050 papers, 9,444 triples |
-| 4 | NL → SPARQL (4a) + benchmark Q2 (4b) | open |
+| 4 | NL → SPARQL (4a) + benchmark Q2 (4b) | 4a done, 4b open |
 | 5 | QLoRA fine-tuning (optional) | open |
 | 6 | README results, GitHub | open |
 | 7 | Public demo: Streamlit on HF Spaces, graph from the Turtle file (optional) | open |
@@ -33,6 +33,10 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-26
 
+- **Step 4a built** — `prompts/sparql_v1.md` (graph description, rules, 3 examples, none from the test),
+  `src/astrokg/sparql.py` (LLM → check: valid, SELECT only → one retry → run) and `scripts/04_ask.py`. Tested:
+  Crab question with Qwen3.6, a count with gpt-oss-120b; retry and refusal paths with a fake model.
+  Empty answer from a misspelled name → "Did you mean ...?" by spelling (no LLM); entity linking noted as W4 fix.
 - **Q2 test questions drafted** — `questions/q2_v1.yaml`, 30 questions (10 easy / medium / hard by a fixed
   rule); `scripts/04_check_questions.py` recomputes every answer from the raw files without SPARQL: 30/30 match. It found two graph bugs, now fixed: `exp:H.E.S.S.`
   (final dot breaks SPARQL → `exp:HESS`) and source URIs merging different names (γ, 𝛾, $γ → `_`; now encoded).
