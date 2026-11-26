@@ -8,25 +8,24 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 |---|---|---|
 | 0 | Repo structure, docs | done |
 | 1 | Fetch INSPIRE-HEP papers | done |
-| 2 | LLM extraction (2a) + benchmark Q1 (2b) | test done (8 models), Q1 scored, Qwen3.6 chosen; train running (Qwen3.6) |
-| 3 | Neo4j knowledge graph | open |
-| 4 | NL → Cypher (4a) + benchmark Q2 (4b) | open |
+| 2 | LLM extraction (2a) + benchmark Q1 (2b) | done: 8 models × 250 test, Q1 scored, Qwen3.6 chosen; Qwen3.6 × 800 train: 797 valid, 3 time-outs |
+| 3 | RDF knowledge graph (rdflib, SKOS vocabulary) | open |
+| 4 | NL → SPARQL (4a) + benchmark Q2 (4b) | open |
 | 5 | QLoRA fine-tuning (optional) | open |
 | 6 | README results, GitHub | open |
-| 7 | Public demo: Streamlit on HF Spaces + Neo4j AuraDB Free (optional) | open |
+| 7 | Public demo: Streamlit on HF Spaces, graph from the Turtle file (optional) | open |
 
 ## Findings
 
 - Data: 1,050 papers (10 experiments × 105): 250 test, 800 train; 2017–2026, median abstract 167 words.
-- 97 % of abstracts contain an alias of their own experiment (1,018 / 1,050): roughly the best recall possible.
+- 97 % of papers name their own experiment in title or abstract (1,018 / 1,050): roughly the best recall possible.
 - 2/3 are conference papers (ICRC proceedings); 78 papers have more than one experiment label.
 - Q1 (`results/q1_extraction.csv`): LLMs beat text search through precision; top 6 models about equal
   (overlapping intervals); best F1 Qwen3.6-35B (free) → chosen for the graph. 7 of 2,000 calls failed (loops, step 2 W1).
 
 ## Decisions waiting on you
 
-1. Docker: `sudo usermod -aG docker $USER`, then log in again (needed for step 3).
-2. Before GitHub: commit the abstracts to the repo, or only the fetch script?
+1. Before GitHub: commit the abstracts to the repo, or only the fetch script?
 
 ## Log (latest; older entries in `docs/log.md`)
 
@@ -34,6 +33,12 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-26
 
+- **Graph: RDF instead of Neo4j** — the posting asks for FAIR, controlled vocabularies, semantic enrichment →
+  RDF + SKOS + SPARQL (rdflib, no server, no Docker). Step 4 becomes NL → SPARQL. Schema in `RESEARCH.md`.
+  Step 3 plan in `docs/step3_graph.md`: only our 10 experiments (D5); source names via SIMBAD (D7).
+- **Train extraction done** — Qwen3.6 × 800 train papers: 797 valid, 3 time-outs left after one retry (loop, W1).
+  The laptop's sleep froze the run (dead connections, no time-out); restarted, it resumed. Docs: short versions
+  of steps 1–2, B2 (LLMs rarely infer unnamed experiments), text search vs graph clarified in how_it_works.
 - **Steps renumbered in run order** — benchmark joins the step it measures: 1 data, 2 extraction + Q1, 3 graph,
   4 NL → Cypher + Q2, 5 QLoRA (old 6), 6 GitHub, 7 demo. `05_score_extraction.py` → `02b_score_extraction.py`;
   `docs/step5_benchmark.md` merged into `docs/step2_extraction.md` (old D1–D4 → D9–D12).

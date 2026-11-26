@@ -1,7 +1,7 @@
 # AGENTS.md
 
 AstroKG: a weekend project (11/2026) to learn LLM-based information extraction, knowledge graphs and
-natural-language-to-Cypher querying on astroparticle physics papers. The owner must be able to **explain every
+natural-language-to-SPARQL querying on astroparticle physics papers. The owner must be able to **explain every
 part in an interview**, so simple and clear beats clever.
 
 **Start here:** `PROGRESS.md`. Read it before working; after every step, update it and add a one-line log entry.

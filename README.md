@@ -1,7 +1,7 @@
 # AstroKG: Building and querying an astroparticle physics knowledge graph with LLMs
 
-LLM-based entity and relation extraction from INSPIRE-HEP papers into a Neo4j knowledge graph,
-natural-language-to-Cypher querying, and a benchmark of several LLMs (plus a QLoRA fine-tuned model).
+LLM-based entity and relation extraction from INSPIRE-HEP papers into an RDF knowledge graph (SKOS vocabulary),
+natural-language-to-SPARQL querying, and a benchmark of several LLMs (plus a QLoRA fine-tuned model).
 
 ## Where to read
 
@@ -18,8 +18,8 @@ Steps, in the order they run (each doc: what we do and why; results go in the re
 |---|---|---|---|
 | 1 | Fetch 1,050 papers with INSPIRE's experiment labels | [`step1_data.md`](docs/step1_data.md) | `01_fetch_inspire.py` |
 | 2 | LLM extraction (2a), benchmark Q1 against INSPIRE + choose the model (2b) | [`step2_extraction.md`](docs/step2_extraction.md) | `02_extract.py`, `02b_score_extraction.py` |
-| 3 | Neo4j graph from all papers (best model) | not yet | |
-| 4 | NL question → Cypher (4a), benchmark Q2 (4b) | not yet | |
+| 3 | RDF graph from all papers (best model), vocabulary as SKOS | [`step3_graph.md`](docs/step3_graph.md) (plan) | `03_build_graph.py` (to write) |
+| 4 | NL question → SPARQL (4a), benchmark Q2 (4b) | not yet | |
 | 5 | QLoRA fine-tuned small model (optional) | not yet | |
 
 | Status and plan | |
@@ -32,8 +32,8 @@ Steps, in the order they run (each doc: what we do and why; results go in the re
 ## Pipeline
 
 ```
-INSPIRE API ─► papers ─► LLM extraction ─► Neo4j graph ─► NL question → Cypher ─► answer
-  step 1                   step 2a            step 3        step 4a
+INSPIRE API ─► papers ─► LLM extraction ─► RDF graph ─► NL question → SPARQL ─► answer
+  step 1                   step 2a            step 3      step 4a
                            step 2b: benchmark Q1,           step 4b: benchmark Q2
                            choose the model
 step 5 (optional): QLoRA small model trained on the best model's extraction
@@ -44,7 +44,7 @@ step 5 (optional): QLoRA small model trained on the best model's extraction
 ```
 data/        papers.jsonl (1,050 INSPIRE papers), raw API pages; built by step 1, never edited by hand
 vocab/       controlled vocabulary of experiments (hand-made)
-prompts/     versioned prompts (extraction, NL → Cypher)
+prompts/     versioned prompts (extraction, NL → SPARQL)
 scripts/     one script per step: 01_fetch_inspire.py, 02_extract.py, 02b_score_extraction.py (b = benchmark)
 src/astrokg/ shared code: LLM client, schema, graph loading, metrics
 results/     numbers only (tables, metrics), committed

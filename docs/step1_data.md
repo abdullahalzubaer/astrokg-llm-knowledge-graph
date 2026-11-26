@@ -104,7 +104,7 @@ One request = 100 papers. Every experiment needed 2 pages (not all of the first 
 ## Numbers
 
 - 1,050 papers = 10 experiments × 105; 250 test, 800 train; years 2017–2026; median abstract 167 words.
-- 1,018 abstracts (97 %) name their own experiment → roughly the best recall an LLM can reach ([W4](#w4)).
+- 1,018 papers (97 %) name their own experiment in title or abstract → roughly the best recall an LLM can reach ([W4](#w4)).
 - 687 conference papers, 363 journal articles ([W2](#w2)); 78 papers have more than one experiment label.
 
 ## Run it again
@@ -180,7 +180,9 @@ collaboration itself.
 "Fermi-LAT" in an IceCube paper it may be right but look wrong → precision is only approximate (step 2 counts
 how many such names do appear in the abstract).
 
-<a id="w4"></a>**W4.** 32 abstracts contain no name of their own experiment: hard or impossible to extract.
+<a id="w4"></a>**W4.** 32 papers never name (one of) their labelled experiments in title or abstract. The label is still known
+(INSPIRE sets it from the paper's metadata, e.g. the author list), but the LLM can only guess or infer it from hints
+("KM3-230213A" is a KM3NeT event, paper 3167115). They lower the best possible recall; 6 are in the test set.
 
 ---
 
@@ -205,3 +207,36 @@ like any other error.
 | Is the sample representative? | No: only collaboration papers, mostly conference papers ([W1](#w1), [W2](#w2)) |
 | What if the API fails? | 3 attempts, 5 s wait between them; 1 s pause after every request |
 | What would you improve? | Proper 429 handling (wait as long as INSPIRE asks), full texts from arXiv, balance by year and paper type, a domain expert checks a sample |
+
+---
+
+## Short version
+
+**Why:** to check whether an LLM finds a paper's experiment, we need papers whose correct answer is already known.
+Labelling by hand would need physics expertise, so we use labels someone else made.
+
+**Where from:** INSPIRE-HEP, the paper database of the particle physics community (run by CERN, DESY, Fermilab and
+others). People there label many papers with their experiment (e.g. `ICECUBE`). That label is our ground truth.
+
+**What we did:**
+1. Chose 10 experiments: neutrino telescopes (IceCube, KM3NeT, ANTARES), gamma-ray telescopes (H.E.S.S., MAGIC,
+   VERITAS, HAWC, LHAASO, Fermi-LAT), cosmic rays (Pierre Auger).
+2. For each, asked the INSPIRE API for the collaboration's papers from 2016 on, newest first (20 requests in total).
+3. Kept a paper only if its abstract has at least 50 words, INSPIRE labels it with that experiment, and it is not
+   already kept (joint papers would appear twice).
+4. Stopped at 105 papers per experiment: 1,050 papers.
+5. Split each experiment's papers at random (fixed seed): 25 test + 80 train → 250 test papers to score the LLMs,
+   800 train papers for the optional fine-tuning. The graph (step 3) gets all 1,050.
+6. Saved INSPIRE's raw answers, so the same dataset can be rebuilt.
+
+**The vocabulary** (`vocab/experiments.yaml`): one experiment has many names ("HESS", "H.E.S.S.", "High Energy
+Stereoscopic System"); a computer treats each spelling as a different thing. The file gives each experiment one
+official name and lists its other spellings. Every step uses it, already this one (INSPIRE writes `HESS`, `KM3Net`).
+
+**Weaknesses:**
+- Only collaboration papers, two thirds conference papers: not typical of the field.
+- INSPIRE labels only the paper's own experiment, not every experiment it mentions.
+- 32 papers never name their own experiment in title or abstract: the label is known, but hard to extract.
+
+**Interview line:** *"I took 1,050 papers from the INSPIRE-HEP API and used INSPIRE's human-made experiment labels
+as ground truth, so I didn't have to label anything by hand."*

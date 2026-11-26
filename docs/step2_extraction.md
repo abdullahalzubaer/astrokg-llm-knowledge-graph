@@ -1,4 +1,4 @@
-[README](../README.md) · ← [Step 1: data](step1_data.md) · Step 3: graph (not written yet) →
+[README](../README.md) · ← [Step 1: data](step1_data.md) · [Step 3: graph](step3_graph.md) →
 
 # Step 2: LLM extraction and its benchmark (Q1)
 
@@ -128,6 +128,12 @@ e.g. *"the IceCube Upgrade is expected to be installed in less than a year"* (pa
 - **Why Gen2 does not:** counted as IceCube, the Auger paper above would get "IceCube" although INSPIRE says it is
   not an IceCube paper.
 
+<a id="b2"></a>**B2. LLMs can infer an experiment the text does not name, but rarely.** Paper 3167115 names only the
+event "KM3-230213A"; 4 of 8 models still answered KM3NeT (training knowledge; text search cannot). Of the 9 test
+labels not named in the text, the models inferred at most this one, except Claude Haiku, which also listed the
+telescopes of a famous M87 campaign (4 right, plus 6 not in our list) (ad-hoc check, 11/2026). A few "unnamed" ones are
+only formatting (`\textit{Fermi}-LAT`), which text search misses too.
+
 ## Weaknesses
 
 <a id="w1"></a>**W1. A fixed list can trap the model.** In multi-wavelength papers (X-ray, radio telescopes) the model
@@ -160,3 +166,34 @@ an IceCube paper, it may be right. The script counts how many such "extra" names
 | Why micro F1? | Each paper can have several experiments; summing first weights every decision equally |
 | How do you know two models really differ? | Bootstrap interval; overlapping intervals → no clear winner ([D12](#d12)) |
 | What would you do with more time? | LLM judge or expert check for precision, more papers per experiment, fresh test set for the chosen model ([W4](#w4)) |
+
+---
+
+## Short version
+
+**2a. The LLM fills in a form.** For each paper it reads title + abstract and returns:
+which experiment's data the paper **uses**, which it only **mentions**, what is detected (messenger) and which sky
+objects (sources). The server must answer in exactly this form (JSON mode); Pydantic checks it, and a bad answer
+is sent back once more. The vocabulary turns every spelling into one official name.
+
+**Who:** 8 models (6 free on university servers, 2 paid Claude) on the 250 test papers; the winner (Qwen3.6, free)
+then on the 800 train papers.
+
+**2b. We score it.** Only "uses" is compared with INSPIRE's label:
+- Precision: of the experiments it named, how many are right?
+- Recall: of the right ones, how many did it find?
+- F1: both in one number, with a 95 % interval (overlapping intervals = no clear winner).
+
+Baseline: plain text search for the names (no LLM).
+
+**What we found** (numbers: [report](../report/report.pdf)):
+- Text search finds almost everything but also counts every mention → low precision.
+- LLMs tell "used" from "mentioned" → higher precision and higher F1. That is their advantage.
+- The best models are about equal; Qwen3.6 was chosen: top F1 and free. The smallest model is worse than text search.
+- Rarely, an LLM names an experiment the text does not (KM3-230213A → KM3NeT, [B2](#b2)).
+
+**Weaknesses:** INSPIRE labels only the main experiment (some "wrong" extras are right); vocabulary and winner
+were tuned on the same test papers; a fixed messenger list made some models loop until the time-out.
+
+**Interview line:** *"I benchmarked eight LLMs on extracting experiments from 250 abstracts against INSPIRE's labels,
+with a keyword baseline. The LLMs beat keywords through precision: they tell a paper's own data from a mention."*
