@@ -24,7 +24,7 @@ right answer (4b, research question Q2). Numbers: printed by the script; results
 | `endpoints.yaml`, `src/astrokg/llm.py` | the same models and routing as step 2 ([D5](#d5)) |
 | `src/astrokg/sparql.py` | the shared part of 4a and 4b: prompt → LLM → check → up to two retries → run (≤ 60 s); scorer |
 | `scripts/04_ask.py` | 4a: one question → query → answer table; on an empty answer, "did you mean ...?" ([W4](#w4)) |
-| `scripts/04b_score_questions.py` | 4b: all models × all test questions → `results/q2_questions.csv`, `q2_per_question.csv` |
+| `scripts/04b_score_questions.py` | 4b: all models × all test questions → `results/q2_questions.csv`, `q2_per_question.csv`, `q2_errors.csv` (why each wrong answer is wrong) |
 
 ## 4a. Question → query → answer
 

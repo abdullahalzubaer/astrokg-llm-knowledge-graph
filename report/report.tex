@@ -29,8 +29,10 @@ Can LLMs build a knowledge graph of astroparticle physics papers? \nModels{} LLM
 \nTest{} INSPIRE-HEP papers and return, as validated JSON, the experiments whose data the paper uses. Against
 INSPIRE's curated experiment labels, the best model (\qOneBestModel) reaches F1 \qOneBestF{} (95\,\% CI
 \qOneBestCI); a text search for the experiment names reaches \qOneBaseF. The LLMs gain through precision: text
-search finds almost every experiment but cannot tell a paper's own data from a mention. Querying the graph in
-natural language (Q2) follows.
+search finds almost every experiment but cannot tell a paper's own data from a mention. The best model's answers
+for all \nPapers{} papers form an RDF knowledge graph. Asked \nQuestions{} questions in plain English, \qTwoPerfect{} of
+the \nModels{} LLMs write a SPARQL query with the right answer for every one (Q2); only the smallest model fails
+often (\qTwoWorstCorrect/\nQuestions).
 \end{abstract}
 
 \maketitle
@@ -47,7 +49,7 @@ benchmark, \nTrain{} train papers for the graph and fine-tuning. The correct ans
 
 \textbf{Extraction.} One call per paper: instructions, title and abstract, and the JSON schema of the answer as
 \code{response\_format} (JSON mode, pydantic-ai). The answer lists the experiments whose data the paper uses, those
-it only mentions, the messengers and the sources; Pydantic validates it, an invalid answer is sent back once more.
+it only mentions, the messengers and the sources; Pydantic validates it, an invalid answer is sent back, at most twice.
 Experiment names are mapped onto a controlled vocabulary (one official name, its other spellings).
 
 \textbf{Methods.} A text search (an experiment counts as found if one of its names appears in title or abstract;
@@ -92,13 +94,55 @@ often lists the paper's own experiment as only mentioned. The failed calls are l
 the model wanted ``X-rays'' as a messenger, the schema allowed only four values, and it repeated ``gamma ray''
 until the time-out.
 
-\section{Cost}\label{sec:cost}
-
-The free models cost nothing (university gateways); the two paid models cost \costTotal{} for the \nTest{} papers.
-
 \section{Q2: natural language to SPARQL}\label{sec:q2}
 
-\ph{after step 4}
+\textbf{Graph.} The answers of \qOneBestModel{} for all \nPapers{} papers, as an RDF graph (rdflib): papers
+(INSPIRE's address as ID), the experiments whose data they use or only mention, the sources they study, and each
+experiment's messengers from the vocabulary (SKOS). Source names are unified with the SIMBAD catalogue
+(``Crab'', ``Crab Nebula'' $\to$ one node).
+
+\textbf{Method.} The LLM gets a short description of the graph (its links, the \nExperiments{} experiment
+addresses, how to find a source by name), three example questions with their queries (none from the test) and the
+question, and returns a SPARQL query. The query is checked (valid, read-only \code{SELECT}, at most 60\,s); on an
+error the message is sent back, at most twice, as in Q1.
+
+\textbf{Test.} \nQuestions{} questions written before any model run, \nQuestionsLevel{} per level by a fixed rule
+(easy: a single lookup; medium: one hurdle, such as finding a source by name, a count per group or a top list; hard:
+two or more, or ``not'', ``at least $N$'', two paths that must meet). Each correct query was checked against a
+second count from the raw files, without the graph.
+
+\textbf{Scoring.} Execution accuracy: the model's query and the correct query are both run, and their answers
+compared as sets of rows (row and column order ignored). An experiment or source counts the same as its address or
+any of its names. Strict: an extra column is wrong, as the prompt asks for only the columns the question asks for.
+
+\begin{table}[htbp]
+\caption{Q2 on the \nQuestions{} questions (\nQuestionsLevel{} per level). Correct answers with 95\,\% bootstrap
+interval over the questions; retried: questions that needed a second query; seconds per question: mean. \S: paid
+model.}
+\label{tab:q2}
+\small
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+Model & Correct & 95\,\% CI & Easy & Medium & Hard & Retried & sec/q & Cost \\
+\midrule
+\tabinput{generated/q2_table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reading.} \qTwoPerfectModels{} answer every question. The test is too easy to rank the strong models: it
+separates only the weakest, \qTwoWorstModel{} (\qTwoWorstCorrect/\nQuestions; \qTwoWorstInvalid{} questions without
+a valid query after three tries). Errors grow with the level.
+
+\textbf{Errors.} Of the \qTwoOthersWrong{} wrong answers of the other models, \qTwoOthersExtra{} hold the right items
+plus a count the question did not ask for. The rest are real mistakes: a model counted Pierre Auger (cosmic rays)
+as a gamma-ray experiment, and two models read ``sources studied by papers from at least 7 experiments'' as any
+link to an experiment, mentions included.
+
+\section{Cost}\label{sec:cost}
+
+The free models cost nothing (university gateways); the two paid models cost \costTotal{} for the \nTest{} papers
+(Q1) and \costQTwo{} for the \nQuestions{} questions (Q2).
 
 \section{Limitations}\label{sec:limits}
 
@@ -109,6 +153,10 @@ The free models cost nothing (university gateways); the two paid models cost \co
   outputs (the same for every method), and the best model was chosen on the papers it is scored on.
 \item \textbf{Sample.} Only collaboration papers with an INSPIRE label, two thirds conference papers; 25 test
   papers per experiment.
+\item \textbf{Q2 test.} \nQuestions{} questions, written by us with Claude's help (two tested models are Claude
+  models) and checked by hand; too easy for the strong models. The correct answers come from the same graph, so Q2
+  measures query writing, not whether the graph's facts are true. Names the graph does not have (typos, other
+  names such as ``M1'') find nothing.
 \end{itemize}
 
 \end{document}

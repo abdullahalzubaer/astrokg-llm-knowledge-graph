@@ -1,0 +1,26 @@
+model,id,level,kind
+gpt-oss-120b,q25,hard,extra column
+gpt-oss-120b,q26,hard,other
+gpt-oss-120b,q27,hard,empty
+ibm-granite/granite-4.1-3b,q02,easy,no valid query
+ibm-granite/granite-4.1-3b,q04,easy,no valid query
+ibm-granite/granite-4.1-3b,q10,easy,no valid query
+ibm-granite/granite-4.1-3b,q11,medium,no valid query
+ibm-granite/granite-4.1-3b,q12,medium,no valid query
+ibm-granite/granite-4.1-3b,q14,medium,other
+ibm-granite/granite-4.1-3b,q16,medium,other
+ibm-granite/granite-4.1-3b,q17,medium,empty
+ibm-granite/granite-4.1-3b,q18,medium,extra column
+ibm-granite/granite-4.1-3b,q19,medium,no valid query
+ibm-granite/granite-4.1-3b,q20,medium,empty
+ibm-granite/granite-4.1-3b,q21,hard,other
+ibm-granite/granite-4.1-3b,q24,hard,empty
+ibm-granite/granite-4.1-3b,q25,hard,extra column
+ibm-granite/granite-4.1-3b,q26,hard,other
+ibm-granite/granite-4.1-3b,q27,hard,no valid query
+ibm-granite/granite-4.1-3b,q30,hard,empty
+claude-sonnet-5.5,q24,hard,extra column
+claude-haiku-5.5,q19,medium,extra column
+claude-haiku-5.5,q24,hard,extra column
+claude-haiku-5.5,q25,hard,extra column
+claude-haiku-5.5,q27,hard,other

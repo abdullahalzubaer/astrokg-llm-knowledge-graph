@@ -64,18 +64,29 @@ async def run_model(model, questions, g, prompt, out_dir, concurrency):
     print(f"{model}: {len(todo)} new, {len(questions) - len(todo)} already done")
 
 
-def bootstrap(hits: list[int], n: int = 2000, seed: int = 0) -> tuple[float, float]:
-    """95% interval of the accuracy, resampling the questions (W1: 30 questions give wide intervals)."""
+def bootstrap(hits: list[int], n: int = 1000, seed: int = 42) -> tuple[float, float]:
+    """95% interval of the accuracy, resampling the questions (as in step 2; W1: 30 questions give wide intervals)."""
     rnd = random.Random(seed)
     means = sorted(sum(rnd.choices(hits, k=len(hits))) / len(hits) for _ in range(n))
     return means[int(0.025 * n)], means[int(0.975 * n) - 1]
+
+
+def error_kind(row, got, want) -> str:
+    """Why an answer is wrong: no valid query / right items plus an extra column (W2) / empty / other."""
+    if not row["ok"]:
+        return "no valid query"
+    if len(got) == len(want) and all(any(set(w) < set(r) for r in got) for w in want):
+        return "extra column"
+    if not got or got == {("0",)}:
+        return "empty"
+    return "other"
 
 
 def score(models, questions, g, out_dir):
     scorer = Scorer(g)
     gold = {q["id"]: scorer.answer(run_query(q["sparql"], g)[1]) for q in questions}
     prices = {m: e.get("price", [0.0, 0.0]) for m, e in yaml.safe_load(ENDPOINTS_FILE.read_text())["models"].items()}
-    summary, per_question = [], {q["id"]: {"id": q["id"], "level": q["level"]} for q in questions}
+    summary, errors, per_question = [], [], {q["id"]: {"id": q["id"], "level": q["level"]} for q in questions}
     for model in models:
         rows = last_rows(out_dir / f"{slug(model)}.jsonl")
         if not rows:
@@ -83,8 +94,12 @@ def score(models, questions, g, out_dir):
         hits = {}
         for q in questions:
             r = rows.get(q["id"])
-            hits[q["id"]] = int(bool(r and r["ok"] and scorer.answer(run_query(r["query"], g)[1]) == gold[q["id"]]))
+            got = scorer.answer(run_query(r["query"], g)[1]) if r and r["ok"] else set()
+            hits[q["id"]] = int(bool(r) and got == gold[q["id"]])
             per_question[q["id"]][model] = hits[q["id"]] if r else ""
+            if r and not hits[q["id"]]:
+                errors.append({"model": model, "id": q["id"], "level": q["level"],
+                               "kind": error_kind(r, got, gold[q["id"]])})
         answered = [rows[q["id"]] for q in questions if q["id"] in rows]
         price_in, price_out = prices.get(model, [0.0, 0.0])
         low, high = bootstrap(list(hits.values()))
@@ -106,6 +121,10 @@ def score(models, questions, g, out_dir):
         w = csv.DictWriter(f, fieldnames=list(summary[0]))
         w.writeheader()
         w.writerows(summary)
+    with open(RESULTS / "q2_errors.csv", "w", newline="") as f:                     # every wrong answer, by kind
+        w = csv.DictWriter(f, fieldnames=["model", "id", "level", "kind"])
+        w.writeheader()
+        w.writerows(errors)
     with open(RESULTS / "q2_per_question.csv", "w", newline="") as f:              # 1 = right, 0 = wrong
         w = csv.DictWriter(f, fieldnames=["id", "level", *[s["model"] for s in summary]])
         w.writeheader()
@@ -117,7 +136,7 @@ def score(models, questions, g, out_dir):
         print(f"| {s['model']} | {s['correct']}/{s['questions']} | {s['accuracy']:.2f} ({s['ci_low']:.2f}–{s['ci_high']:.2f}) "
               f"| {s['easy']} | {s['medium']} | {s['hard']} | {s['valid']} | {s['retried']} | {s['sec_per_question']} "
               f"| ${s['cost_usd']:.3f} |")
-    print("\nwritten: results/q2_questions.csv, results/q2_per_question.csv")
+    print("\nwritten: results/q2_questions.csv, q2_per_question.csv, q2_errors.csv")
 
 
 def main():

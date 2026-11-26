@@ -36,6 +36,8 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-26
 
+- **Report: Q2 section** — `make_report.py` writes the Q2 table and numbers (from `results/q2_*.csv`, incl. the new
+  `q2_errors.csv`); `report/report.pdf` rebuilt (Q2 section, abstract, cost, limitations).
 - **Step 4b run** — `scripts/04b_score_questions.py`: 8 models × 30 questions (2 retries, 60 s query limit, scorer
   tested on 17 alternative queries). Claude cost $0.11. Results above; errors sorted by kind (extra column,
   empty, other, no valid query).
