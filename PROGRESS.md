@@ -10,7 +10,7 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 | 1 | Fetch INSPIRE-HEP papers | done |
 | 2 | LLM extraction (2a) + benchmark Q1 (2b) | done: 8 models × 250 test, Q1 scored, Qwen3.6 chosen; Qwen3.6 × 800 train: 797 valid, 3 time-outs |
 | 3 | RDF knowledge graph (rdflib, SKOS vocabulary) | done: `graph/astrokg.ttl`, 1,050 papers, 9,444 triples |
-| 4 | NL → SPARQL (4a) + benchmark Q2 (4b) | 4a done, 4b open |
+| 4 | NL → SPARQL (4a) + benchmark Q2 (4b) | done: 8 models × 30 questions, `results/q2_questions.csv` |
 | 5 | QLoRA fine-tuning (optional) | open |
 | 6 | README results, GitHub | open |
 | 7 | Public demo: Streamlit on HF Spaces, graph from the Turtle file (optional) | open |
@@ -22,6 +22,9 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 - 2/3 are conference papers (ICRC proceedings); 78 papers have more than one experiment label.
 - Q1 (`results/q1_extraction.csv`): LLMs beat text search through precision; top 6 models about equal
   (overlapping intervals); best F1 Qwen3.6-35B (free) → chosen for the graph. 7 of 2,000 calls failed (loops, step 2 W1).
+- Q2 (`results/q2_questions.csv`): 4 free models 30/30 (DeepSeek-V4-Flash, Qwen3.6, qwen38-27b, Gemma4-31B),
+  Claude Sonnet 5.5 29, gpt-oss-120b 27, Claude Haiku 5.5 26, Granite-3B 13. Ceiling: the test does not separate
+  the top models. Most errors of the big models: right items plus an extra count column (W2); real errors on q26/q27.
 
 ## Decisions waiting on you
 
@@ -33,6 +36,9 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-26
 
+- **Step 4b run** — `scripts/04b_score_questions.py`: 8 models × 30 questions (2 retries, 60 s query limit, scorer
+  tested on 17 alternative queries). Claude cost $0.11. Results above; errors sorted by kind (extra column,
+  empty, other, no valid query).
 - **Step 4a built** — `prompts/sparql_v1.md` (graph description, rules, 3 examples, none from the test),
   `src/astrokg/sparql.py` (LLM → check: valid, SELECT only → one retry → run) and `scripts/04_ask.py`. Tested:
   Crab question with Qwen3.6, a count with gpt-oss-120b; retry and refusal paths with a fake model.

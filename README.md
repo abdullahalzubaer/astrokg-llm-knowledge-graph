@@ -19,7 +19,7 @@ Steps, in the order they run (each doc: what we do and why; results go in the re
 | 1 | Fetch 1,050 papers with INSPIRE's experiment labels | [`step1_data.md`](docs/step1_data.md) | `01_fetch_inspire.py` |
 | 2 | LLM extraction (2a), benchmark Q1 against INSPIRE + choose the model (2b) | [`step2_extraction.md`](docs/step2_extraction.md) | `02_extract.py`, `02b_score_extraction.py` |
 | 3 | RDF graph from all papers (best model), vocabulary as SKOS | [`step3_graph.md`](docs/step3_graph.md) | [`03_build_graph.py`](scripts/03_build_graph.py) |
-| 4 | NL question → SPARQL (4a), benchmark Q2 (4b) | [`step4_questions.md`](docs/step4_questions.md) (plan) | `04_ask.py`, `04b_score_questions.py` (to write) |
+| 4 | NL question → SPARQL (4a), benchmark Q2 (4b) | [`step4_questions.md`](docs/step4_questions.md) | [`04_ask.py`](scripts/04_ask.py), [`04b_score_questions.py`](scripts/04b_score_questions.py) |
 | 5 | QLoRA fine-tuned small model (optional) | not yet | |
 
 | Status and plan | |
@@ -44,9 +44,11 @@ step 5 (optional): QLoRA small model trained on the best model's extraction
 ```
 data/        papers.jsonl (1,050 INSPIRE papers), raw API pages; built by step 1, never edited by hand
 vocab/       controlled vocabulary of experiments (hand-made)
+graph/       astrokg.ttl (the RDF graph) and the SIMBAD cache; built by step 3
+questions/   q2_v1.yaml: the 30 frozen test questions with correct SPARQL (step 4b)
 prompts/     versioned prompts (extraction, NL → SPARQL)
-scripts/     one script per step: 01_fetch_inspire.py, 02_extract.py, 02b_score_extraction.py (b = benchmark)
-src/astrokg/ shared code: LLM client, schema, graph loading, metrics
+scripts/     one script per step (0Nb = benchmark of step N), plus query.py and visualize.py to explore the graph
+src/astrokg/ shared code: LLM client, schema, vocabulary, metrics, SPARQL (ask, check, score)
 results/     numbers only (tables, metrics), committed
 runs/        raw LLM outputs per run (git-ignored)
 tests/       small unit tests

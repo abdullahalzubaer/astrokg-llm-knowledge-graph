@@ -1,10 +1,10 @@
 [README](../README.md) · ← [Step 3: graph](step3_graph.md) · Step 5: QLoRA (not written yet) →
 
-# Step 4: questions in plain English → SPARQL (Q2) (4a built, 4b planned)
+# Step 4: questions in plain English → SPARQL (Q2)
 
 **Goal:** anyone can ask the graph a question in plain English; an LLM writes the database query (SPARQL), the script
 runs it on the graph and shows the answer (4a). Then we measure how often each LLM writes a query that gives the
-right answer (4b, research question Q2). 4a is built; 4b is planned. Results: in the report (LaTeX).
+right answer (4b, research question Q2). Numbers: printed by the script; results in the report (LaTeX).
 
 **Words used here:**
 - **SPARQL** ("sparkle"): the question language for RDF graphs, like SQL for tables. A query is a pattern with blanks
@@ -22,16 +22,16 @@ right answer (4b, research question Q2). 4a is built; 4b is planned. Results: in
 | `questions/q2_v1.yaml` | 30 test questions (10 easy, 10 medium, 10 hard), each with its correct query ([D6](#d6)) |
 | `scripts/04_check_questions.py` | checks every correct query against an independent count from the raw files ([D6](#d6)) |
 | `endpoints.yaml`, `src/astrokg/llm.py` | the same models and routing as step 2 ([D5](#d5)) |
-| `src/astrokg/sparql.py` | the shared part of 4a and 4b: prompt → LLM → check → one retry → run |
+| `src/astrokg/sparql.py` | the shared part of 4a and 4b: prompt → LLM → check → up to two retries → run (≤ 60 s); scorer |
 | `scripts/04_ask.py` | 4a: one question → query → answer table; on an empty answer, "did you mean ...?" ([W4](#w4)) |
-| `scripts/04b_score_questions.py` | 4b: all models × all test questions → scores (to write) |
+| `scripts/04b_score_questions.py` | 4b: all models × all test questions → `results/q2_questions.csv`, `q2_per_question.csv` |
 
 ## 4a. Question → query → answer
 
 ```
 send to the LLM: instructions + description of the graph + the question                  [D1] [D2]
 LLM returns a SPARQL query
-check it: valid SPARQL? only reading (SELECT)? → if not, error back to the LLM, one more try [D3] [D4]
+check it: valid SPARQL? only reading (SELECT)? runs ≤ 60 s? → if not, error back, ≤ 2 more tries [D3] [D4]
 run it on the graph → table of results
 ```
 
@@ -71,7 +71,7 @@ SELECT ?exp (COUNT(?paper) AS ?n) WHERE {          # give me: experiment, number
 ```
 for each model:                                                         [D5]
   for each test question:                                               [D6]
-    4a → the LLM's answer (empty if the query fails twice)
+    4a → the LLM's answer (empty if all 3 tries fail)
     compare with the answer of the hand-written correct query           [D7] [D8]
   share of questions answered correctly, overall and per level; also: valid queries, retries, seconds   [D9]
 write results/q2_questions.csv
@@ -86,18 +86,18 @@ We do not compare the **queries** (the same question can be written in many ways
 |---|---|---|
 | uses `exp:MAGIC` directly instead of the name filter, otherwise the same | same table | **right**: different query, same answer |
 | uses `ak:mentions` instead of `ak:usesDataFrom` | other experiments, other counts | **wrong** |
-| SPARQL with a typo, twice | no answer | **wrong** (and counted as invalid) |
+| SPARQL with a typo, 3 times | no answer | **wrong** (and counted as invalid) |
 
-### Example test questions (easy → hard)
+### Example test questions (from `questions/q2_v1.yaml`)
 
-| # | Question | What it tests |
-|---|---|---|
-| 1 | How many papers use IceCube data? | count |
-| 2 | Which experiments detect neutrinos? | vocabulary link (`ak:detects`) |
-| 3 | Which experiments have papers on the Crab Nebula? | find a source by name, group |
-| 4 | Which 5 sources are studied most by gamma-ray experiments? | two links + top list |
-| 5 | Which sources were studied by both a neutrino and a gamma-ray experiment? | joins two paths (the graph's strength) |
-| 6 | How many papers use KM3NeT data, per year? | dates, grouping |
+| # | Level | Question | What it tests |
+|---|---|---|---|
+| q01 | easy | How many papers use IceCube data? | count |
+| q05 | easy | Which experiments detect neutrinos? | vocabulary link (`ak:detects`) |
+| q12 | medium | Which experiments' data are used in papers on the Crab? | find a source by another name |
+| q16 | medium | How many papers using KM3NeT data were published in each year? | dates, grouping |
+| q24 | hard | Which 5 sources are studied in the most papers that use data from a gamma-ray experiment? | two links + top list |
+| q26 | hard | Which sources are studied both in papers using data from a neutrino experiment and in papers using data from a gamma-ray experiment? | joins two paths (the graph's strength) |
 
 ---
 
@@ -116,8 +116,10 @@ case. Experiments have only 10 names, so they are listed and used directly (`exp
 (e.g. delete or insert) is refused. The graph cannot be changed by an LLM, which also matters for the public demo
 (step 7).
 
-<a id="d4"></a>**D4. One retry with the error message.** Invalid SPARQL → the error is sent back and the LLM tries
-once more, as in step 2. The share of queries that needed the retry is reported.
+<a id="d4"></a>**D4. Up to two retries with the error message, as in step 2.** Invalid SPARQL, not a SELECT, or
+running longer than 60 s → the error is sent back and the LLM tries again (at most 3 calls). Only errors trigger a
+retry, never a wrong or empty answer: the script cannot know it in 4a, and in 4b it would be cheating. The share of
+questions that needed a retry is reported. The query runs in a separate process that is stopped after 60 s.
 
 <a id="d5"></a>**D5. Same models as step 2, free ones first.** So Q1 and Q2 compare the same models. Temperature 0
 where allowed. The paid Claude models only with approval.
@@ -134,10 +136,11 @@ adjusted to what the LLMs do well (step 2, W2). The owner checks them before the
 <a id="d7"></a>**D7. The correct answer comes from the same graph.** The hand-written query runs on the same file.
 Q2 thus measures only *query writing*; whether the graph's facts are true is Q1's job.
 
-<a id="d8"></a>**D8. Execution accuracy.** Both answers are compared as sets of rows: row order and column names
-ignored (a top list is judged by *which* items are in it), numbers must match exactly. An experiment or source counts
-the same whether returned as its address (`src:M_1`) or by one of its names ("Crab Nebula"). Tested before any model
-run: 7 different but correct queries were scored right, 5 wrong ones wrong.
+<a id="d8"></a>**D8. Execution accuracy.** Both answers are compared as sets of rows: row order
+and column order and names ignored (a top list is judged by *which* items are in it), numbers must match exactly
+(114 = "114"). An experiment or source counts the same whether returned as its address (`src:M_1`) or by one of its
+names ("Crab Nebula"); returned as both in one row, it counts once. Tested before the model runs: 11 different but
+correct queries were scored right, 6 wrong ones wrong. Also: a 95% interval per model (bootstrap over the questions).
 
 <a id="d9"></a>**D9. Also reported:** valid queries (no error), retries, seconds per question. A model with good
 answers but many retries is slower and costs more.
@@ -150,7 +153,8 @@ run on ours. Fix with more time: as LC-QuAD and SciQA did, write a few question 
 sources and experiments (~100 questions).
 
 <a id="w2"></a>**W2. Strict scoring.** An answer with an extra column (names *and* counts when only names were asked)
-counts as wrong, though a person would accept it.
+counts as wrong, though a person would accept it. The prompt asks for only the columns asked for, so all models get
+the same warning. (The same thing twice, an experiment as address and name, is not an extra column: [D8](#d8).)
 
 <a id="w3"></a>**W3. Right query, wrong fact.** A correct query on a graph with a wrong fact (step 3, W1–W5) gives a
 wrong answer; Q2 does not see this ([D7](#d7)).

@@ -3,7 +3,7 @@
 # How it works (start here)
 
 The whole project end to end: what each step does, one paper followed through all steps, what is hand-made vs
-automatic. Steps 4–5 are not built yet (marked *planned*).
+automatic. Step 5 (optional) is not built yet.
 
 **In one sentence:** LLMs read physics abstracts and fill a knowledge graph; people ask the graph questions in plain
 language, an LLM turns them into database queries; every LLM step is measured against INSPIRE's labels.
@@ -16,8 +16,8 @@ language, an LLM turns them into database queries; every LLM step is measured ag
 | 2a | **LLM** | title + abstract → JSON: experiments used / mentioned, messengers, sources; the vocabulary fixes spelling ("Fermi Large Area Telescope (LAT)" → Fermi-LAT) | done |
 | 2b | script | LLM answer vs INSPIRE label → precision / recall / F1 per model, and a text search (Ctrl+F, no LLM) as baseline → choose the best model | done |
 | 3 | script (rdflib) | best model's answers for all papers → RDF knowledge graph: facts as triples (Paper, Experiment, Messenger, Source); vocabulary as SKOS | done |
-| 4a | **LLM** | question in plain language + graph schema → SPARQL query → run on the graph → answer | planned |
-| 4b | script | LLM's answer vs the answer of a hand-written correct query (30 questions) | planned |
+| 4a | **LLM** | question in plain language + description of the graph → SPARQL query → run on the graph → answer | done |
+| 4b | script | LLM's answer vs the answer of a hand-written correct query (30 questions, 8 models) | done |
 | 5 | small LLM | QLoRA fine-tune of a 1.5B model on the step 2 answers; scored like 2b | optional |
 
 **Why an LLM and a graph, not text search?** Text search plus a little code can count names, but:
@@ -47,12 +47,12 @@ Step 3   in the graph, as triples: subject  predicate  object
          paper:2635561  ak:studies       src:M_1              SIMBAD's ID for "Crab Nebula"
          exp:MAGIC      ak:detects       msg:gamma_ray        from the vocabulary
 
-Step 4a  question (planned): "Which experiments have papers on the Crab Nebula?"
-         LLM writes:  SELECT ?exp (COUNT(?paper) AS ?n) WHERE {
-                        ?paper ak:studies src:M_1 ;
-                               ak:usesDataFrom ?exp .
-                      } GROUP BY ?exp
-         answer: a list of experiments with their number of papers; this paper counts for MAGIC
+Step 4a  question: "Which experiments have papers on the Crab Nebula?"
+         LLM (Qwen3.6) writes:  SELECT DISTINCT ?e WHERE {
+                                  ?s skos:prefLabel|skos:altLabel ?l .
+                                  FILTER(LCASE(STR(?l)) = "crab nebula")      find the source by its name
+                                  ?p ak:studies ?s ; ak:usesDataFrom ?e }
+         answer: 8 experiments (MAGIC, LHAASO, Fermi-LAT, ...); this paper is one of MAGIC's
 Step 4b  same answer as the hand-written query? → correct
 ```
 
@@ -63,6 +63,6 @@ Step 4b  same answer as the hand-written query? → correct
 | People at INSPIRE | experiment labels = correct answers for step 2 | `data/papers.jsonl` (`gold_experiments`) |
 | Hand-made | the 10 experiments, their other names and messengers | `vocab/experiments.yaml` |
 | Hand-made | what the LLM must return, and its instructions | `src/astrokg/schema.py`, `prompts/extract_v1.md` |
-| Hand-made (planned) | graph schema; 30 questions with correct SPARQL for step 4 | `RESEARCH.md`; `questions/q2_v1.yaml` |
-| Code (no AI) | fetch papers, fix spelling, score, build the graph (source names via SIMBAD) | `scripts/01_fetch_inspire.py`, `src/astrokg/vocab.py`, `scripts/02b_score_extraction.py`, `scripts/03_build_graph.py` |
-| LLM | read abstracts (2a); write SPARQL (4a, planned) | `scripts/02_extract.py`, models in `endpoints.yaml` |
+| Hand-made | graph schema; the step 4 prompt; 30 questions with correct SPARQL | `RESEARCH.md`; `prompts/sparql_v1.md`; `questions/q2_v1.yaml` |
+| Code (no AI) | fetch papers, fix spelling, score, build the graph (source names via SIMBAD), check and run queries, score Q2 | `scripts/01_fetch_inspire.py`, `src/astrokg/vocab.py`, `scripts/02b_score_extraction.py`, `scripts/03_build_graph.py`, `src/astrokg/sparql.py`, `scripts/04b_score_questions.py` |
+| LLM | read abstracts (2a); write SPARQL (4a) | `scripts/02_extract.py`, `scripts/04_ask.py`, models in `endpoints.yaml` |

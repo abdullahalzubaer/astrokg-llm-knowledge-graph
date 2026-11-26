@@ -23,7 +23,7 @@ def main():
     args = ap.parse_args()
 
     g = load_graph()
-    row = asyncio.run(ask(build_agent(args.model, g, args.prompt), args.question, g))
+    row = asyncio.run(ask(build_agent(args.model, g, args.prompt), args.question))
     print(f"Query ({args.model}, {row['seconds']} s, {row['retries']} retries):\n{row['query']}\n")
     print(table(row["vars"], row["rows"], g) if row["ok"] else f"No answer: {row['error']}")
     if row["ok"] and is_empty(row["rows"]):

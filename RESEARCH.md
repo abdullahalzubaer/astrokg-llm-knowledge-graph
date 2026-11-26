@@ -73,3 +73,6 @@ Steps are numbered in the order they run; each benchmark belongs to the step it 
 - Abstracts only, no full text. 32 of 1,050 papers name none of their labelled experiments in title or abstract: hard to extract.
 - 2/3 are conference proceedings (short, written by the collaboration); journal papers are the minority.
 - Papers chosen per collaboration, so the sample is not representative of astro-ph.HE.
+- Q2: 30 self-written test questions (written with Claude's help, checked by the owner and an independent count);
+  a correct query on a wrong graph fact still gives a wrong answer; names the graph lacks (typos, "M1") find nothing.
+  Details: `docs/step4_questions.md`, W1–W6.
