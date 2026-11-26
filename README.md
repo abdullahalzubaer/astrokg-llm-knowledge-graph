@@ -57,7 +57,7 @@ endpoints.yaml   every model and its endpoint (keys in .env)
 
 ```bash
 python3.10 -m venv .venv && .venv/bin/pip install -e ".[dev]"
-cp .env.example .env    # add API keys
+# API keys in .env (never committed): nhr_fau_api, innkube_api, openrouter_api (names from endpoints.yaml)
 ```
 
 Results: [`report/report.pdf`](report/report.pdf).
