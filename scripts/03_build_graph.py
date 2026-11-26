@@ -33,8 +33,20 @@ PAPER = Namespace("https://inspirehep.net/literature/")                  # D3
 
 
 def slug(text: str) -> str:
-    """A URI-safe name: 'M   1' -> 'M_1', 'H.E.S.S.' -> 'H.E.S.S.', 'gamma ray' -> 'gamma_ray'."""
+    """A URI-safe name: 'M   1' -> 'M_1', 'gamma ray' -> 'gamma_ray'."""
     return re.sub(r"[^A-Za-z0-9.+-]+", "_", text.strip()).strip("_")
+
+
+def source_id(name: str) -> str:
+    """Source URI part, lossless: spaces -> '_', other unusual characters percent-encoded ('M   1' -> 'M_1',
+    'γ-ray sources' -> '%CE%B3-ray_sources'), so two different names never get the same URI."""
+    return urllib.parse.quote(re.sub(r"\s+", "_", name.strip()), safe="._+-")
+
+
+def exp_uri(name: str):
+    """Experiment URI without dots: 'H.E.S.S.' -> exp:HESS. In SPARQL a final dot ends the line, so exp:H.E.S.S.
+    would silently match nothing; experiment URIs are written by hand and by LLMs in step 4."""
+    return EXP[slug(name.replace(".", ""))]
 
 
 def last_rows(path) -> dict:
@@ -80,7 +92,7 @@ def main():
     g.add((AK.experiments, RDF.type, SKOS.ConceptScheme))
     g.add((AK.messengers, RDF.type, SKOS.ConceptScheme))
     for name, info in experiments.items():
-        e = EXP[slug(name)]
+        e = exp_uri(name)
         g.add((e, RDF.type, SKOS.Concept))
         g.add((e, SKOS.inScheme, AK.experiments))
         g.add((e, SKOS.prefLabel, Literal(name)))
@@ -102,10 +114,10 @@ def main():
     def source_uri(name: str) -> URIRef:
         hit = simbad.get(name)
         if hit:
-            uri = SRC[slug(hit["main_id"])]
+            uri = SRC[source_id(hit["main_id"])]
             resolved[uri] = hit
         else:
-            uri = SRC[slug(name.lower())]                                # not in SIMBAD: as written, case ignored (W1)
+            uri = SRC[source_id(name.lower())]                           # not in SIMBAD: as written, case ignored (W1)
         spellings[uri][name] += 1
         return uri
 
@@ -116,7 +128,7 @@ def main():
         g.add((uri, DCTERMS.title, Literal(p["title"])))
         g.add((uri, DCTERMS.date, Literal(str(p["year"]), datatype=XSD.gYear)))
         for label in p["gold_experiments"]:                              # INSPIRE's label, kept apart (D6)
-            g.add((uri, AK.inspireLabel, EXP[slug(label)]))
+            g.add((uri, AK.inspireLabel, exp_uri(label)))
 
         r = rows.get(p["inspire_id"])
         if not r or not r["ok"]:                                         # W3
@@ -127,7 +139,7 @@ def main():
             for name in out[field]:
                 canonical = canonical_from_alias(name, experiments)
                 if canonical:
-                    g.add((uri, pred, EXP[slug(canonical)]))
+                    g.add((uri, pred, exp_uri(canonical)))
                 else:
                     dropped[name] += 1                                   # D5: only our 10 experiments
         for name in out["sources"]:

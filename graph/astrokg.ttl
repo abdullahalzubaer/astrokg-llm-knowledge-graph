@@ -113,7 +113,7 @@ paper:1643116 a ak:Paper ;
     dcterms:date "2017"^^xsd:gYear ;
     dcterms:title "On the highest energy emission from millisecond pulsars" ;
     ak:inspireLabel exp:Fermi-LAT ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:millisecond_pulsars,
@@ -133,7 +133,7 @@ paper:1643120 a ak:Paper ;
     ak:inspireLabel exp:Fermi-LAT ;
     ak:studies src:compact_objects,
         src:neutron_stars,
-        src:short_gamma-ray_burst_sgrb ;
+        src:short_gamma-ray_burst_%28sgrb%29 ;
     ak:usesDataFrom exp:Fermi-LAT .
 
 paper:1645843 a ak:Paper ;
@@ -362,7 +362,7 @@ paper:1749765 a ak:Paper ;
     dcterms:title "Recent Results of the VERITAS Galactic ScienceProgram" ;
     ak:inspireLabel exp:VERITAS ;
     ak:mentions exp:HAWC ;
-    ak:studies src:MT91_213,
+    ak:studies <https://example.org/astrokg/source/%5BMT91%5D_213>,
         src:binary_systems,
         src:pulsar_wind_nebulae,
         src:supernova_remnants ;
@@ -461,7 +461,7 @@ paper:1753801 a ak:Paper ;
     dcterms:date "2019"^^xsd:gYear ;
     dcterms:title "Highlights from the VERITAS AGN Observation Program" ;
     ak:inspireLabel exp:VERITAS ;
-    ak:studies src:active_galactic_nuclei_agn ;
+    ak:studies src:active_galactic_nuclei_%28agn%29 ;
     ak:usesDataFrom exp:VERITAS .
 
 paper:1754003 a ak:Paper ;
@@ -478,7 +478,7 @@ paper:1755948 a ak:Paper ;
     dcterms:date "2019"^^xsd:gYear ;
     dcterms:title "Energy-dependent morphology of the pulsar wind nebula HESS J1825-137 seen by the $Fermi$-LAT" ;
     ak:inspireLabel exp:Fermi-LAT ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:mentions exp:HESS ;
     ak:studies src:PSR_B1823-13,
         src:pulsar_wind_nebula ;
     ak:usesDataFrom exp:Fermi-LAT .
@@ -498,7 +498,7 @@ paper:1760868 a ak:Paper ;
     ak:studies src:GrW_170817,
         src:fast_radio_bursts,
         src:galactic_plane,
-        src:neutron_star_neutron_star_merger ;
+        src:neutron_star_%E2%80%93_neutron_star_merger ;
     ak:usesDataFrom exp:ANTARES .
 
 paper:1760869 a ak:Paper ;
@@ -507,8 +507,8 @@ paper:1760869 a ak:Paper ;
     ak:inspireLabel exp:VERITAS ;
     ak:mentions exp:HAWC,
         exp:IceCube ;
-    ak:studies src:IC_443,
-        src:MT91_213,
+    ak:studies <https://example.org/astrokg/source/%5BMT91%5D_213>,
+        src:IC_443,
         src:NAME_BL_Lac,
         src:NAME_Cas_A,
         src:NGC_3862,
@@ -548,8 +548,8 @@ paper:1767403 a ak:Paper ;
     dcterms:date "2019"^^xsd:gYear ;
     dcterms:title "Galactic gamma-ray astrophysics with VERITAS" ;
     ak:inspireLabel exp:VERITAS ;
-    ak:studies src:IC_443,
-        src:MT91_213,
+    ak:studies <https://example.org/astrokg/source/%5BMT91%5D_213>,
+        src:IC_443,
         src:NAME_Cas_A,
         src:binary_systems,
         src:pulsars,
@@ -578,7 +578,7 @@ paper:1770353 a ak:Paper ;
     dcterms:title "VERITAS Detection of LS 5039 and HESS J1825-137" ;
     ak:inspireLabel exp:VERITAS ;
     ak:studies src:PSR_B1823-13,
-        src:V_V479_Sct ;
+        src:V%2A_V479_Sct ;
     ak:usesDataFrom exp:VERITAS .
 
 paper:1775335 a ak:Paper ;
@@ -587,7 +587,7 @@ paper:1775335 a ak:Paper ;
     ak:inspireLabel exp:ANTARES,
         exp:IceCube ;
     ak:studies src:NAME_Galactic_Center,
-        src:NAME_Sgr_A,
+        src:NAME_Sgr_A%2A,
         src:SNR_G347.3-00.5 ;
     ak:usesDataFrom exp:ANTARES,
         exp:IceCube .
@@ -688,7 +688,7 @@ paper:1785093 a ak:Paper ;
     dcterms:title "Ten years of multi-wavelength follow-up observations of ANTARES neutrino alerts" ;
     ak:inspireLabel exp:ANTARES ;
     ak:usesDataFrom exp:ANTARES,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:1785094 a ak:Paper ;
     dcterms:date "2020"^^xsd:gYear ;
@@ -732,7 +732,7 @@ paper:1804848 a ak:Paper ;
 paper:1809922 a ak:Paper ;
     dcterms:date "2020"^^xsd:gYear ;
     dcterms:title "Search for dark matter signals towards a selection of recently detected DES dwarf galaxy satellites of the Milky Way with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT,
         exp:HAWC,
         exp:MAGIC,
@@ -743,7 +743,7 @@ paper:1809922 a ak:Paper ;
         src:NAME_Tuc_III,
         src:NAME_Tuc_IV,
         src:dwarf_spheroidal_galaxy_satellites ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1810192 a ak:Paper ;
     dcterms:date "2020"^^xsd:gYear ;
@@ -763,7 +763,7 @@ paper:1818985 a ak:Paper ;
     dcterms:date "2020"^^xsd:gYear ;
     dcterms:title "Shell like Supernova Remnants Observed with Fermi-LAT" ;
     ak:inspireLabel exp:Fermi-LAT ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:mentions exp:HESS ;
     ak:studies src:4FGL_J1533.9-5712e,
         <https://example.org/astrokg/source/ARGO_J1912+1026>,
         src:PSR_J1615-5137,
@@ -939,11 +939,11 @@ paper:1820800 a ak:Paper ;
 paper:1820803 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Gamma-Ray Burst observation at Very High Energy with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:gamma-ray_bursts,
         src:grbs ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1820837 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -951,23 +951,23 @@ paper:1820837 a ak:Paper ;
     ak:inspireLabel exp:MAGIC ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:M_1,
-        src:V_CM_Tau ;
+        src:V%2A_CM_Tau ;
     ak:usesDataFrom exp:MAGIC .
 
 paper:1820845 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Resolving the kpc jet of Centaurus A in TeV gamma-rays" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Centaurus_A ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1820852 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Detection of sub-100 GeV$\\gamma$-ray pulsations from PSR B170644 with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:PSR_B1706-44 ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1821050 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -990,12 +990,12 @@ paper:1822820 a ak:Paper ;
 paper:1826290 a ak:Paper ;
     dcterms:date "2020"^^xsd:gYear ;
     dcterms:title "An extreme particle accelerator in the Galactic plane: HESS J1826−130" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:PSR_B1823-13,
         src:PSR_J1826-1256,
         src:molecular_clouds,
         src:supernova_remnants ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1830763 a ak:Paper ;
     dcterms:date "2020"^^xsd:gYear ;
@@ -1015,7 +1015,7 @@ paper:1832529 a ak:Paper ;
     dcterms:date "2020"^^xsd:gYear ;
     dcterms:title "ANTARES upper limits on the multi-TeV neutrino emission from the GRBs detected by IACTs" ;
     ak:inspireLabel exp:ANTARES ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:MAGIC ;
     ak:studies src:GRB_180720B,
         src:GRB_190114C,
@@ -1060,11 +1060,11 @@ paper:1832983 a ak:Paper ;
     dcterms:title "Towards the emerging source class of γ-ray emitting colliding-wind binary systems" ;
     ak:inspireLabel exp:Fermi-LAT ;
     ak:mentions exp:Fermi-LAT ;
-    ak:studies src:HD_193793,
-        src:carinae,
-        src:colliding-wind_binary_systems,
-        src:gam02_Vel,
-        src:velorum .
+    ak:studies <https://example.org/astrokg/source/%24%CE%B3%C2%B2_velorum>,
+        <https://example.org/astrokg/source/%24%CE%B7_carinae>,
+        <https://example.org/astrokg/source/%2A_gam02_Vel>,
+        src:HD_193793,
+        src:colliding-wind_binary_systems .
 
 paper:1832992 a ak:Paper ;
     dcterms:date "2017"^^xsd:gYear ;
@@ -1084,12 +1084,12 @@ paper:1837314 a ak:Paper ;
 paper:1837500 a ak:Paper ;
     dcterms:date "2020"^^xsd:gYear ;
     dcterms:title "H.E.S.S. and MAGIC observations of a sudden cessation of a very-high-energy $\\gamma$-ray flare in PKS 1510−089 in May 2016" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:inspireLabel exp:HESS,
         exp:MAGIC ;
     ak:studies src:QSO_J1512-0906,
         src:fsrq ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC .
 
 paper:1838931 a ak:Paper ;
@@ -1129,8 +1129,8 @@ paper:1842469 a ak:Paper ;
     ak:inspireLabel exp:HAWC ;
     ak:studies src:HD_226868,
         src:SS_433,
-        src:V_V1521_Cyg,
-        src:V_V479_Sct,
+        src:V%2A_V1521_Cyg,
+        src:V%2A_V479_Sct,
         src:high-mass_microquasars ;
     ak:usesDataFrom exp:HAWC .
 
@@ -1164,7 +1164,7 @@ paper:1858262 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Broadband Multi-wavelength Properties of M87 during the 2017 Event Horizon Telescope Campaign" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:M_87 .
@@ -1179,16 +1179,16 @@ paper:1860098 a ak:Paper ;
 paper:1862747 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Search for dark matter annihilation in the Wolf-Lundmark-Melotte dwarf irregular galaxy with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:wlm,
         src:wolf-lundmark-melotte_dwarf_irregular_galaxy ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1865012 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Gamma Rays from Fast Black-hole Winds" ;
     ak:inspireLabel exp:Fermi-LAT ;
-    ak:studies src:active_galactic_nuclei_agn,
+    ak:studies src:active_galactic_nuclei_%28agn%29,
         src:black_holes,
         src:galaxies ;
     ak:usesDataFrom exp:Fermi-LAT .
@@ -1207,18 +1207,18 @@ paper:1866019 a ak:Paper ;
 paper:1866411 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Search for dark matter annihilation signals from unidentified Fermi-LAT objects with H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:dark_matter_subhalos,
         src:milky_way-sized_galaxies,
         src:unidentified_fermi-lat_objects ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1866415 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Catalog of Long-term Transient Sources in the First 10 yr of Fermi-LAT Data" ;
     ak:inspireLabel exp:Fermi-LAT ;
-    ak:studies src:active_galactic_nuclei_agn,
+    ak:studies src:active_galactic_nuclei_%28agn%29,
         src:agn_of_other_types,
         src:bl_lac_object,
         src:blazars_of_uncertain_type,
@@ -1233,17 +1233,17 @@ paper:1866997 a ak:Paper ;
     dcterms:title "An Archival Search for Neutron-star Mergers in Gravitational Waves and Very-high-energy Gamma Rays" ;
     ak:inspireLabel exp:VERITAS ;
     ak:mentions exp:IceCube ;
-    ak:studies src:binary_neutron_star_bns_merger_candidates,
+    ak:studies src:binary_neutron_star_%28bns%29_merger_candidates,
         src:neutron-star_mergers ;
     ak:usesDataFrom exp:VERITAS .
 
 paper:1867170 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Revealing x-ray and gamma ray temporal and spectral similarities in the GRB 190829A afterglow" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:SN_2019oyw,
         src:gamma-ray_bursts ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1868020 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1256,12 +1256,12 @@ paper:1868020 a ak:Paper ;
 paper:1868159 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Evidence of 100 TeV $\\gamma$-ray emission from HESS J1702-420: A new PeVatron candidate" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:HESS_J1702-420,
         src:HESS_J1702-420A,
         src:pevatrons ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:1870106 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1274,18 +1274,18 @@ paper:1875686 a ak:Paper ;
     dcterms:title "Fermi-LAT Observations of Sagittarius A*: Imaging Analysis" ;
     ak:inspireLabel exp:Fermi-LAT ;
     ak:studies src:NAME_Galactic_Center,
-        src:NAME_Sgr_A,
+        src:NAME_Sgr_A%2A,
         src:NAME_Sgr_A_East ;
     ak:usesDataFrom exp:Fermi-LAT .
 
 paper:1876987 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "TeV Emission of Galactic Plane Sources with HAWC and H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.>,
-        exp:HAWC ;
+    ak:inspireLabel exp:HAWC,
+        exp:HESS ;
     ak:mentions exp:HAWC ;
     ak:studies src:galactic_plane_sources ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1887497 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1304,12 +1304,12 @@ paper:1888843 a ak:Paper ;
 paper:1892672 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Deep observations of Kepler's SNR with H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Cas_A,
-        src:kepler_s_snr,
-        src:tycho_s_snr,
+        src:kepler%27s_snr,
+        src:tycho%27s_snr,
         src:young_snrs ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1894608 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1391,8 +1391,8 @@ paper:1896814 a ak:Paper ;
     ak:inspireLabel exp:HAWC ;
     ak:studies src:HD_226868,
         src:SS_433,
-        src:V_V1521_Cyg,
-        src:V_V479_Sct,
+        src:V%2A_V1521_Cyg,
+        src:V%2A_V479_Sct,
         src:high-mass_microquasars ;
     ak:usesDataFrom exp:HAWC .
 
@@ -1409,7 +1409,7 @@ paper:1897515 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Use of Machine Learning for gamma/hadron separation with HAWC" ;
     ak:inspireLabel exp:HAWC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:VERITAS ;
     ak:studies src:M_1 ;
     ak:usesDataFrom exp:HAWC .
@@ -1428,17 +1428,17 @@ paper:1897994 a ak:Paper ;
 paper:1898492 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Is PKS 0625-354 another variable TeV active galactic nucleus?" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:QSO_B0625-354,
         src:active_galactic_nuclei,
         src:blazars ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1898607 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Astronomy outreach in Namibia: H.E.S.S. and beyond" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:inspireLabel exp:HESS ;
+    ak:mentions exp:HESS .
 
 paper:1899063 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1451,51 +1451,51 @@ paper:1899063 a ak:Paper ;
 paper:1899083 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Search for enhanced TeV gamma-ray emission from Giant Molecular Clouds using H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:giant_molecular_clouds,
         src:vhe_sources ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1899142 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "LMC N132D: A mature supernova remnant with a power-law gamma-ray spectrum extending beyond 8 TeV" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:MCSNR_J0525-6938,
         src:NAME_Cas_A ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:1900000 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "H.E.S.S. follow-up of BBH merger events" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:binary_black_hole_merger_events,
         src:grbs ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1900003 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Detection of new Extreme BL Lac objects with H.E.S.S. and Swift XRT" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> ;
+        exp:HESS ;
     ak:studies src:ehbls,
         src:extreme_bl_lac_objects,
         src:extreme_high_synchrotron_peaked_blazars ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1900068 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Detection of extended TeV emission around the Geminga pulsar with H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:HAWC ;
     ak:studies <https://example.org/astrokg/source/PSR_J0633+1746> ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1900402 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Science verification of the new FlashCam-based camera in the 28m telescope of H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:inspireLabel exp:HESS ;
+    ak:usesDataFrom exp:HESS .
 
 paper:1901100 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1510,18 +1510,18 @@ paper:1901100 a ak:Paper ;
 paper:1901103 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Evidence of 100 TeV ${\\gamma}$-ray emission from HESS J1702-420: A new PeVatron candidate" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:HESS_J1702-420,
         src:HESS_J1702-420A ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1901116 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "The young massive stellar cluster Westerlund 1 in gamma rays as seen with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:Cl_Westerlund_1,
         src:massive_stellar_clusters ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1901142 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1532,13 +1532,13 @@ paper:1901142 a ak:Paper ;
 paper:1901960 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Observation of burst activity from SGR1935+2154 associated to first galactic FRB with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies <https://example.org/astrokg/source/NAME_Sgr_1935+2154>,
         src:anomalous_x-ray_pulsars,
         src:frbs,
         src:magnetars,
         src:soft_gamma_repeaters ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1901966 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1551,22 +1551,22 @@ paper:1901966 a ak:Paper ;
 paper:1901976 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Revisiting the PeVatron candidate MGRO J1908+06 with an updated H.E.S.S. analysis" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:HAWC,
         exp:LHAASO ;
     ak:studies <https://example.org/astrokg/source/ARGO_J1907+0627> ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1902012 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "H.E.S.S. ToO program on nearby core-collapse Supernovae: search for very-high energy $\\gamma$-ray emission towards the SN candidate AT2019krl in M74" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:AT_2019krl,
         src:M_74,
         src:NAME_Cas_A,
         src:core-collapse_supernovae,
         src:type_iin_supernovae ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1903187 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1712,10 +1712,10 @@ paper:1908495 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "VERITAS Observations of the Galactic Center Region at Multi-TeV Gamma-Ray Energies" ;
     ak:inspireLabel exp:VERITAS ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:mentions exp:HESS ;
     ak:studies src:3FHL_J1746.2-2852,
         src:NAME_Galactic_Center,
-        src:NAME_Sgr_A,
+        src:NAME_Sgr_A%2A,
         src:central_molecular_zone,
         <https://example.org/astrokg/source/g0.9+0.1>,
         src:galactic_center_ridge ;
@@ -1754,17 +1754,17 @@ paper:1909294 a ak:Paper ;
 paper:1909345 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Search for TeV emission from the Fermi Bubbles at low Galactic latitudes with H.E.S.S. inner Galaxy survey observations" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:NAME_Fermi_Bubbles ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1909374 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Search for dark matter annihilation signals from the Galactic Center with the H.E.S.S. Inner Galaxy Survey" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Galactic_Center ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1909685 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1798,20 +1798,20 @@ paper:1913576 a ak:Paper ;
         exp:HAWC ;
     ak:studies <https://example.org/astrokg/source/2HWC_J1928+177>,
         <https://example.org/astrokg/source/PSR_J1928+1746> ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1914211 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Combined dark matter searches towards dwarf spheroidal galaxies with Fermi-LAT, HAWC, H.E.S.S., MAGIC, and VERITAS" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:dwarf_spheroidal_galaxies ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS .
 
@@ -1825,12 +1825,12 @@ paper:1915738 a ak:Paper ;
 paper:1916258 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Search for dark matter annihilation signals from UFOs with H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:dark_matter_subhalos,
         src:milky_way-sized_galaxies,
-        src:unidentified_fermi-lat_objects_ufos ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+        src:unidentified_fermi-lat_objects_%28ufos%29 ;
+    ak:usesDataFrom exp:HESS .
 
 paper:1918657 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -1862,14 +1862,14 @@ paper:1919214 a ak:Paper ;
 paper:1919259 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Searching for VHE gamma-ray emission associated with IceCube neutrino alerts using FACT, H.E.S.S., MAGIC, and VERITAS" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:inspireLabel exp:HESS,
         exp:IceCube,
         exp:MAGIC,
         exp:VERITAS ;
     ak:mentions exp:IceCube ;
     ak:studies <https://example.org/astrokg/source/PMN_J0509+0541>,
         src:blazar ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:usesDataFrom exp:HESS,
         exp:MAGIC,
         exp:VERITAS .
 
@@ -1893,12 +1893,12 @@ paper:1926341 a ak:Paper ;
 paper:1927900 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Observation of the Gamma-Ray Binary HESS J0632+057 with the H.E.S.S., MAGIC, and VERITAS Telescopes" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:inspireLabel exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:HD_259440,
         src:gamma-ray_binary_systems ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:usesDataFrom exp:HESS,
         exp:MAGIC,
         exp:VERITAS .
 
@@ -1915,7 +1915,7 @@ paper:1928431 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Multi-Messenger observations of the Fermi-LAT blazar 4FGL J0658.6+0636 consistent with an IceCube high-energy neutrino" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies <https://example.org/astrokg/source/NVSS_J065844+063711>,
@@ -2053,7 +2053,7 @@ paper:1930718 a ak:Paper ;
     ak:inspireLabel exp:MAGIC ;
     ak:studies src:HESS_J1809-193,
         src:galactic_pevatron,
-        src:snr_g11.0_0.0,
+        src:snr_g11.0%E2%88%920.0,
         src:supernova_remnants ;
     ak:usesDataFrom exp:MAGIC .
 
@@ -2071,14 +2071,14 @@ paper:1930730 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "MAGIC and H.E.S.S. detect VHE gamma rays from the blazar OT081 for the first time: a deep multiwavelength study" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:4C_09.57,
         src:NAME_BL_Lac,
         src:blazar,
         src:flat-spectrum_radio_quasar ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:usesDataFrom exp:HESS,
         exp:MAGIC .
 
 paper:1931014 a ak:Paper ;
@@ -2121,10 +2121,10 @@ paper:1931810 a ak:Paper ;
 paper:1931834 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Evidence of 100 TeV $\\gamma$-ray emission from HESS J1702-420: A new PeVatron candidate" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:HESS_J1702-420,
         src:HESS_J1702-420A ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1931970 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -2198,11 +2198,11 @@ paper:1936959 a ak:Paper ;
 paper:1938374 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Searching for TeV Gamma-Ray Emission from SGR 1935+2154 during Its 2020 X-Ray and Radio Bursting Phase" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies <https://example.org/astrokg/source/NAME_Sgr_1935+2154>,
         src:magnetar,
         src:soft_gamma-ray_repeaters ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1938399 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -2227,7 +2227,7 @@ paper:1950712 a ak:Paper ;
     ak:inspireLabel exp:ANTARES ;
     ak:mentions exp:IceCube ;
     ak:studies src:blazars,
-        src:j1500_2358,
+        src:j1500_%E2%88%92_2358,
         src:radio-bright_blazars,
         <https://example.org/astrokg/source/txs_0506_+_056> ;
     ak:usesDataFrom exp:ANTARES .
@@ -2249,7 +2249,7 @@ paper:1972149 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Multiwavelength View of the M87 Black Hole Captured by the Event Horizon Telescope" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:active_nucleus,
@@ -2290,14 +2290,14 @@ paper:1984566 a ak:Paper ;
 paper:1991402 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "H.E.S.S. Follow-up Observations of Binary Black Hole Coalescence Events during the Second and Third Gravitational-wave Observing Runs of Advanced LIGO and Advanced Virgo" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:GrW_170814,
         src:SN_2019oyw,
         src:binary_black_hole_mergers,
         src:gw190512_180714,
         src:gw190728_064510,
         src:s200224ca ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:1997948 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -2309,18 +2309,18 @@ paper:1997948 a ak:Paper ;
 paper:1999738 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "A MeerKAT, e-MERLIN, H.E.S.S., and Swift search for persistent and transient emission associated with three localized FRBs" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:inspireLabel exp:HESS .
 
 paper:2012097 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "Evidence for $\\gamma$-ray emission from the remnant of Kepler's supernova based on deep H.E.S.S. observations" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:M_1,
         src:NAME_Cas_A,
-        src:remnant_of_kepler_s_sn,
-        src:remnant_of_tycho_s_sn ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+        src:remnant_of_kepler%27s_sn,
+        src:remnant_of_tycho%27s_sn ;
+    ak:usesDataFrom exp:HESS .
 
 paper:2013410 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
@@ -2391,7 +2391,7 @@ paper:2033713 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "Proton acceleration in thermonuclear nova explosions revealed by gamma rays" ;
     ak:inspireLabel exp:MAGIC ;
-    ak:studies src:V_RS_Oph,
+    ak:studies src:V%2A_RS_Oph,
         src:classical_nova,
         src:recurrent_nova ;
     ak:usesDataFrom exp:Fermi-LAT,
@@ -2400,10 +2400,10 @@ paper:2033713 a ak:Paper ;
 paper:2033748 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "Time-resolved hadronic particle acceleration in the recurrent nova RS Ophiuchi" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
-    ak:studies src:V_RS_Oph,
+    ak:inspireLabel exp:HESS ;
+    ak:studies src:V%2A_RS_Oph,
         src:recurrent_novae ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2037341 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
@@ -2416,24 +2416,24 @@ paper:2037370 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Combined Dark Matter searches from dwarf spheroidal galaxies observations by Fermi-LAT, HAWC, H.E.S.S., MAGIC, and VERITAS" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:VERITAS ;
     ak:studies src:dsphs,
         src:dwarf_spheroidal_galaxies ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS .
 
 paper:2038241 a ak:Paper ;
     dcterms:date "2021"^^xsd:gYear ;
     dcterms:title "Search for dark matter signals toward the irregular dwarf galaxy WLM with H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:dwarf_irregular_galaxies,
         src:wlm ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2050283 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
@@ -2531,13 +2531,13 @@ paper:2078261 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "Search for New Cosmic-Ray Acceleration Sites within the 4FGL Catalog Galactic Plane Sources" ;
     ak:inspireLabel exp:Fermi-LAT ;
-    ak:studies src:IC_443,
+    ak:studies <https://example.org/astrokg/source/%2A_eta_Car>,
+        src:IC_443,
         <https://example.org/astrokg/source/LS_I_+61_303>,
         src:SNR_G034.6-00.5,
         src:SNR_G049.1-00.1,
         src:W_49b,
         src:cygnus_star-forming_region,
-        src:eta_Car,
         src:supernova_remnants ;
     ak:usesDataFrom exp:Fermi-LAT .
 
@@ -2550,18 +2550,18 @@ paper:2087131 a ak:Paper ;
 paper:2120884 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "Search for Dark Matter Annihilation Signals in the H.E.S.S. Inner Galaxy Survey" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Galactic_Center ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2121118 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "A deep spectromorphological study of the $\\gamma$-ray emission surrounding the young massive stellar cluster Westerlund 1" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:Cl_Westerlund_1,
         src:HESS_J1646-458,
         src:young_massive_stellar_clusters ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2130242 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
@@ -2643,16 +2643,16 @@ paper:2150021 a ak:Paper ;
     ak:inspireLabel exp:MAGIC ;
     ak:studies <https://example.org/astrokg/source/6C_142016+323628>,
         <https://example.org/astrokg/source/PSR_J0633+1746>,
-        src:V_RS_Oph ;
+        src:V%2A_RS_Oph ;
     ak:usesDataFrom exp:MAGIC .
 
 paper:2150035 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "Performance of the upgraded VERITAS Stellar Intensity Interferometer (VSII)" ;
     ak:inspireLabel exp:VERITAS ;
-    ak:studies src:b_stars,
-        src:bet_CMa,
-        src:eps_Ori ;
+    ak:studies <https://example.org/astrokg/source/%2A_bet_CMa>,
+        <https://example.org/astrokg/source/%2A_eps_Ori>,
+        src:b_stars ;
     ak:usesDataFrom exp:VERITAS .
 
 paper:2153901 a ak:Paper ;
@@ -2667,13 +2667,13 @@ paper:2153901 a ak:Paper ;
 paper:2154405 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "Gamma-ray observations of MAXI J1820+070 during the 2018 outburst" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:inspireLabel exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies <https://example.org/astrokg/source/MAXI_J1820+070>,
         src:low-mass_x-ray_binary ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS .
 
@@ -2712,7 +2712,7 @@ paper:2162609 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "A lower bound on intergalactic magnetic fields from time variability of 1ES 0229+200 from MAGIC and Fermi/LAT observations" ;
     ak:inspireLabel exp:MAGIC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:VERITAS ;
     ak:studies <https://example.org/astrokg/source/RX_J0232.8+2017>,
         src:tev_blazar ;
@@ -2800,11 +2800,11 @@ paper:2622401 a ak:Paper ;
 paper:2624480 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Revisiting HESS J1809–193 — a very-high-energy gamma-ray source in a fascinating environment" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:HAWC ;
     ak:studies src:HESS_J1809-193 ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:2627400 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -2891,7 +2891,7 @@ paper:2633669 a ak:Paper ;
     ak:inspireLabel exp:MAGIC ;
     ak:studies src:GRB_190114C,
         <https://example.org/astrokg/source/PSR_J0633+1746>,
-        src:V_RS_Oph,
+        src:V%2A_RS_Oph,
         src:blazars,
         src:gamma-ray_bursts ;
     ak:usesDataFrom exp:MAGIC .
@@ -2931,10 +2931,10 @@ paper:2634580 a ak:Paper ;
 paper:2634621 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Young massive stellar clusters as cosmic-ray sources: the case of Westerlund 1" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:Cl_Westerlund_1,
         src:young_massive_stellar_clusters ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2634662 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
@@ -2952,7 +2952,7 @@ paper:2635561 a ak:Paper ;
 paper:2636959 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "HESS J1809−193: A halo of escaped electrons around a pulsar wind nebula?" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:HAWC ;
     ak:studies src:HESS_J1809-193,
         src:PSR_J1809-1917,
@@ -2960,13 +2960,13 @@ paper:2636959 a ak:Paper ;
         src:pulsar_wind_nebula,
         src:supernova_remnants ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:2637363 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Detailed Analysis of the TeV γ-Ray Sources 3HWC J1928+178, 3HWC J1930+188, and the New Source HAWC J1932+192" ;
     ak:inspireLabel exp:HAWC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:VERITAS ;
     ak:studies <https://example.org/astrokg/source/2HWC_J1928+177>,
         <https://example.org/astrokg/source/HAWC_J1932+192>,
@@ -2978,27 +2978,27 @@ paper:2637363 a ak:Paper ;
 paper:2644345 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "H.E.S.S. Follow-up Observations of GRB 221009A" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:GRB_221009A,
         src:SN_2019oyw ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2645261 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Search for the evaporation of primordial black holes with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:primordial_black_holes ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2649437 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Detection of extended gamma-ray emission around the Geminga pulsar with H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:HAWC ;
     ak:studies <https://example.org/astrokg/source/PSR_J0633+1746>,
         src:geminga_pulsar_wind_nebula,
         src:pulsar_halo ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2651207 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -3019,11 +3019,11 @@ paper:2656721 a ak:Paper ;
 paper:2660386 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Constraining the cosmic-ray pressure in the inner Virgo Cluster using H.E.S.S. observations of M 87" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:M_87,
         src:NAME_Virgo_Cluster,
         src:active_galactic_nucleus ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2660680 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -3041,19 +3041,19 @@ paper:2665002 a ak:Paper ;
 paper:2665903 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Study of a pulsar wind nebula candidate around the intermediate-age pulsar PSR J1413-6205 with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:PSR_J1413-6205,
         src:pulsar_halos,
         src:pulsar_wind_nebulae,
         src:pulsars ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2665927 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Current status and operation of the H.E.S.S. array of imaging atmospheric Cherenkov telescopes" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
-    ak:studies src:V_RS_Oph ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:inspireLabel exp:HESS ;
+    ak:studies src:V%2A_RS_Oph ;
+    ak:usesDataFrom exp:HESS .
 
 paper:2665994 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -3065,10 +3065,10 @@ paper:2667274 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Constraints on the Intergalactic Magnetic Field Using Fermi-LAT and H.E.S.S. Blazar Observations" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> ;
+        exp:HESS ;
     ak:studies src:blazars ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:2668140 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -3081,13 +3081,13 @@ paper:2668140 a ak:Paper ;
 paper:2673567 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Multiwavelength Observations of the Blazar PKS 0735+178 in Spatial and Temporal Coincidence with an Astrophysical Neutrino Candidate IceCube-211208A" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:inspireLabel exp:HESS,
         exp:VERITAS ;
     ak:mentions exp:IceCube ;
     ak:studies <https://example.org/astrokg/source/QSO_J0738+1742>,
         src:blazar ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:VERITAS .
 
 paper:2673686 a ak:Paper ;
@@ -3101,14 +3101,14 @@ paper:2673686 a ak:Paper ;
 paper:2674599 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "The Vanishing of the Primary Emission Region in PKS 1510–089" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:QSO_J1512-0906 .
 
 paper:2675430 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Highlights of the very-high-energy gamma-ray sky as seen by MAGIC" ;
     ak:inspireLabel exp:MAGIC ;
-    ak:studies src:V_RS_Oph,
+    ak:studies src:V%2A_RS_Oph,
         src:gamma-ray_bursts ;
     ak:usesDataFrom exp:MAGIC .
 
@@ -3119,7 +3119,7 @@ paper:2679367 a ak:Paper ;
     ak:studies src:gamma-ray_pulsars,
         src:millisecond_pulsars,
         src:msps,
-        src:optical_and_or_x-ray_binary_systems,
+        src:optical_and%2For_x-ray_binary_systems,
         src:young_radio-loud_pulsars ;
     ak:usesDataFrom exp:Fermi-LAT .
 
@@ -3134,7 +3134,7 @@ paper:2680779 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Study of the HAWC counterpart of LHAASO J1849-0003 and its surroundings at TeV energies" ;
     ak:inspireLabel exp:HAWC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:LHAASO ;
     ak:studies src:LHAASO_J1849-0003,
         src:PSR_J1849-0001,
@@ -3170,7 +3170,7 @@ paper:2680905 a ak:Paper ;
     dcterms:title "Joint Observation of the Galactic Center with MAGIC and CTA-LST-1" ;
     ak:inspireLabel exp:MAGIC ;
     ak:studies src:NAME_Galactic_Center,
-        src:NAME_Sgr_A ;
+        src:NAME_Sgr_A%2A ;
     ak:usesDataFrom exp:MAGIC .
 
 paper:2680924 a ak:Paper ;
@@ -3199,7 +3199,7 @@ paper:2680955 a ak:Paper ;
     ak:inspireLabel exp:Fermi-LAT ;
     ak:studies src:W_3,
         src:hb3,
-        src:hb3_w3_complex ;
+        src:hb3%2Fw3_complex ;
     ak:usesDataFrom exp:Fermi-LAT .
 
 paper:2680959 a ak:Paper ;
@@ -3212,7 +3212,7 @@ paper:2680973 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Evidence of hadronic origin of the gamma-ray emission from the nova RS Oph by the MAGIC telescopes" ;
     ak:inspireLabel exp:MAGIC ;
-    ak:studies src:V_RS_Oph ;
+    ak:studies src:V%2A_RS_Oph ;
     ak:usesDataFrom exp:MAGIC .
 
 paper:2680980 a ak:Paper ;
@@ -3313,12 +3313,12 @@ paper:2681501 a ak:Paper ;
 paper:2681523 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Joint H.E.S.S. and Fermi-LAT analysis of the region around PSR J1813-1749" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:MAGIC ;
     ak:studies src:NAME_AGPS_273.4-17.8,
         src:pulsar_wind_nebula ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:2681544 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -3444,8 +3444,8 @@ paper:2681975 a ak:Paper ;
     dcterms:title "HAWC observations of microquasars as powerful particle accelerators" ;
     ak:inspireLabel exp:HAWC ;
     ak:studies src:SS_433,
-        src:V_V4641_Sgr,
-        src:V_V479_Sct,
+        src:V%2A_V4641_Sgr,
+        src:V%2A_V479_Sct,
         src:low-mass_x-ray_binary,
         src:microquasars,
         src:x-ray_binaries ;
@@ -3455,7 +3455,7 @@ paper:2681976 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "High energy gamma ray emission from HESSJ1809-193: Morphological and Spectral studies with HAWC" ;
     ak:inspireLabel exp:HAWC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:mentions exp:HESS ;
     ak:studies src:HESS_J1809-193,
         src:PSR_J1809-1917,
         <https://example.org/astrokg/source/SNR_G011.0+00.0>,
@@ -3477,16 +3477,16 @@ paper:2681981 a ak:Paper ;
 paper:2681989 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Probing the morphology of the low state gamma-ray emission of M87 with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:M_87,
         src:NAME_Virgo_Cluster ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2681990 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Revealing Ultra-High-Energy Gamma-Ray Emission from the eHWC J1825-134 Region with HAWC" ;
     ak:inspireLabel exp:HAWC ;
-    ak:studies src:V_V479_Sct,
+    ak:studies src:V%2A_V479_Sct,
         src:ehwc_j1825-134_region,
         src:pevatron_candidates,
         src:pulsar_wind_nebulae,
@@ -3599,9 +3599,9 @@ paper:2682096 a ak:Paper ;
     ak:mentions exp:Fermi-LAT,
         exp:MAGIC ;
     ak:studies <https://example.org/astrokg/source/7C_181142.79+314318.00>,
-        src:active_galactic_nuclei_agn,
+        src:active_galactic_nuclei_%28agn%29,
         src:bl_lac_blazar,
-        src:intermediate-frequency-peaked_bl_lacertae_ibl_object ;
+        src:intermediate-frequency-peaked_bl_lacertae_%28ibl%29_object ;
     ak:usesDataFrom exp:VERITAS .
 
 paper:2682098 a ak:Paper ;
@@ -3630,7 +3630,7 @@ paper:2682126 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Multiwavelength study of GRB 201216C using the sub-TeV emission detected by MAGIC" ;
     ak:inspireLabel exp:MAGIC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:mentions exp:HESS ;
     ak:studies src:GRB_201216C,
         src:gamma-ray_bursts ;
     ak:usesDataFrom exp:MAGIC .
@@ -3684,11 +3684,11 @@ paper:2682142 a ak:Paper ;
 paper:2682146 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "The peculiar new state of the blazar PKS1510-089" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:QSO_J1512-0906,
         src:blazar ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:2682686 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -3718,10 +3718,10 @@ paper:2682762 a ak:Paper ;
 paper:2682769 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Target of Opportunity Observations of Flaring Blazars with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:agns,
         src:blazars ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2682920 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -3730,7 +3730,7 @@ paper:2682920 a ak:Paper ;
     ak:studies <https://example.org/astrokg/source/MAXI_J1820+070>,
         <https://example.org/astrokg/source/PSR_J0218+42>,
         <https://example.org/astrokg/source/SNR_G106.3+02.7>,
-        src:V_RS_Oph,
+        src:V%2A_RS_Oph,
         src:binary_systems,
         src:boomerang,
         src:millisecond_pulsars,
@@ -3829,14 +3829,14 @@ paper:2684886 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Search for dark matter annihilation with a combined analysis of dwarf spheroidal galaxies from Fermi-LAT, HAWC, H.E.S.S., MAGIC and VERITAS" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:dwarf_spheroidal_galaxies ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS .
 
@@ -3881,21 +3881,21 @@ paper:2685229 a ak:Paper ;
 paper:2685239 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Multiwavelength Observations of the Blazar PKS 0735+178 in Spatial and Temporal Coincidence with an Astrophysical Neutrino Candidate IceCube-211208A" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:inspireLabel exp:HESS,
         exp:VERITAS ;
     ak:mentions exp:IceCube ;
     ak:studies <https://example.org/astrokg/source/QSO_J0738+1742>,
         src:blazar ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:VERITAS .
 
 paper:2685258 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Search for dark matter gamma-ray line annihilation signals in the H.E.S.S. Inner Galaxy Survey" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:milky_way ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2685259 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -3957,11 +3957,11 @@ paper:2687324 a ak:Paper ;
 paper:2687332 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Search for VHE gamma-ray emission from the TDE candidate AT 2021uqv with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:AT_2021uqv,
         src:tdes,
         src:tidal_disruption_events ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2688054 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -4042,16 +4042,16 @@ paper:2690618 a ak:Paper ;
 paper:2692592 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Modelling of highly extended Gamma-ray emission around the Geminga Pulsar as detected with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:HAWC ;
     ak:studies <https://example.org/astrokg/source/PSR_J0633+1746> ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2695505 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "HAWC Study of the Very-high-energy γ-Ray Spectrum of HAWC J1844−034" ;
     ak:inspireLabel exp:HAWC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:LHAASO ;
     ak:studies src:ARGO_J1841-0332,
         src:HAWC_J1843-032,
@@ -4089,10 +4089,10 @@ paper:2697296 a ak:Paper ;
 paper:2708901 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Discovery of a radiation component from the Vela pulsar reaching 20 teraelectronvolts" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Vela_Pulsar,
-        src:V_CM_Tau ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+        src:V%2A_CM_Tau ;
+    ak:usesDataFrom exp:HESS .
 
 paper:2709459 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -4157,7 +4157,7 @@ paper:2743133 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "An Angular Diameter Measurement of β UMa via Stellar Intensity Interferometry with the VERITAS Observatory" ;
     ak:inspireLabel exp:VERITAS ;
-    ak:studies src:bet_UMa ;
+    ak:studies <https://example.org/astrokg/source/%2A_bet_UMa> ;
     ak:usesDataFrom exp:VERITAS .
 
 paper:2746929 a ak:Paper ;
@@ -4172,25 +4172,25 @@ paper:2746929 a ak:Paper ;
 paper:2747029 a ak:Paper ;
     dcterms:date "2022"^^xsd:gYear ;
     dcterms:title "The unprecedented VHE $\\gamma$-ray outburst of PKS 1510-089 in May 2016" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:inspireLabel exp:HESS,
         exp:MAGIC ;
     ak:studies src:M_1,
         src:QSO_J1512-0906 ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC .
 
 paper:2747222 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "TeV flaring activity of the AGN PKS 0625–354 in November 2018" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:QSO_B0625-354,
         src:active_galactic_nuclei,
         src:blazars,
         src:intermediate_active_galactic_nuclei,
         src:radio_galaxies ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:2747253 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
@@ -4246,7 +4246,7 @@ paper:2752061 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
     dcterms:title "Observation of TeV gamma ray emissions from 12 UHE γ-ray Galactic sources with the LHAASO-WCDA" ;
     ak:inspireLabel exp:LHAASO ;
-    ak:studies src:uhe_-ray_galactic_sources ;
+    ak:studies src:uhe_%CE%B3-ray_galactic_sources ;
     ak:usesDataFrom exp:LHAASO .
 
 paper:2752165 a ak:Paper ;
@@ -4307,9 +4307,9 @@ paper:2752382 a ak:Paper ;
 paper:2752682 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Acceleration and transport of relativistic electrons in the jets of the microquasar SS 433" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:SS_433 ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2752751 a ak:Paper ;
     dcterms:date "2023"^^xsd:gYear ;
@@ -4338,7 +4338,7 @@ paper:2756479 a ak:Paper ;
     ak:inspireLabel exp:LHAASO ;
     ak:studies src:Ass_Cyg_OB_2,
         src:NAME_Cyg_X,
-        src:V_V1521_Cyg .
+        src:V%2A_V1521_Cyg .
 
 paper:2756998 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
@@ -4351,15 +4351,15 @@ paper:2756998 a ak:Paper ;
 paper:2760515 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Curvature in the very-high energy gamma-ray spectrum of M 87" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:M_87 ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2762359 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Results of the follow-up of ANTARES neutrino alerts" ;
     ak:inspireLabel exp:ANTARES ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:KM3NeT ;
     ak:usesDataFrom exp:ANTARES .
 
@@ -4380,10 +4380,10 @@ paper:2769270 a ak:Paper ;
 paper:2770115 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Spectrum and extension of the inverse-Compton emission of the Crab Nebula from a combined Fermi-LAT and H.E.S.S. analysis" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:M_1 ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:2770628 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
@@ -4396,12 +4396,12 @@ paper:2770628 a ak:Paper ;
 paper:2771812 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Unveiling extended gamma-ray emission around HESS J1813-178" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_AGPS_273.4-17.8,
         src:pulsar_wind_nebula,
         src:pwn ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:2774194 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
@@ -4428,7 +4428,7 @@ paper:2781739 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Broadband multi-wavelength properties of M87 during the 2018 EHT campaign including a very high energy flaring episode" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:M_87 .
@@ -4451,8 +4451,8 @@ paper:2784327 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Science highlights of the Fermi-LAT" ;
     ak:inspireLabel exp:Fermi-LAT ;
-    ak:studies src:active_galactic_nuclei_agn,
-        src:gamma-ray_bursts_grbs,
+    ak:studies src:active_galactic_nuclei_%28agn%29,
+        src:gamma-ray_bursts_%28grbs%29,
         src:pulsars,
         src:solar_flares,
         src:supernova_remnants ;
@@ -4535,10 +4535,10 @@ paper:2797786 a ak:Paper ;
 paper:2802472 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "H.E.S.S. observations of the 2021 periastron passage of PSR B1259-63/LS 2883" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:CPD-63_2495,
-        src:psr_b1259-63_ls_2883 ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+        src:psr_b1259-63%2Fls_2883 ;
+    ak:usesDataFrom exp:HESS .
 
 paper:2803491 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
@@ -4569,7 +4569,7 @@ paper:2807272 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "TeV Analysis of a Source-rich Region with the HAWC Observatory: Is HESS J1809-193 a Potential Hadronic PeVatron?" ;
     ak:inspireLabel exp:HAWC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:mentions exp:HESS ;
     ak:studies src:HESS_J1809-193,
         <https://example.org/astrokg/source/SNR_G011.0+00.0>,
         <https://example.org/astrokg/source/SNR_G011.1+00.1>,
@@ -4588,13 +4588,13 @@ paper:2808348 a ak:Paper ;
 paper:2810522 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Very-high-energy $\\gamma$-ray emission from young massive star clusters in the Large Magellanic Cloud" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:Cl_Westerlund_1,
         src:HESS_J1646-458,
         src:NAME_30_Dor_C,
         src:NAME_30_Dor_Nebula,
         src:r136 ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2810562 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
@@ -4737,7 +4737,7 @@ paper:2839470 a ak:Paper ;
         src:HD_226868,
         <https://example.org/astrokg/source/MAXI_J1820+070>,
         src:SS_433,
-        src:V_V4641_Sgr,
+        src:V%2A_V4641_Sgr,
         src:microquasars ;
     ak:usesDataFrom exp:LHAASO .
 
@@ -4781,14 +4781,14 @@ paper:2844014 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Multiwavelength study of OT 081: broadband modelling of a transitional blazar" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC ;
     ak:studies src:4C_09.57,
         src:NAME_BL_Lac,
         src:blazar,
         src:fsrq,
         src:transitional_blazar ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:usesDataFrom exp:HESS,
         exp:MAGIC .
 
 paper:2844095 a ak:Paper ;
@@ -4819,8 +4819,8 @@ paper:2847231 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "Search for Extended GeV Sources in the Inner Galactic Plane" ;
     ak:inspireLabel exp:Fermi-LAT ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
-        exp:HAWC,
+    ak:mentions exp:HAWC,
+        exp:HESS,
         exp:LHAASO ;
     ak:studies src:4fgl_point_sources,
         src:bright_pulsars,
@@ -4833,8 +4833,8 @@ paper:2847231 a ak:Paper ;
 paper:2848100 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
     dcterms:title "High-Statistics Measurement of the Cosmic-Ray Electron Spectrum with H.E.S.S." ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:inspireLabel exp:HESS ;
+    ak:usesDataFrom exp:HESS .
 
 paper:2848977 a ak:Paper ;
     dcterms:date "2024"^^xsd:gYear ;
@@ -4958,9 +4958,9 @@ paper:2867325 a ak:Paper ;
     dcterms:title "A joint search for neutrino point-like sources and diffuse flux using KM3NeT/ARCA and ANTARES data" ;
     ak:inspireLabel exp:ANTARES,
         exp:KM3NeT ;
-    ak:studies src:bright_-ray_emitters,
+    ak:studies src:bright_%24%CE%B3-ray_emitters,
         src:extragalactic_agn,
-        src:galactic_-ray_sources ;
+        src:galactic_%24%CE%B3-ray_sources ;
     ak:usesDataFrom exp:ANTARES,
         exp:KM3NeT .
 
@@ -5003,10 +5003,10 @@ paper:2871100 a ak:Paper ;
 paper:2871660 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Detection of very high-energy gamma-ray emission from Eta Carinae during its 2020 periastron passage" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
-    ak:studies src:eta_Car ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:studies <https://example.org/astrokg/source/%2A_eta_Car> ;
+    ak:usesDataFrom exp:HESS .
 
 paper:2871695 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
@@ -5224,10 +5224,10 @@ paper:2899040 a ak:Paper ;
     ak:inspireLabel exp:ANTARES,
         exp:KM3NeT ;
     ak:mentions exp:IceCube ;
-    ak:studies src:bright_-ray_emitters,
+    ak:studies src:bright_%CE%B3-ray_emitters,
         src:extended_sources,
         src:extragalactic_sources,
-        src:galactic_-ray_sources,
+        src:galactic_%CE%B3-ray_sources,
         src:point-like_sources,
         src:radio-loud_agns ;
     ak:usesDataFrom exp:ANTARES,
@@ -5282,8 +5282,8 @@ paper:2905097 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Orbital Modulation of Gamma Rays up to 100 TeV from LS 5039" ;
     ak:inspireLabel exp:HAWC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.> ;
-    ak:studies src:V_V479_Sct ;
+    ak:mentions exp:HESS ;
+    ak:studies src:V%2A_V479_Sct ;
     ak:usesDataFrom exp:HAWC .
 
 paper:2906891 a ak:Paper ;
@@ -5474,12 +5474,12 @@ paper:2911865 a ak:Paper ;
 paper:2911878 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "The H.E.S.S. extragalactic sky survey with the first decade of observations" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:bl_lacertae_objects,
         src:blazars,
         src:flat-spectrum_radio_quasars ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2912722 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
@@ -5585,20 +5585,20 @@ paper:2938340 a ak:Paper ;
 paper:2940936 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "On the cosmic-ray distribution in the Galactic Center region: New insights from H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Galactic_Center,
         src:central_molecular_zone ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2942070 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "H.E.S.S. programme searching for VHE gamma rays associated with FRBs" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies <https://example.org/astrokg/source/NAME_Sgr_1935+2154>,
         src:frb_20200428d,
         src:frbs,
         src:magnetars ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2942132 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
@@ -5666,7 +5666,7 @@ paper:2944156 a ak:Paper ;
     ak:inspireLabel exp:IceCube ;
     ak:studies src:M_77,
         <https://example.org/astrokg/source/PMN_J0509+0541>,
-        src:active_galactic_nuclei_agn,
+        src:active_galactic_nuclei_%28agn%29,
         src:binary_system,
         src:blazar,
         src:seyfert_galaxy ;
@@ -5704,8 +5704,8 @@ paper:2944225 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Search for GeV-PeV neutrinos from nova T Coronae Borealis with IceCube" ;
     ak:inspireLabel exp:IceCube ;
-    ak:studies src:V_RS_Oph,
-        src:V_T_CrB,
+    ak:studies src:V%2A_RS_Oph,
+        src:V%2A_T_CrB,
         src:novae ;
     ak:usesDataFrom exp:IceCube .
 
@@ -5729,7 +5729,7 @@ paper:2944242 a ak:Paper ;
         src:blazar,
         src:flat-spectrum_radio_quasars,
         src:non-blazar_agn,
-        <https://example.org/astrokg/source/txs_0506+056> ;
+        <https://example.org/astrokg/source/txs_~0506+056> ;
     ak:usesDataFrom exp:IceCube .
 
 paper:2944245 a ak:Paper ;
@@ -6190,14 +6190,14 @@ paper:2964676 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Combined dark matter search towards dwarf spheroidal galaxies with Fermi-LAT, HAWC, H.E.S.S., MAGIC, and VERITAS" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:dwarf_spheroidal_galaxies ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS .
 
@@ -6332,9 +6332,9 @@ paper:2971191 a ak:Paper ;
 paper:2971588 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Fifteen years of Gamma-Ray Burst observations at very high energies with H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:gamma-ray_bursts ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:2973123 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
@@ -6384,59 +6384,59 @@ paper:3006067 a ak:Paper ;
 paper:3062853 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Search for dark matter around intermediate mass black holes with the H.E.S.S. experiment" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:intermediate_mass_black_holes,
         src:satellite_galaxies ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3062921 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "The H.E.S.S. Gravitational Wave and Gamma-Ray Burst Follow-Up Programs" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:binary_neutron_star_system,
         src:core-collapse_supernova,
         src:gamma-ray_burst ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3062939 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Analysis of the supernova remnant IC 443 using H.E.S.S. data" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:IC_443 ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3062956 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "TeV Emission from PSR B1055-52 with H.E.S.S.: Evidence for a Pulsar Halo" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies <https://example.org/astrokg/source/PSR_B0656+14>,
         src:PSR_B1055-52,
         <https://example.org/astrokg/source/PSR_J0633+1746>,
         src:pulsar_halos ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3062959 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "H.E.S.S. observations of SN 2024ggi" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:SN_2024ggi ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3062980 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "HESS J1831-098: Exploring a pulsar halo scenario with H.E.S.S. data" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:HAWC ;
-    ak:studies src:1lhaaso_j1831-1007u,
+    ak:studies src:1lhaaso_j1831-1007u%2A,
         src:HESS_J1831-098,
         <https://example.org/astrokg/source/PSR_B0656+14>,
         <https://example.org/astrokg/source/PSR_J0633+1746>,
         src:PSR_J1831-0952,
         src:pulsar_halos ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3065427 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
@@ -6472,8 +6472,8 @@ paper:3066995 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Measuring the Astrophysical Galactic Plane Neutrino Flux and Searching for Galactic PeVatrons using the IceCube Multi-Flavor Astrophysical Neutrino Sample" ;
     ak:inspireLabel exp:IceCube ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
-        exp:HAWC,
+    ak:mentions exp:HAWC,
+        exp:HESS,
         exp:LHAASO ;
     ak:studies src:NAME_Cyg_Complex,
         src:cygnus_cocoon_region,
@@ -6650,9 +6650,9 @@ paper:3067086 a ak:Paper ;
     ak:inspireLabel exp:ANTARES,
         exp:KM3NeT ;
     ak:mentions exp:IceCube ;
-    ak:studies <https://example.org/astrokg/source/-ray_emitters>,
+    ak:studies <https://example.org/astrokg/source/%F0%9D%9B%BE-ray_emitters>,
         src:extragalactic_agns,
-        src:galactic_-ray_sources ;
+        src:galactic_%F0%9D%9B%BE-ray_sources ;
     ak:usesDataFrom exp:ANTARES,
         exp:KM3NeT .
 
@@ -6676,7 +6676,7 @@ paper:3067096 a ak:Paper ;
     ak:mentions exp:IceCube ;
     ak:studies <https://example.org/astrokg/source/PMN_J0509+0541>,
         src:blazars,
-        src:high-frequency-peaked_bl_lacs_hbls ;
+        src:high-frequency-peaked_bl_lacs_%28hbls%29 ;
     ak:usesDataFrom exp:KM3NeT .
 
 paper:3067098 a ak:Paper ;
@@ -6695,7 +6695,7 @@ paper:3067103 a ak:Paper ;
 paper:3067106 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Searching for dark matter signatures in the Virgo Cluster with H.E.S.S" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Virgo_Cluster,
         src:galaxy_clusters .
 
@@ -6716,7 +6716,7 @@ paper:3067120 a ak:Paper ;
     dcterms:title "Extreme blazars: stacking analysis with KM3NeT/ARCA" ;
     ak:inspireLabel exp:KM3NeT ;
     ak:studies src:extreme_blazars,
-        src:extreme_high-frequency-peaked_bl_lacs_ehbls ;
+        src:extreme_high-frequency-peaked_bl_lacs_%28ehbls%29 ;
     ak:usesDataFrom exp:KM3NeT .
 
 paper:3067121 a ak:Paper ;
@@ -6856,14 +6856,14 @@ paper:3067189 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "A Joint Gamma-ray Search for Dark Matter in Dwarf Spheroidal Galaxies with Fermi-LAT, HAWC, H.E.S.S., MAGIC and VERITAS" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:dwarf_spheroidal_galaxies ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
         exp:HAWC,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS .
 
@@ -6945,13 +6945,13 @@ paper:3067247 a ak:Paper ;
 paper:3067255 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "First Lorentz Invariance Violation constraint from a cooperation of Imaging Atmospheric Cherenkov Telescopes" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:inspireLabel exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:active_galactic_nuclei,
         src:gamma-ray_bursts,
         src:pulsars ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:usesDataFrom exp:HESS,
         exp:MAGIC,
         exp:VERITAS .
 
@@ -6967,7 +6967,7 @@ paper:3067258 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Study of HESS J1857 with HAWC for a Multi-wavelength Analysis" ;
     ak:inspireLabel exp:HAWC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:mentions exp:HESS ;
     ak:studies <https://example.org/astrokg/source/4FGL_J1857.7+0246e>,
         <https://example.org/astrokg/source/HESS_J1858+020>,
         <https://example.org/astrokg/source/hess_j1857+027> ;
@@ -7060,7 +7060,7 @@ paper:3067314 a ak:Paper ;
     dcterms:title "Prospects of neutrino observations of the Central Molecular Zone and Cygnus OB2 with KM3NeT/ARCA" ;
     ak:inspireLabel exp:KM3NeT ;
     ak:studies src:Ass_Cyg_OB_2,
-        src:NAME_Sgr_A,
+        src:NAME_Sgr_A%2A,
         src:NAME_Sgr_B,
         src:NAME_Sgr_C,
         src:central_molecular_zone,
@@ -7120,8 +7120,8 @@ paper:3067414 a ak:Paper ;
     dcterms:title "Observation of an UHE Source LHAASO J2027+3657 and its Potential Counterpart" ;
     ak:inspireLabel exp:LHAASO ;
     ak:mentions exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
-        exp:HAWC ;
+        exp:HAWC,
+        exp:HESS ;
     ak:studies <https://example.org/astrokg/source/lhaaso_j2027+3657> ;
     ak:usesDataFrom exp:LHAASO .
 
@@ -7146,7 +7146,7 @@ paper:3067453 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Prospects and latest optical intensity interferometry results with the MAGIC and CTAO-North LST telescopes" ;
     ak:inspireLabel exp:MAGIC ;
-    ak:studies src:V_T_CrB,
+    ak:studies src:V%2A_T_CrB,
         src:be_stars,
         src:colliding-wind_binaries,
         src:massive_stars,
@@ -7216,7 +7216,7 @@ paper:3067508 a ak:Paper ;
     dcterms:title "Results of the historical observations of the microquasar Cygnus X-3 with the MAGIC telescopes" ;
     ak:inspireLabel exp:MAGIC ;
     ak:mentions exp:LHAASO ;
-    ak:studies src:V_V1521_Cyg,
+    ak:studies src:V%2A_V1521_Cyg,
         src:microquasars ;
     ak:usesDataFrom exp:MAGIC .
 
@@ -7308,9 +7308,9 @@ paper:3067585 a ak:Paper ;
 paper:3067586 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "HEGS : Revisiting a decade of H.E.S.S. extragalactic observations" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3067587 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
@@ -7380,10 +7380,10 @@ paper:3067666 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Study on Gamma-ray binaries with the LHAASO data" ;
     ak:inspireLabel exp:LHAASO ;
-    ak:studies <https://example.org/astrokg/source/Granat_1915+105>,
+    ak:studies <https://example.org/astrokg/source/%5BMT91%5D_213>,
+        <https://example.org/astrokg/source/Granat_1915+105>,
         src:HD_259440,
         <https://example.org/astrokg/source/LS_I_+61_303>,
-        src:MT91_213,
         src:SS_433,
         src:gamma-ray_binaries,
         src:microquasar ;
@@ -7393,17 +7393,17 @@ paper:3067697 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Resolving Binary Systems down to Milli-Arcsecond Precision through Stellar Intensity Interferometry with MAGIC and LST-1" ;
     ak:inspireLabel exp:MAGIC ;
-    ak:studies src:hot_massive_binary_systems,
+    ak:studies <https://example.org/astrokg/source/%F0%9D%9B%BC_virginis_%28spica%29>,
+        src:hot%2C_massive_binary_systems,
         src:interacting_binary_systems,
         src:neutron_star_binaries,
-        src:virginis_spica,
         src:x-ray_binaries .
 
 paper:3067810 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Insights into M87's Multi-Wavelength Properties during the 2018 EHT Campaign, Featuring a Gamma-Ray Flaring Episode" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies src:M_87 .
@@ -7421,7 +7421,7 @@ paper:3067822 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "MWL study of OT 081 and other blazars on the border of categorization" ;
     ak:inspireLabel exp:MAGIC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:MAGIC ;
     ak:studies src:4C_09.57,
         src:NAME_BL_Lac,
@@ -7531,7 +7531,7 @@ paper:3072478 a ak:Paper ;
     dcterms:title "The DECam MAGIC Survey: Spectroscopic Follow-up of the Most Metal-Poor Stars in the Distant Milky Way Halo" ;
     ak:inspireLabel exp:MAGIC ;
     ak:studies src:NAME_Sagittarius_Stream,
-        src:gaia-sausage_enceladus,
+        src:gaia-sausage%2Fenceladus,
         src:j0026-5445,
         src:j0433-5548,
         src:magellanic_system,
@@ -7621,11 +7621,11 @@ paper:3081588 a ak:Paper ;
 paper:3082896 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Constraining the nature of the most extreme Galactic particle accelerator - H.E.S.S. observations of the microquasar V4641 Sgr" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:LHAASO ;
-    ak:studies src:V_V4641_Sgr,
+    ak:studies src:V%2A_V4641_Sgr,
         src:microquasars ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3083841 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
@@ -7678,20 +7678,20 @@ paper:3094151 a ak:Paper ;
     dcterms:title "Cygnus X-3: A variable petaelectronvolt gamma-ray source" ;
     ak:inspireLabel exp:LHAASO ;
     ak:mentions exp:Fermi-LAT ;
-    ak:studies src:V_V1521_Cyg ;
+    ak:studies src:V%2A_V1521_Cyg ;
     ak:usesDataFrom exp:LHAASO .
 
 paper:3094163 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Prompt Searches for Very-high-energy γ-Ray Counterparts to IceCube Astrophysical Neutrino Alerts" ;
     ak:inspireLabel exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.>,
+        exp:HESS,
         exp:IceCube,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies <https://example.org/astrokg/source/PMN_J0509+0541>,
         src:blazars ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:usesDataFrom exp:HESS,
         exp:IceCube,
         exp:MAGIC,
         exp:VERITAS .
@@ -7705,11 +7705,11 @@ paper:3094950 a ak:Paper ;
 paper:3096579 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "H.E.S.S. detection and multi-wavelength study of the z ∼ 1 blazar PKS 0346−27" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:QSO_B0346-279,
         src:blazars ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:3096771 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
@@ -7765,7 +7765,7 @@ paper:3099335 a ak:Paper ;
     dcterms:date "2025"^^xsd:gYear ;
     dcterms:title "Measurement of the Photosphere Oblateness of $\\gamma$ Cassiopeiae via Stellar Intensity Interferometry with the VERITAS Observatory" ;
     ak:inspireLabel exp:VERITAS ;
-    ak:studies src:cassiopeiae ;
+    ak:studies <https://example.org/astrokg/source/%24%CE%B3_cassiopeiae> ;
     ak:usesDataFrom exp:VERITAS .
 
 paper:3103348 a ak:Paper ;
@@ -7838,11 +7838,11 @@ paper:3120784 a ak:Paper ;
 paper:3120835 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "H.E.S.S. detection of the PSR J0855−4644 nebula" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Vela_Jr_SN,
         src:PSR_J0855-4644,
         src:pulsar_wind_nebulae ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3121692 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
@@ -7883,10 +7883,10 @@ paper:3128622 a ak:Paper ;
 paper:3129262 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "Scrutinizing the 2020 multiwavelength outburst of PKS 0903 - 57 through observations with H.E.S.S․" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:QSO_B0903-573 ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3129795 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
@@ -7911,7 +7911,7 @@ paper:3131124 a ak:Paper ;
         <https://example.org/astrokg/source/RX_J1217.8+3007>,
         src:agn,
         src:blazars,
-        src:liner_llagn_galaxy ;
+        src:liner%2Fllagn_galaxy ;
     ak:usesDataFrom exp:VERITAS .
 
 paper:3131983 a ak:Paper ;
@@ -7957,22 +7957,22 @@ paper:3132458 a ak:Paper ;
 paper:3133072 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "The second H.E.S.S. gamma-ray burst catalogue: 15 years of observations with the H.E.S.S. telescopes" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:gamma-ray_bursts,
-        src:grb_180720b,
-        src:grb_190829a ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+        <https://example.org/astrokg/source/grb~180720b>,
+        <https://example.org/astrokg/source/grb~190829a> ;
+    ak:usesDataFrom exp:HESS .
 
 paper:3133104 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "H.E.S.S. observations of composite Seyfert–starburst galaxies" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:Fermi-LAT ;
     ak:studies src:M_77,
         src:NAME_Circinus_Galaxy,
         src:NGC_4945,
-        src:composite_seyfert_starburst_galaxies ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+        src:composite_seyfert%E2%80%93starburst_galaxies ;
+    ak:usesDataFrom exp:HESS .
 
 paper:3133105 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
@@ -8017,8 +8017,8 @@ paper:3135454 a ak:Paper ;
         src:bl_lac_objects,
         src:blazars,
         src:extragalactic_sources,
-        src:extremely_high-peaked_bl_lacs_ehbls,
-        src:flat_spectrum_radio_quasars_fsrqs ;
+        src:extremely_high-peaked_bl_lacs_%28ehbls%29,
+        src:flat_spectrum_radio_quasars_%28fsrqs%29 ;
     ak:usesDataFrom exp:MAGIC .
 
 paper:3135476 a ak:Paper ;
@@ -8066,7 +8066,7 @@ paper:3149085 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "Ultra-high-energy $γ$-ray imprints from PeV particles accelerated by supernova remnants" ;
     ak:inspireLabel exp:LHAASO ;
-    ak:studies <https://example.org/astrokg/source/-cygni>,
+    ak:studies <https://example.org/astrokg/source/%CE%B3-cygni>,
         <https://example.org/astrokg/source/g150.3+4.5>,
         src:molecular_clouds,
         src:pulsar_wind_nebulae,
@@ -8104,10 +8104,10 @@ paper:3152715 a ak:Paper ;
 paper:3154449 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "Search for long-term variability of HESS J1745-290" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Galactic_Center,
         src:sgr_a_star ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3155225 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
@@ -8179,10 +8179,10 @@ paper:3167299 a ak:Paper ;
 paper:3167722 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "Gamma-ray constraints on heavy axion-like-particle decays from Fermi-LAT and H.E.S.S. blazar spectra" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:blazars ;
     ak:usesDataFrom exp:Fermi-LAT,
-        <https://example.org/astrokg/experiment/H.E.S.S.> .
+        exp:HESS .
 
 paper:3168446 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
@@ -8206,12 +8206,12 @@ paper:3168526 a ak:Paper ;
 paper:3171387 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "Exceptional 2017 and 2018 flaring episodes of 3C 279" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:mentions exp:MAGIC ;
     ak:studies src:3C_279,
         src:blazars,
         src:flat_spectrum_radio_quasar ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3172534 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
@@ -8363,22 +8363,22 @@ paper:3188578 a ak:Paper ;
 paper:3188632 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "Search for Gamma-Ray Spectral Lines from Dark Matter Annihilation with the H.E.S.S. Inner Galaxy Survey" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Galactic_Center,
         src:milky_way ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3196321 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "Evidence of a spectral steepening of the gamma-ray emission from the Galactic center ridge" ;
-    ak:inspireLabel <https://example.org/astrokg/experiment/H.E.S.S.> ;
+    ak:inspireLabel exp:HESS ;
     ak:studies src:NAME_Arches_Cluster,
         src:NAME_Galactic_Center,
         src:NAME_Quintuplet_Cluster,
         src:central_molecular_zone,
         <https://example.org/astrokg/source/g0.9+0.1>,
         src:galactic_center_ridge ;
-    ak:usesDataFrom <https://example.org/astrokg/experiment/H.E.S.S.> .
+    ak:usesDataFrom exp:HESS .
 
 paper:3197750 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
@@ -8553,7 +8553,7 @@ paper:3227046 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "Constraints on Lorentz Invariance Violation from PeV Gamma Rays of Cygnus X-3 Observed by LHAASO" ;
     ak:inspireLabel exp:LHAASO ;
-    ak:studies src:V_V1521_Cyg ;
+    ak:studies src:V%2A_V1521_Cyg ;
     ak:usesDataFrom exp:LHAASO .
 
 paper:3227274 a ak:Paper ;
@@ -8590,7 +8590,7 @@ paper:3233347 a ak:Paper ;
     dcterms:date "2026"^^xsd:gYear ;
     dcterms:title "Search for Axion-like Particles using Blazar Observations with the HAWC Observatory" ;
     ak:inspireLabel exp:HAWC ;
-    ak:mentions <https://example.org/astrokg/experiment/H.E.S.S.>,
+    ak:mentions exp:HESS,
         exp:MAGIC,
         exp:VERITAS ;
     ak:studies <https://example.org/astrokg/source/PG_1553+113>,
@@ -8598,10 +8598,39 @@ paper:3233347 a ak:Paper ;
         src:blazars ;
     ak:usesDataFrom exp:HAWC .
 
-<https://example.org/astrokg/source/-cygni> a ak:Source ;
+<https://example.org/astrokg/source/%24%CE%B3%C2%B2_velorum> a ak:Source ;
+    skos:prefLabel "$γ² Velorum" .
+
+<https://example.org/astrokg/source/%24%CE%B3_cassiopeiae> a ak:Source ;
+    skos:prefLabel "$γ Cassiopeiae" .
+
+<https://example.org/astrokg/source/%24%CE%B7_carinae> a ak:Source ;
+    skos:prefLabel "$η Carinae" .
+
+<https://example.org/astrokg/source/%2A_bet_CMa> a ak:Source ;
+    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20bet%20CMa> ;
+    skos:prefLabel "Bet CMa" .
+
+<https://example.org/astrokg/source/%2A_bet_UMa> a ak:Source ;
+    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20bet%20UMa> ;
+    skos:altLabel "Merak" ;
+    skos:prefLabel "β UMa" .
+
+<https://example.org/astrokg/source/%2A_eps_Ori> a ak:Source ;
+    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20eps%20Ori> ;
+    skos:prefLabel "Eps Ori" .
+
+<https://example.org/astrokg/source/%2A_gam02_Vel> a ak:Source ;
+    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20gam02%20Vel> ;
+    skos:prefLabel "WR 11" .
+
+<https://example.org/astrokg/source/%CE%B3-cygni> a ak:Source ;
     skos:prefLabel "γ-Cygni" .
 
-<https://example.org/astrokg/source/-ray_emitters> a ak:Source ;
+<https://example.org/astrokg/source/%F0%9D%9B%BC_virginis_%28spica%29> a ak:Source ;
+    skos:prefLabel "𝛼 Virginis (Spica)" .
+
+<https://example.org/astrokg/source/%F0%9D%9B%BE-ray_emitters> a ak:Source ;
     skos:prefLabel "𝛾-ray emitters" .
 
 <https://example.org/astrokg/source/1LHAASO_J0339+5307> a ak:Source ;
@@ -8628,7 +8657,7 @@ paper:3233347 a ak:Paper ;
 <https://example.org/astrokg/source/1lhaaso_j1740+0948u> a ak:Source ;
     skos:prefLabel "1LHAASO J1740+0948u" .
 
-src:1lhaaso_j1831-1007u a ak:Source ;
+src:1lhaaso_j1831-1007u%2A a ak:Source ;
     skos:prefLabel "1LHAASO J1831-1007u*" .
 
 <https://example.org/astrokg/source/1lhaaso_j1852+0050u> a ak:Source ;
@@ -9213,15 +9242,6 @@ src:bcus a ak:Source ;
 src:be_stars a ak:Source ;
     skos:prefLabel "Be stars" .
 
-src:bet_CMa a ak:Source ;
-    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20bet%20CMa> ;
-    skos:prefLabel "Bet CMa" .
-
-src:bet_UMa a ak:Source ;
-    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20bet%20UMa> ;
-    skos:altLabel "Merak" ;
-    skos:prefLabel "β UMa" .
-
 src:binary_black_hole_merger a ak:Source ;
     skos:prefLabel "binary black hole merger" .
 
@@ -9231,7 +9251,7 @@ src:binary_black_hole_merger_events a ak:Source ;
 src:binary_black_holes a ak:Source ;
     skos:prefLabel "binary black holes" .
 
-src:binary_neutron_star_bns_merger_candidates a ak:Source ;
+src:binary_neutron_star_%28bns%29_merger_candidates a ak:Source ;
     skos:prefLabel "binary neutron star (BNS) merger candidates" .
 
 src:binary_neutron_star_coalescence a ak:Source ;
@@ -9288,6 +9308,12 @@ src:boomerang a ak:Source ;
 src:bow-shock_pulsar_wind_nebula a ak:Source ;
     skos:prefLabel "bow-shock pulsar wind nebula" .
 
+src:bright_%24%CE%B3-ray_emitters a ak:Source ;
+    skos:prefLabel "bright $γ-ray emitters" .
+
+src:bright_%CE%B3-ray_emitters a ak:Source ;
+    skos:prefLabel "bright γ-ray emitters" .
+
 src:bright_optical_transients a ak:Source ;
     skos:prefLabel "bright optical transients" .
 
@@ -9299,12 +9325,6 @@ src:calipso_satellite a ak:Source ;
 
 src:candidate_acceleration_sources a ak:Source ;
     skos:prefLabel "candidate acceleration sources" .
-
-src:carinae a ak:Source ;
-    skos:prefLabel "$η Carinae" .
-
-src:cassiopeiae a ak:Source ;
-    skos:prefLabel "$γ Cassiopeiae" .
 
 src:cen_a_radio_lobes a ak:Source ;
     skos:prefLabel "Cen A radio lobes" .
@@ -9339,7 +9359,7 @@ src:compact_objects_mergers a ak:Source ;
 src:compact_steep_spectrum_radio_source a ak:Source ;
     skos:prefLabel "Compact Steep Spectrum radio source" .
 
-src:composite_seyfert_starburst_galaxies a ak:Source ;
+src:composite_seyfert%E2%80%93starburst_galaxies a ak:Source ;
     skos:prefLabel "composite Seyfert–starburst galaxies" .
 
 src:core-collapse_supernova a ak:Source ;
@@ -9433,10 +9453,6 @@ src:ehwc_j1842-035 a ak:Source ;
 <https://example.org/astrokg/source/ehwc_j1908+63> a ak:Source ;
     skos:prefLabel "eHWC J1908+63" .
 
-src:eps_Ori a ak:Source ;
-    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20eps%20Ori> ;
-    skos:prefLabel "Eps Ori" .
-
 src:extra-galactic_sources a ak:Source ;
     skos:prefLabel "extra-galactic sources" .
 
@@ -9473,7 +9489,7 @@ src:extreme_high-frequency-peaked_bl_lac_objects a ak:Source ;
 src:extreme_high-frequency-peaked_bl_lacertae_object a ak:Source ;
     skos:prefLabel "extreme high-frequency-peaked BL Lacertae object" .
 
-src:extreme_high-frequency-peaked_bl_lacs_ehbls a ak:Source ;
+src:extreme_high-frequency-peaked_bl_lacs_%28ehbls%29 a ak:Source ;
     skos:prefLabel "Extreme High-frequency-peaked BL Lacs (EHBLs)" .
 
 src:extreme_high-synchrotron-peak_blazars a ak:Source ;
@@ -9482,7 +9498,7 @@ src:extreme_high-synchrotron-peak_blazars a ak:Source ;
 src:extreme_high_synchrotron_peaked_blazars a ak:Source ;
     skos:prefLabel "Extreme high synchrotron peaked blazars" .
 
-src:extremely_high-peaked_bl_lacs_ehbls a ak:Source ;
+src:extremely_high-peaked_bl_lacs_%28ehbls%29 a ak:Source ;
     skos:prefLabel "extremely high-peaked BL Lacs (EHBLs)" .
 
 src:fanaroff-riley_i_radio_galaxy a ak:Source ;
@@ -9503,7 +9519,7 @@ src:flaring_x-ray_binaries a ak:Source ;
 src:flat-spectrum_radio_quasar a ak:Source ;
     skos:prefLabel "flat-spectrum radio quasar" .
 
-src:flat_spectrum_radio_quasars_fsrqs a ak:Source ;
+src:flat_spectrum_radio_quasars_%28fsrqs%29 a ak:Source ;
     skos:prefLabel "Flat Spectrum Radio Quasars (FSRQs)" .
 
 src:frb_20200428d a ak:Source ;
@@ -9539,7 +9555,7 @@ src:g40.5-0.5 a ak:Source ;
 <https://example.org/astrokg/source/g65.7+1.2> a ak:Source ;
     skos:prefLabel "G65.7+1.2" .
 
-src:gaia-sausage_enceladus a ak:Source ;
+src:gaia-sausage%2Fenceladus a ak:Source ;
     skos:prefLabel "Gaia-Sausage/Enceladus" .
 
 src:galactic a ak:Source ;
@@ -9547,6 +9563,15 @@ src:galactic a ak:Source ;
 
 src:galactic-field_msps a ak:Source ;
     skos:prefLabel "Galactic-field MSPs" .
+
+src:galactic_%24%CE%B3-ray_sources a ak:Source ;
+    skos:prefLabel "galactic $γ-ray sources" .
+
+src:galactic_%CE%B3-ray_sources a ak:Source ;
+    skos:prefLabel "galactic γ-ray sources" .
+
+src:galactic_%F0%9D%9B%BE-ray_sources a ak:Source ;
+    skos:prefLabel "Galactic 𝛾-ray sources" .
 
 src:galactic_4fgl_sources a ak:Source ;
     skos:prefLabel "Galactic 4FGL sources" .
@@ -9590,17 +9615,13 @@ src:galaxies a ak:Source ;
 src:galaxies_outside_the_local_group a ak:Source ;
     skos:prefLabel "galaxies outside the Local Group" .
 
-src:gam02_Vel a ak:Source ;
-    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20gam02%20Vel> ;
-    skos:prefLabel "WR 11" .
-
 src:gamma-ray_binary a ak:Source ;
     skos:prefLabel "gamma-ray binary" .
 
 src:gamma-ray_binary_systems a ak:Source ;
     skos:prefLabel "gamma-ray binary systems" .
 
-src:gamma-ray_bursts_grbs a ak:Source ;
+src:gamma-ray_bursts_%28grbs%29 a ak:Source ;
     skos:prefLabel "gamma-ray bursts (GRBs)" .
 
 src:gamma-ray_emitters a ak:Source ;
@@ -9639,17 +9660,17 @@ src:gravitational-wave_transients a ak:Source ;
 src:gravitational_wave_sources a ak:Source ;
     skos:prefLabel "gravitational wave sources" .
 
-src:grb_180720b a ak:Source ;
-    skos:prefLabel "GRB~180720B" .
-
 src:grb_181222841 a ak:Source ;
     skos:prefLabel "GRB 181222841" .
 
-src:grb_190829a a ak:Source ;
-    skos:prefLabel "GRB~190829A" .
-
 src:grb_afterglows a ak:Source ;
     skos:prefLabel "GRB afterglows" .
+
+<https://example.org/astrokg/source/grb~180720b> a ak:Source ;
+    skos:prefLabel "GRB~180720B" .
+
+<https://example.org/astrokg/source/grb~190829a> a ak:Source ;
+    skos:prefLabel "GRB~190829A" .
 
 src:greater_than_100_tev_gamma-ray_sources a ak:Source ;
     skos:prefLabel "greater than 100 TeV gamma-ray sources" .
@@ -9681,7 +9702,7 @@ src:hawc_j1745-2857 a ak:Source ;
 src:hb3 a ak:Source ;
     skos:prefLabel "HB3" .
 
-src:hb3_w3_complex a ak:Source ;
+src:hb3%2Fw3_complex a ak:Source ;
     skos:prefLabel "HB3/W3 complex" .
 
 <https://example.org/astrokg/source/hess_j1857+027> a ak:Source ;
@@ -9693,7 +9714,7 @@ src:high-frequency-peaked_bl_lac_objects a ak:Source ;
 src:high-frequency-peaked_bl_lacs a ak:Source ;
     skos:prefLabel "high-frequency-peaked BL Lacs" .
 
-src:high-frequency-peaked_bl_lacs_hbls a ak:Source ;
+src:high-frequency-peaked_bl_lacs_%28hbls%29 a ak:Source ;
     skos:prefLabel "High-frequency-peaked BL Lacs (HBLs)" .
 
 src:high-frequency_peaked_bl_lacs a ak:Source ;
@@ -9714,7 +9735,7 @@ src:high_synchrotron_peaked_blazar a ak:Source ;
 src:hii_regions a ak:Source ;
     skos:prefLabel "HII regions" .
 
-src:hot_massive_binary_systems a ak:Source ;
+src:hot%2C_massive_binary_systems a ak:Source ;
     skos:prefLabel "hot, massive binary systems" .
 
 src:hst-1 a ak:Source ;
@@ -9732,7 +9753,7 @@ src:inner_region_of_the_galaxy a ak:Source ;
 src:interacting_binary_systems a ak:Source ;
     skos:prefLabel "interacting binary systems" .
 
-src:intermediate-frequency-peaked_bl_lacertae_ibl_object a ak:Source ;
+src:intermediate-frequency-peaked_bl_lacertae_%28ibl%29_object a ak:Source ;
     skos:prefLabel "intermediate-frequency-peaked BL Lacertae (IBL) object" .
 
 src:intermediate-synchrotron-peaked_bl_lacs a ak:Source ;
@@ -9768,7 +9789,7 @@ src:j0433-5548 a ak:Source ;
 <https://example.org/astrokg/source/j0534+3533> a ak:Source ;
     skos:prefLabel "J0534+3533" .
 
-src:j1500_2358 a ak:Source ;
+src:j1500_%E2%88%92_2358 a ak:Source ;
     skos:prefLabel "J1500 − 2358" .
 
 src:j1809-1917 a ak:Source ;
@@ -9786,7 +9807,7 @@ src:j1809-1917 a ak:Source ;
 src:jetted_agn a ak:Source ;
     skos:prefLabel "jetted AGN" .
 
-src:kepler_s_snr a ak:Source ;
+src:kepler%27s_snr a ak:Source ;
     skos:prefLabel "Kepler's SNR" .
 
 src:kilonova a ak:Source ;
@@ -9834,7 +9855,7 @@ src:lhaaso_j1825-1418 a ak:Source ;
 src:lightning a ak:Source ;
     skos:prefLabel "lightning" .
 
-src:liner_llagn_galaxy a ak:Source ;
+src:liner%2Fllagn_galaxy a ak:Source ;
     skos:prefLabel "LINER/LLAGN galaxy" .
 
 src:local_bubble a ak:Source ;
@@ -9915,6 +9936,9 @@ src:neutrino_sources a ak:Source ;
 src:neutron_star-black_hole_mergers a ak:Source ;
     skos:prefLabel "neutron star-black hole mergers" .
 
+src:neutron_star_%E2%80%93_neutron_star_merger a ak:Source ;
+    skos:prefLabel "neutron star – neutron star merger" .
+
 src:neutron_star_-_black_hole_mergers a ak:Source ;
     skos:prefLabel "neutron star - black hole mergers" .
 
@@ -9923,9 +9947,6 @@ src:neutron_star_binaries a ak:Source ;
 
 src:neutron_star_mergers a ak:Source ;
     skos:prefLabel "neutron star mergers" .
-
-src:neutron_star_neutron_star_merger a ak:Source ;
-    skos:prefLabel "neutron star – neutron star merger" .
 
 src:non-blazar_agn a ak:Source ;
     skos:prefLabel "non-blazar AGN" .
@@ -9939,7 +9960,7 @@ src:nova a ak:Source ;
 src:nuclear_flares a ak:Source ;
     skos:prefLabel "nuclear flares" .
 
-src:optical_and_or_x-ray_binary_systems a ak:Source ;
+src:optical_and%2For_x-ray_binary_systems a ak:Source ;
     skos:prefLabel "optical and/or X-ray binary systems" .
 
 src:pa_30 a ak:Source ;
@@ -9966,7 +9987,7 @@ src:pev_photon_sources a ak:Source ;
 src:pinwheel_galaxy a ak:Source ;
     skos:prefLabel "Pinwheel Galaxy" .
 
-src:psr_b1259-63_ls_2883 a ak:Source ;
+src:psr_b1259-63%2Fls_2883 a ak:Source ;
     skos:prefLabel "PSR B1259-63/LS 2883" .
 
 src:pulsar a ak:Source ;
@@ -10011,10 +10032,10 @@ src:redbacks a ak:Source ;
 src:relativistic_jets a ak:Source ;
     skos:prefLabel "relativistic jets" .
 
-src:remnant_of_kepler_s_sn a ak:Source ;
+src:remnant_of_kepler%27s_sn a ak:Source ;
     skos:prefLabel "remnant of Kepler's SN" .
 
-src:remnant_of_tycho_s_sn a ak:Source ;
+src:remnant_of_tycho%27s_sn a ak:Source ;
     skos:prefLabel "remnant of Tycho's SN" .
 
 src:repeating_fast_radio_bursts a ak:Source ;
@@ -10056,13 +10077,13 @@ src:shell-type_snrs a ak:Source ;
 src:shell-type_supernova_remnants a ak:Source ;
     skos:prefLabel "shell-type supernova remnants" .
 
-src:short_gamma-ray_burst_sgrb a ak:Source ;
+src:short_gamma-ray_burst_%28sgrb%29 a ak:Source ;
     skos:prefLabel "short Gamma-Ray Burst (sGRB)" .
 
 src:snr_cta_1 a ak:Source ;
     skos:prefLabel "SNR CTA 1" .
 
-src:snr_g11.0_0.0 a ak:Source ;
+src:snr_g11.0%E2%88%920.0 a ak:Source ;
     skos:prefLabel "SNR G11.0−0.0" .
 
 src:snrs a ak:Source ;
@@ -10140,13 +10161,13 @@ src:transitional_blazar a ak:Source ;
 src:transitional_blazars a ak:Source ;
     skos:prefLabel "transitional blazars" .
 
-<https://example.org/astrokg/source/txs_0506+056> a ak:Source ;
-    skos:prefLabel "TXS ~0506+056" .
-
 <https://example.org/astrokg/source/txs_0506_+_056> a ak:Source ;
     skos:prefLabel "TXS 0506 + 056" .
 
-src:tycho_s_snr a ak:Source ;
+<https://example.org/astrokg/source/txs_~0506+056> a ak:Source ;
+    skos:prefLabel "TXS ~0506+056" .
+
+src:tycho%27s_snr a ak:Source ;
     skos:prefLabel "Tycho's SNR" .
 
 src:type_i_slsne a ak:Source ;
@@ -10155,7 +10176,7 @@ src:type_i_slsne a ak:Source ;
 src:type_iin_supernovae a ak:Source ;
     skos:prefLabel "type IIn supernovae" .
 
-src:uhe_-ray_galactic_sources a ak:Source ;
+src:uhe_%CE%B3-ray_galactic_sources a ak:Source ;
     skos:prefLabel "UHE γ-ray Galactic sources" .
 
 src:ultra-faint_dwarf_galaxies a ak:Source ;
@@ -10167,7 +10188,7 @@ src:ultraheavy_dark_matter a ak:Source ;
 src:unidentified_fermi-lat_objects a ak:Source ;
     skos:prefLabel "unidentified Fermi-LAT Objects" .
 
-src:unidentified_fermi-lat_objects_ufos a ak:Source ;
+src:unidentified_fermi-lat_objects_%28ufos%29 a ak:Source ;
     skos:prefLabel "unidentified Fermi-LAT Objects (UFOs)" .
 
 src:unidentified_fermi-lat_sources a ak:Source ;
@@ -10185,17 +10206,11 @@ src:ursa_major_ii a ak:Source ;
 src:vela_pulsars a ak:Source ;
     skos:prefLabel "Vela pulsars" .
 
-src:velorum a ak:Source ;
-    skos:prefLabel "$γ² Velorum" .
-
 src:vhe_gamma-ray_binaries a ak:Source ;
     skos:prefLabel "VHE gamma-ray binaries" .
 
 src:vhe_sources a ak:Source ;
     skos:prefLabel "VHE sources" .
-
-src:virginis_spica a ak:Source ;
-    skos:prefLabel "𝛼 Virginis (Spica)" .
 
 src:virgo a ak:Source ;
     skos:prefLabel "Virgo" .
@@ -10227,6 +10242,11 @@ src:young_star_clusters a ak:Source ;
 msg:cosmic_ray a skos:Concept ;
     skos:inScheme ak:messengers ;
     skos:prefLabel "cosmic ray" .
+
+<https://example.org/astrokg/source/%2A_eta_Car> a ak:Source ;
+    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20eta%20Car> ;
+    skos:altLabel "eta Carinae" ;
+    skos:prefLabel "Eta Carinae" .
 
 <https://example.org/astrokg/source/6C_021803+354230> a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=6C%20021803%2B354230> ;
@@ -10376,12 +10396,12 @@ src:US_371 a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=US%20%20371> ;
     skos:prefLabel "OP 313" .
 
-src:V_CM_Tau a ak:Source ;
+src:V%2A_CM_Tau a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A%20CM%20Tau> ;
     skos:altLabel "Crab Pulsar" ;
     skos:prefLabel "Crab pulsar" .
 
-src:V_T_CrB a ak:Source ;
+src:V%2A_T_CrB a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A%20T%20CrB> ;
     skos:altLabel "T Coronae Borealis" ;
     skos:prefLabel "T CrB" .
@@ -10404,10 +10424,6 @@ src:bl_lacertae_objects a ak:Source ;
 
 src:black_holes a ak:Source ;
     skos:prefLabel "black holes" .
-
-src:bright_-ray_emitters a ak:Source ;
-    skos:altLabel "bright $γ-ray emitters" ;
-    skos:prefLabel "bright γ-ray emitters" .
 
 src:classical_nova a ak:Source ;
     skos:prefLabel "classical nova" .
@@ -10444,11 +10460,6 @@ src:earth a ak:Source ;
 
 <https://example.org/astrokg/source/ehwc_j1850+001> a ak:Source ;
     skos:prefLabel "eHWC J1850+001" .
-
-src:eta_Car a ak:Source ;
-    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A%20eta%20Car> ;
-    skos:altLabel "eta Carinae" ;
-    skos:prefLabel "Eta Carinae" .
 
 src:frbs a ak:Source ;
     skos:prefLabel "FRBs" .
@@ -10675,7 +10686,7 @@ src:PSR_J1849-0001 a ak:Source ;
     skos:altLabel "1ES2344+514" ;
     skos:prefLabel "1ES 2344+514" .
 
-src:V_V4641_Sgr a ak:Source ;
+src:V%2A_V4641_Sgr a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A%20V4641%20Sgr> ;
     skos:altLabel "V4641 Sagittarii" ;
     skos:prefLabel "V4641 Sgr" .
@@ -10715,11 +10726,6 @@ src:flat-spectrum_radio_quasars a ak:Source ;
 src:flat_spectrum_radio_quasar a ak:Source ;
     skos:altLabel "flat spectrum radio quasar" ;
     skos:prefLabel "Flat Spectrum Radio Quasar" .
-
-src:galactic_-ray_sources a ak:Source ;
-    skos:altLabel "Galactic 𝛾-ray sources",
-        "galactic $γ-ray sources" ;
-    skos:prefLabel "galactic γ-ray sources" .
 
 src:galactic_halo a ak:Source ;
     skos:altLabel "Galactic halo" ;
@@ -10768,6 +10774,11 @@ src:transient_events a ak:Source ;
 src:x-ray_binaries a ak:Source ;
     skos:prefLabel "X-ray binaries" .
 
+<https://example.org/astrokg/source/%5BMT91%5D_213> a ak:Source ;
+    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%5BMT91%5D%20213> ;
+    skos:altLabel "MT91 213" ;
+    skos:prefLabel "PSR J2032+4127" .
+
 <https://example.org/astrokg/source/1FGL_J2107.5+5202c> a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=1FGL%20J2107.5%2B5202c> ;
     skos:prefLabel "LHAASO J2108+5157" .
@@ -10785,11 +10796,6 @@ src:GrW_170817 a ak:Source ;
     skos:altLabel "GRB 170817A",
         "GRB170817A" ;
     skos:prefLabel "GW170817" .
-
-src:MT91_213 a ak:Source ;
-    rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%5BMT91%5D%20213> ;
-    skos:altLabel "MT91 213" ;
-    skos:prefLabel "PSR J2032+4127" .
 
 src:NAME_Centaurus_A a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=NAME%20Centaurus%20A> ;
@@ -10873,7 +10879,7 @@ src:HESS_J1809-193 a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HESS%20J1809-193> ;
     skos:prefLabel "HESS J1809-193" .
 
-src:NAME_Sgr_A a ak:Source ;
+src:NAME_Sgr_A%2A a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=NAME%20Sgr%20A%2A> ;
     skos:altLabel "Sgr A",
         "Sgr A*",
@@ -10960,16 +10966,16 @@ src:QSO_J1512-0906 a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=SNR%20G106.3%2B02.7> ;
     skos:prefLabel "SNR G106.3+2.7" .
 
-src:V_V1521_Cyg a ak:Source ;
+src:V%2A_V1521_Cyg a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A%20V1521%20Cyg> ;
     skos:altLabel "Cyg X-3" ;
     skos:prefLabel "Cygnus X-3" .
 
-src:V_V479_Sct a ak:Source ;
+src:V%2A_V479_Sct a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A%20V479%20Sct> ;
     skos:prefLabel "LS 5039" .
 
-src:active_galactic_nuclei_agn a ak:Source ;
+src:active_galactic_nuclei_%28agn%29 a ak:Source ;
     skos:altLabel "Active Galactic Nuclei (AGN)" ;
     skos:prefLabel "active galactic nuclei (AGN)" .
 
@@ -11035,7 +11041,7 @@ src:NAME_Cas_A a ak:Source ;
     skos:altLabel "Cas A" ;
     skos:prefLabel "Cassiopeia A" .
 
-src:V_RS_Oph a ak:Source ;
+src:V%2A_RS_Oph a ak:Source ;
     rdfs:seeAlso <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A%20RS%20Oph> ;
     skos:altLabel "RS Oph" ;
     skos:prefLabel "RS Ophiuchi" .
@@ -11189,7 +11195,7 @@ exp:ANTARES a skos:Concept ;
     skos:prefLabel "ANTARES" ;
     ak:detects msg:neutrino .
 
-<https://example.org/astrokg/experiment/H.E.S.S.> a skos:Concept ;
+exp:HESS a skos:Concept ;
     skos:altLabel "HESS",
         "High Energy Stereoscopic System" ;
     skos:inScheme ak:experiments ;

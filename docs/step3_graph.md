@@ -85,7 +85,9 @@ benchmark run, train answers from its train run. Test papers may be in the graph
 
 <a id="d3"></a>**D3. URIs.** A paper is named by its INSPIRE address (`https://inspirehep.net/literature/2635561`):
 a global ID that anyone can look up and other datasets can link to. Our own things (experiments, sources,
-messengers) get URIs under `https://example.org/astrokg/` ([W4](#w4)); spaces become `_`.
+messengers) get URIs under `https://example.org/astrokg/` ([W4](#w4)); spaces become `_`. Experiments drop dots
+(H.E.S.S. → `exp:HESS`): in SPARQL a final dot ends the line, so `exp:H.E.S.S.` would silently match nothing. Source
+URIs keep every other character (encoded), so two different names never share a URI by accident.
 
 <a id="d4"></a>**D4. Vocabulary as SKOS.** `vocab/experiments.yaml` maps 1:1: official name = `skos:prefLabel`,
 other names = `skos:altLabel`, messengers = SKOS concepts too. `ak:detects` comes from the vocabulary (hand-made),

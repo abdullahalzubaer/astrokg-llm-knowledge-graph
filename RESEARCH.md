@@ -11,7 +11,7 @@ then measure how well different LLMs do each step. Mirrors the FAU Physics-LLM w
 | # | Question | Measured by |
 |---|---|---|
 | Q1 | How well do LLMs extract experiments and messengers from abstracts? | precision / recall / F1 vs INSPIRE labels |
-| Q2 | How well do LLMs turn natural-language questions into SPARQL? | execution accuracy on ~25 hand-written questions |
+| Q2 | How well do LLMs turn natural-language questions into SPARQL? | execution accuracy on 30 hand-written questions (10 easy, 10 medium, 10 hard) |
 | Q3 | Does a small QLoRA fine-tuned model come close to large models on Q1? (optional) | same F1 as Q1 |
 
 ## Data (step 1)

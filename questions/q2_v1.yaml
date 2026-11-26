@@ -1,0 +1,264 @@
+# Step 4b (Q2) test questions, version 1. Frozen once committed: never edited after an LLM has seen it; changes go
+# into q2_v2.yaml (docs/step4_questions.md, D6). Written with Claude's help, checked by running every query, by an
+# independent count from the raw files (scripts/04_check_questions.py) and by the owner (W6).
+#
+# Conventions (also told to the LLMs):
+#   "papers on X" / "papers that study X"  -> ak:studies      "papers using X data" -> ak:usesDataFrom
+#   "mentioned"                             -> ak:mentions     a "neutrino experiment" detects neutrinos (ak:detects)
+#   sources are found by name (skos:prefLabel or skos:altLabel), upper/lower case ignored
+# Answers are compared as sets of rows; prefixes ak: exp: src: msg: skos: dcterms: are predefined.
+#
+# Levels (fixed rule). Hurdles: finding a source by name; counting per group; excluding something ("other");
+# a top list; going on from a paper's experiment to its messenger (paper → experiment → messenger).
+#   easy   = no hurdle
+#   medium = exactly one hurdle
+#   hard   = two or more hurdles, or a hard pattern: two chains of links that must meet; "not" / "no"; "at least N"
+
+# ---------- easy ----------
+
+- id: q01
+  level: easy
+  type: count
+  question: How many papers use IceCube data?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p ak:usesDataFrom exp:IceCube }
+
+- id: q02
+  level: easy
+  type: count, two experiments
+  question: How many papers use data from both H.E.S.S. and Fermi-LAT?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p ak:usesDataFrom exp:HESS, exp:Fermi-LAT }
+
+- id: q03
+  level: easy
+  type: count, distinct
+  question: How many different sources are studied in papers that use VERITAS data?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?p ak:usesDataFrom exp:VERITAS ; ak:studies ?s }
+
+- id: q04
+  level: easy
+  type: count, year
+  question: How many papers were published in 2024?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p a ak:Paper ; dcterms:date ?y . FILTER(STR(?y) = "2024") }
+
+- id: q05
+  level: easy
+  type: list, vocabulary
+  question: Which experiments detect neutrinos?
+  sparql: |
+    SELECT ?e WHERE { ?e ak:detects msg:neutrino }
+
+- id: q06
+  level: easy
+  type: list, vocabulary
+  question: Which experiments detect cosmic rays?
+  sparql: |
+    SELECT ?e WHERE { ?e ak:detects msg:cosmic_ray }
+
+- id: q07
+  level: easy
+  type: count, mentions
+  question: How many papers mention Fermi-LAT without using its data?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p ak:mentions exp:Fermi-LAT }
+
+- id: q08
+  level: easy
+  type: list, vocabulary
+  question: Which experiments detect gamma rays?
+  sparql: |
+    SELECT ?e WHERE { ?e ak:detects msg:gamma_ray }
+
+- id: q09
+  level: easy
+  type: count, INSPIRE label
+  question: How many papers does INSPIRE label as KM3NeT papers?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p ak:inspireLabel exp:KM3NeT }
+
+- id: q10
+  level: easy
+  type: count
+  question: How many different sources are in the graph?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a ak:Source }
+
+# ---------- medium ----------
+
+- id: q11
+  level: medium
+  type: count, source by name
+  question: How many papers study the Crab Nebula?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE {
+      ?s skos:prefLabel|skos:altLabel ?l . FILTER(LCASE(STR(?l)) = "crab nebula")
+      ?p ak:studies ?s }
+
+- id: q12
+  level: medium
+  type: list, source by other name
+  question: Which experiments' data are used in papers on the Crab?
+  sparql: |
+    SELECT DISTINCT ?e WHERE {
+      ?s skos:prefLabel|skos:altLabel ?l . FILTER(LCASE(STR(?l)) = "crab")
+      ?p ak:studies ?s ; ak:usesDataFrom ?e }
+
+- id: q13
+  level: medium
+  type: list, source by other name
+  question: Which experiments' data are used in papers on Markarian 421?
+  sparql: |
+    SELECT DISTINCT ?e WHERE {
+      ?s skos:prefLabel|skos:altLabel ?l . FILTER(LCASE(STR(?l)) = "markarian 421")
+      ?p ak:studies ?s ; ak:usesDataFrom ?e }
+
+- id: q14
+  level: medium
+  type: list, mentions
+  question: Which other experiments are mentioned in papers that use KM3NeT data?
+  sparql: |
+    SELECT DISTINCT ?e WHERE { ?p ak:usesDataFrom exp:KM3NeT ; ak:mentions ?e . FILTER(?e != exp:KM3NeT) }
+
+- id: q15
+  level: medium
+  type: list, same paper
+  question: Which other experiments' data are used in the same papers as Pierre Auger data?
+  sparql: |
+    SELECT DISTINCT ?e WHERE { ?p ak:usesDataFrom exp:Pierre_Auger, ?e . FILTER(?e != exp:Pierre_Auger) }
+
+- id: q16
+  level: medium
+  type: group, year
+  question: How many papers using KM3NeT data were published in each year?
+  sparql: |
+    SELECT ?y (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p ak:usesDataFrom exp:KM3NeT ; dcterms:date ?y } GROUP BY ?y
+
+- id: q17
+  level: medium
+  type: count, via messenger
+  question: How many papers use data from a neutrino experiment?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p ak:usesDataFrom ?e . ?e ak:detects msg:neutrino }
+
+- id: q18
+  level: medium
+  type: top 1
+  question: Which source is studied in the most papers that use IceCube data?
+  sparql: |
+    SELECT ?s WHERE {
+      { SELECT ?s (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p ak:usesDataFrom exp:IceCube ; ak:studies ?s } GROUP BY ?s }
+    } ORDER BY DESC(?n) LIMIT 1
+
+- id: q19
+  level: medium
+  type: top 1, year
+  question: In which year were the most papers using HAWC data published?
+  sparql: |
+    SELECT ?y WHERE {
+      { SELECT ?y (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p ak:usesDataFrom exp:HAWC ; dcterms:date ?y } GROUP BY ?y }
+    } ORDER BY DESC(?n) LIMIT 1
+
+- id: q20
+  level: medium
+  type: list, source by name
+  question: Which experiments' data are used in papers on Cassiopeia A?
+  sparql: |
+    SELECT DISTINCT ?e WHERE {
+      ?s skos:prefLabel|skos:altLabel ?l . FILTER(LCASE(STR(?l)) = "cassiopeia a")
+      ?p ak:studies ?s ; ak:usesDataFrom ?e }
+
+# ---------- hard ----------
+
+- id: q21
+  level: hard
+  type: list, two paths
+  question: Which sources are studied both in papers using ANTARES data and in papers using KM3NeT data?
+  sparql: |
+    SELECT DISTINCT ?s WHERE {
+      ?a ak:usesDataFrom exp:ANTARES ; ak:studies ?s .
+      ?k ak:usesDataFrom exp:KM3NeT ; ak:studies ?s }
+
+- id: q22
+  level: hard
+  type: group, source by name
+  question: For each experiment, how many papers using its data study TXS 0506+056?
+  sparql: |
+    SELECT ?e (COUNT(DISTINCT ?p) AS ?n) WHERE {
+      ?s skos:prefLabel|skos:altLabel ?l . FILTER(LCASE(STR(?l)) = "txs 0506+056")
+      ?p ak:studies ?s ; ak:usesDataFrom ?e } GROUP BY ?e
+
+- id: q23
+  level: hard
+  type: group, same paper
+  question: Among papers using MAGIC data, how many also use data from each other experiment?
+  sparql: |
+    SELECT ?e (COUNT(DISTINCT ?p) AS ?n) WHERE {
+      ?p ak:usesDataFrom exp:MAGIC, ?e . FILTER(?e != exp:MAGIC) } GROUP BY ?e
+
+- id: q24
+  level: hard
+  type: top list, vocabulary link
+  question: Which 5 sources are studied in the most papers that use data from a gamma-ray experiment?
+  sparql: |
+    SELECT ?s WHERE {
+      { SELECT ?s (COUNT(DISTINCT ?p) AS ?n) WHERE {
+          ?p ak:usesDataFrom ?e ; ak:studies ?s . ?e ak:detects msg:gamma_ray } GROUP BY ?s }
+    } ORDER BY DESC(?n) LIMIT 5
+
+- id: q25
+  level: hard
+  type: top 1, source by name
+  question: Which experiment's data are used in the most papers on the Galactic Center?
+  sparql: |
+    SELECT ?e WHERE {
+      { SELECT ?e (COUNT(DISTINCT ?p) AS ?n) WHERE {
+          ?s skos:prefLabel|skos:altLabel ?l . FILTER(LCASE(STR(?l)) = "galactic center")
+          ?p ak:studies ?s ; ak:usesDataFrom ?e } GROUP BY ?e }
+    } ORDER BY DESC(?n) LIMIT 1
+
+- id: q26
+  level: hard
+  type: list, two paths via vocabulary
+  question: Which sources are studied both in papers using data from a neutrino experiment and in papers using data from a gamma-ray experiment?
+  sparql: |
+    SELECT DISTINCT ?s WHERE {
+      ?a ak:usesDataFrom ?e1 ; ak:studies ?s . ?e1 ak:detects msg:neutrino .
+      ?b ak:usesDataFrom ?e2 ; ak:studies ?s . ?e2 ak:detects msg:gamma_ray }
+
+- id: q27
+  level: hard
+  type: list, counting condition
+  question: Which sources are studied by papers from at least 7 different experiments in total?
+  sparql: |
+    SELECT ?s WHERE { ?p ak:studies ?s ; ak:usesDataFrom ?e }
+    GROUP BY ?s HAVING (COUNT(DISTINCT ?e) >= 7)
+
+- id: q28
+  level: hard
+  type: count, counting condition
+  question: How many papers use data from at least two different experiments?
+  sparql: |
+    SELECT (COUNT(*) AS ?n) WHERE {
+      { SELECT ?p WHERE { ?p ak:usesDataFrom ?e } GROUP BY ?p HAVING (COUNT(DISTINCT ?e) >= 2) } }
+
+- id: q29
+  level: hard
+  type: count, LLM vs INSPIRE
+  question: How many papers use IceCube data according to the LLM, although INSPIRE does not label them as IceCube papers?
+  sparql: |
+    SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE {
+      ?p ak:usesDataFrom exp:IceCube . FILTER NOT EXISTS { ?p ak:inspireLabel exp:IceCube } }
+
+- id: q30
+  level: hard
+  type: list, negation
+  question: Which experiments have no papers that study the Sun?
+  sparql: |
+    SELECT ?e WHERE {
+      ?e skos:inScheme ak:experiments .
+      FILTER NOT EXISTS {
+        ?s skos:prefLabel|skos:altLabel ?l . FILTER(LCASE(STR(?l)) = "sun")
+        ?p ak:studies ?s ; ak:usesDataFrom ?e } }

@@ -17,7 +17,7 @@ language, an LLM turns them into database queries; every LLM step is measured ag
 | 2b | script | LLM answer vs INSPIRE label → precision / recall / F1 per model, and a text search (Ctrl+F, no LLM) as baseline → choose the best model | done |
 | 3 | script (rdflib) | best model's answers for all papers → RDF knowledge graph: facts as triples (Paper, Experiment, Messenger, Source); vocabulary as SKOS | done |
 | 4a | **LLM** | question in plain language + graph schema → SPARQL query → run on the graph → answer | planned |
-| 4b | script | LLM's answer vs the answer of a hand-written correct query (~25 questions) | planned |
+| 4b | script | LLM's answer vs the answer of a hand-written correct query (30 questions) | planned |
 | 5 | small LLM | QLoRA fine-tune of a 1.5B model on the step 2 answers; scored like 2b | optional |
 
 **Why an LLM and a graph, not text search?** Text search plus a little code can count names, but:
@@ -63,6 +63,6 @@ Step 4b  same answer as the hand-written query? → correct
 | People at INSPIRE | experiment labels = correct answers for step 2 | `data/papers.jsonl` (`gold_experiments`) |
 | Hand-made | the 10 experiments, their other names and messengers | `vocab/experiments.yaml` |
 | Hand-made | what the LLM must return, and its instructions | `src/astrokg/schema.py`, `prompts/extract_v1.md` |
-| Hand-made (planned) | graph schema; ~25 questions with correct SPARQL for step 4 | `RESEARCH.md`; step 4 files |
+| Hand-made (planned) | graph schema; 30 questions with correct SPARQL for step 4 | `RESEARCH.md`; `questions/q2_v1.yaml` |
 | Code (no AI) | fetch papers, fix spelling, score, build the graph (source names via SIMBAD) | `scripts/01_fetch_inspire.py`, `src/astrokg/vocab.py`, `scripts/02b_score_extraction.py`, `scripts/03_build_graph.py` |
 | LLM | read abstracts (2a); write SPARQL (4a, planned) | `scripts/02_extract.py`, models in `endpoints.yaml` |

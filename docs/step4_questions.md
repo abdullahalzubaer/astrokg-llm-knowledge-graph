@@ -19,7 +19,8 @@ right answer (4b, research question Q2). Not built yet: this doc is the plan. Re
 |---|---|
 | rdflib | checks the query (is it valid SPARQL? only reading?) and runs it on `graph/astrokg.ttl` ([D3](#d3)) |
 | `prompts/sparql_v1.md` | instructions + description of the graph for the LLM (versioned) ([D1](#d1)) |
-| `questions/q2_v1.yaml` | ~25 test questions, each with its correct query ([D6](#d6)) |
+| `questions/q2_v1.yaml` | 30 test questions (10 easy, 10 medium, 10 hard), each with its correct query ([D6](#d6)) |
+| `scripts/04_check_questions.py` | checks every correct query against an independent count from the raw files ([D6](#d6)) |
 | `endpoints.yaml`, `src/astrokg/llm.py` | the same models and routing as step 2 ([D5](#d5)) |
 | `scripts/04_ask.py` | 4a: one question → query → answer (to write) |
 | `scripts/04b_score_questions.py` | 4b: all models × all test questions → scores (to write) |
@@ -36,6 +37,9 @@ run it on the graph → table of results
 ### Worked example (the Crab)
 
 **1. What the LLM gets** (shortened):
+
+> This is the description is the "map" of the graph. Think of it like asking someone to search a library catalog they have never seen. You first tell them what the drawers are called and how the cards are labelled, then you ask your question.
+
 ```
 The graph has papers, experiments, sources (sky objects) and messengers.
   ?paper ak:usesDataFrom ?experiment     the paper analyses this experiment's data
@@ -68,7 +72,7 @@ for each model:                                                         [D5]
   for each test question:                                               [D6]
     4a → the LLM's answer (empty if the query fails twice)
     compare with the answer of the hand-written correct query           [D7] [D8]
-  share of questions answered correctly; also: share of valid queries, retries, seconds   [D9]
+  share of questions answered correctly, overall and per level; also: valid queries, retries, seconds   [D9]
 write results/q2_questions.csv
 ```
 
@@ -116,22 +120,29 @@ once more, as in step 2. The share of queries that needed the retry is reported.
 <a id="d5"></a>**D5. Same models as step 2, free ones first.** So Q1 and Q2 compare the same models. Temperature 0
 where allowed. The paid Claude models only with approval.
 
-<a id="d6"></a>**D6. ~25 hand-written test questions, frozen before any LLM sees them.** A mix of counts, look-ups,
-links over two steps and top lists, each with its correct query. Written first and versioned (`q2_v1.yaml`), so the
-questions are not adjusted to what the LLMs do well (step 2, W2). You check them before the first run.
+<a id="d6"></a>**D6. 30 hand-written test questions, frozen before any LLM sees them.** 10 per level, by a fixed rule.
+Hurdles: finding a source by name, counting per group, excluding something, a top list, going on from a paper's
+experiment to its messenger. Easy = none, medium = one, hard = two or more, or a hard pattern (two chains of links that
+must meet, "not" / "no", "at least N"). Scores per level show *where* models fail. Each correct query is checked three
+ways: it runs and gives a non-empty answer (an empty answer would also be "matched" by a broken query); its answer
+equals a second count in plain Python from the raw files, without graph or SPARQL; a few answers are read against the
+paper titles. Top lists have no tie at the cut. Written first and versioned (`q2_v1.yaml`), so the questions are not
+adjusted to what the LLMs do well (step 2, W2). The owner checks them before the first run.
 
 <a id="d7"></a>**D7. The correct answer comes from the same graph.** The hand-written query runs on the same file.
 Q2 thus measures only *query writing*; whether the graph's facts are true is Q1's job.
 
-<a id="d8"></a>**D8. Execution accuracy.** Both answers are compared as sets of rows: row order ignored (except for
-top lists), column names ignored, numbers must match exactly.
+<a id="d8"></a>**D8. Execution accuracy.** Both answers are compared as sets of rows: row order and column names
+ignored (a top list is judged by *which* items are in it), numbers must match exactly. An experiment or source counts
+the same whether returned as its address (`src:M_1`) or by one of its names ("Crab Nebula"). Tested before any model
+run: 7 different but correct queries were scored right, 5 wrong ones wrong.
 
 <a id="d9"></a>**D9. Also reported:** valid queries (no error), retries, seconds per question. A model with good
 answers but many retries is slower and costs more.
 
 ## Weaknesses
 
-<a id="w1"></a>**W1. Our own ~25 questions.** They test what we thought of, and 25 is small: enough for a ranking, not
+<a id="w1"></a>**W1. Our own 30 questions.** They test what we thought of, and 30 is small: enough for a ranking, not
 for fine differences. Public benchmarks (QALD, LC-QuAD, SciQA) are written for other graphs, so their queries do not
 run on ours. Fix with more time: as LC-QuAD and SciQA did, write a few question templates and let a script fill in
 sources and experiments (~100 questions).
@@ -185,7 +196,7 @@ the graph's internal address for them.
 
 **Safety:** only reading queries are run; the LLM cannot change the graph.
 
-**How we check it (Q2):** ~25 test questions, each with a correct query written by hand. We run the LLM's query
+**How we check it (Q2):** 30 test questions (10 easy, 10 medium, 10 hard), each with a correct query written by hand. We run the LLM's query
 and the correct one and compare the **answers**, not the query text. Several LLMs, same as in step 2.
 
 **Limits:** few questions, written by us; if the graph has a wrong fact, a perfect query still gives a wrong answer.
