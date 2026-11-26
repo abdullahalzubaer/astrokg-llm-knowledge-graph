@@ -17,6 +17,7 @@ connect and can be asked with SPARQL (step 4). Counts: printed by the script; re
 | SIMBAD name resolver (CDS Strasbourg; public, no key) | one ID per sky object: "Crab", "Crab Nebula", "M1" → M 1 ([D7](#d7)) |
 | `scripts/03_build_graph.py` | the whole step, one script; output `graph/astrokg.ttl` (no API keys, free) |
 | `scripts/query.py` | ask the graph a SPARQL query by hand, prints a table; no argument = the Crab example |
+| `scripts/visualize.py` (pyvis) | interactive picture of one source or experiment, its papers and their links → `graph/views/<name>.html`; only a part, the whole graph (~1,800 nodes) is unreadable |
 
 ## RDF in two lines
 

@@ -19,3 +19,6 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.bbl
 report/*.blg
+
+# interactive views, rebuilt by scripts/visualize.py
+graph/views/
