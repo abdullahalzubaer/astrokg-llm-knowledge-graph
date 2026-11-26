@@ -1,0 +1,194 @@
+[README](../README.md) · ← [Step 3: graph](step3_graph.md) · Step 5: QLoRA (not written yet) →
+
+# Step 4: questions in plain English → SPARQL (Q2) (planned)
+
+**Goal:** anyone can ask the graph a question in plain English; an LLM writes the database query (SPARQL), the script
+runs it on the graph and shows the answer (4a). Then we measure how often each LLM writes a query that gives the
+right answer (4b, research question Q2). Not built yet: this doc is the plan. Results: in the report (LaTeX).
+
+**Words used here:**
+- **SPARQL** ("sparkle"): the question language for RDF graphs, like SQL for tables. A query is a pattern with blanks
+  (`?paper`); the graph returns everything that fits the pattern.
+- **Prompt:** the instructions plus data we send to the LLM.
+
+`[Dn]` = design decision, `[Wn]` = weakness; all at the end.
+
+## Tools
+
+| What | Used for |
+|---|---|
+| rdflib | checks the query (is it valid SPARQL? only reading?) and runs it on `graph/astrokg.ttl` ([D3](#d3)) |
+| `prompts/sparql_v1.md` | instructions + description of the graph for the LLM (versioned) ([D1](#d1)) |
+| `questions/q2_v1.yaml` | ~25 test questions, each with its correct query ([D6](#d6)) |
+| `endpoints.yaml`, `src/astrokg/llm.py` | the same models and routing as step 2 ([D5](#d5)) |
+| `scripts/04_ask.py` | 4a: one question → query → answer (to write) |
+| `scripts/04b_score_questions.py` | 4b: all models × all test questions → scores (to write) |
+
+## 4a. Question → query → answer
+
+```
+send to the LLM: instructions + description of the graph + the question                  [D1] [D2]
+LLM returns a SPARQL query
+check it: valid SPARQL? only reading (SELECT)? → if not, error back to the LLM, one more try [D3] [D4]
+run it on the graph → table of results
+```
+
+### Worked example (the Crab)
+
+**1. What the LLM gets** (shortened):
+```
+The graph has papers, experiments, sources (sky objects) and messengers.
+  ?paper ak:usesDataFrom ?experiment     the paper analyses this experiment's data
+  ?paper ak:studies ?source              the paper studies this sky object
+  ?experiment ak:detects ?messenger      e.g. MAGIC detects gamma rays
+  every source and experiment has names: skos:prefLabel (main name), skos:altLabel (other names)
+Experiments: exp:IceCube, exp:MAGIC, ... (all 10)
+Find a source by its name, ignoring upper/lower case.
++ 3 example questions with their queries (not from the test set)
+
+Question: Which experiments have papers on the Crab Nebula?
+```
+
+**2. What the LLM should write**, line by line:
+```sparql
+SELECT ?exp (COUNT(?paper) AS ?n) WHERE {          # give me: experiment, number of papers
+  ?src skos:prefLabel|skos:altLabel ?name .          # look at the names of all sources ...
+  FILTER(LCASE(STR(?name)) = "crab nebula")          # ... keep the one called "crab nebula"
+  ?paper ak:studies ?src ;                           # papers that study that source
+         ak:usesDataFrom ?exp .                      # and the experiment whose data they use
+} GROUP BY ?exp ORDER BY DESC(?n)                    # one row per experiment, most papers first
+```
+
+**3. Answer:** a table with one row per experiment and its number of Crab papers (MAGIC, LHAASO, …).
+
+## 4b. Benchmark (Q2): does the LLM's query give the right answer?
+
+```
+for each model:                                                         [D5]
+  for each test question:                                               [D6]
+    4a → the LLM's answer (empty if the query fails twice)
+    compare with the answer of the hand-written correct query           [D7] [D8]
+  share of questions answered correctly; also: share of valid queries, retries, seconds   [D9]
+write results/q2_questions.csv
+```
+
+### How scoring works
+
+We do not compare the **queries** (the same question can be written in many ways); we **run** both and compare the
+**answers**. This is called *execution accuracy* ([D8](#d8)).
+
+| LLM's query | Answer | Scored |
+|---|---|---|
+| uses `exp:MAGIC` directly instead of the name filter, otherwise the same | same table | **right**: different query, same answer |
+| uses `ak:mentions` instead of `ak:usesDataFrom` | other experiments, other counts | **wrong** |
+| SPARQL with a typo, twice | no answer | **wrong** (and counted as invalid) |
+
+### Example test questions (easy → hard)
+
+| # | Question | What it tests |
+|---|---|---|
+| 1 | How many papers use IceCube data? | count |
+| 2 | Which experiments detect neutrinos? | vocabulary link (`ak:detects`) |
+| 3 | Which experiments have papers on the Crab Nebula? | find a source by name, group |
+| 4 | Which 5 sources are studied most by gamma-ray experiments? | two links + top list |
+| 5 | Which sources were studied by both a neutrino and a gamma-ray experiment? | joins two paths (the graph's strength) |
+| 6 | How many papers use KM3NeT data, per year? | dates, grouping |
+
+---
+
+## Design decisions
+
+<a id="d1"></a>**D1. The LLM gets a description of the graph, not the graph.** The graph (1,800 nodes) is too large
+for a prompt and the LLM only needs its *shape*: the kinds of things, the links, the 10 experiment names, the
+prefixes. Plus 3 example questions with queries (few-shot), which show the style; none is a test question.
+
+<a id="d2"></a>**D2. Sky objects are found by name, not by address.** The LLM cannot know that the Crab Nebula is
+`src:M_1` (SIMBAD's ID). So it matches the names stored in step 3 ("Crab Nebula", "Crab", "Crab nebula"), ignoring
+case. Experiments have only 10 names, so they are listed and used directly (`exp:MAGIC`).
+
+<a id="d3"></a>**D3. Only reading queries.** Before running, rdflib parses the query; anything that is not a `SELECT`
+(e.g. delete or insert) is refused. The graph cannot be changed by an LLM, which also matters for the public demo
+(step 7).
+
+<a id="d4"></a>**D4. One retry with the error message.** Invalid SPARQL → the error is sent back and the LLM tries
+once more, as in step 2. The share of queries that needed the retry is reported.
+
+<a id="d5"></a>**D5. Same models as step 2, free ones first.** So Q1 and Q2 compare the same models. Temperature 0
+where allowed. The paid Claude models only with approval.
+
+<a id="d6"></a>**D6. ~25 hand-written test questions, frozen before any LLM sees them.** A mix of counts, look-ups,
+links over two steps and top lists, each with its correct query. Written first and versioned (`q2_v1.yaml`), so the
+questions are not adjusted to what the LLMs do well (step 2, W2). You check them before the first run.
+
+<a id="d7"></a>**D7. The correct answer comes from the same graph.** The hand-written query runs on the same file.
+Q2 thus measures only *query writing*; whether the graph's facts are true is Q1's job.
+
+<a id="d8"></a>**D8. Execution accuracy.** Both answers are compared as sets of rows: row order ignored (except for
+top lists), column names ignored, numbers must match exactly.
+
+<a id="d9"></a>**D9. Also reported:** valid queries (no error), retries, seconds per question. A model with good
+answers but many retries is slower and costs more.
+
+## Weaknesses
+
+<a id="w1"></a>**W1. Our own ~25 questions.** They test what we thought of, and 25 is small: enough for a ranking, not
+for fine differences. Public benchmarks (QALD, LC-QuAD, SciQA) are written for other graphs, so their queries do not
+run on ours. Fix with more time: as LC-QuAD and SciQA did, write a few question templates and let a script fill in
+sources and experiments (~100 questions).
+
+<a id="w2"></a>**W2. Strict scoring.** An answer with an extra column (names *and* counts when only names were asked)
+counts as wrong, though a person would accept it.
+
+<a id="w3"></a>**W3. Right query, wrong fact.** A correct query on a graph with a wrong fact (step 3, W1–W5) gives a
+wrong answer; Q2 does not see this ([D7](#d7)).
+
+<a id="w4"></a>**W4. Names the graph does not have.** A question saying "M1" finds nothing, because the LLM never
+wrote "M1", so the graph has no such name. Fix with more time: look up the question's object names in SIMBAD too.
+
+<a id="w5"></a>**W5. Prompt written by us.** The 3 examples steer the LLM's style; users who ask very differently may
+get worse queries.
+
+<a id="w6"></a>**W6. Test written with an LLM's help.** The questions and correct queries are written with Claude, and two
+tested models are Claude models; the test may follow Claude's style. Mitigation: the owner checks every question
+before any model runs, every correct query is run and its answer read, all models get the same prompt, and the
+report says so. This is not "LLM as a judge": the LLM sets the test once; the scoring is a script ([D8](#d8)).
+
+---
+
+## Interview
+
+**One sentence:**
+> "Users ask in plain English; an LLM writes SPARQL over the knowledge graph, and I measured execution accuracy of
+> several LLMs on hand-written questions with reference queries."
+
+| Question | Answer |
+|---|---|
+| Why not let the LLM answer from the abstracts directly? | it cannot count or join over 1,050 papers reliably; the query is exact and checkable |
+| How do you score a query? | run it and the correct query, compare the answers (execution accuracy) ([D8](#d8)) |
+| How does the LLM know the graph? | a short description of its shape + 3 examples, not the data ([D1](#d1)) |
+| How does it find "the Crab"? | by the names stored in the graph, case ignored ([D2](#d2)) |
+| Is it safe to let an LLM query your database? | only SELECT queries are run; checked before running ([D3](#d3)) |
+| Weakest part? | few, self-written questions ([W1](#w1)); graph errors pass through ([W3](#w3)) |
+
+---
+
+## Short version
+
+**The problem:** the graph can answer questions, but only in SPARQL, a query language most physicists do not know.
+
+**What step 4 does:** you type a question in English; the LLM translates it into SPARQL; the script runs it on
+the graph and shows the answer. Like a translator between you and the database.
+
+**How the LLM knows what to write:** it never sees the data, only a short description of the graph (what kinds of
+things and links exist) and 3 examples. Sky objects it finds by their names ("Crab Nebula"), because it cannot know
+the graph's internal address for them.
+
+**Safety:** only reading queries are run; the LLM cannot change the graph.
+
+**How we check it (Q2):** ~25 test questions, each with a correct query written by hand. We run the LLM's query
+and the correct one and compare the **answers**, not the query text. Several LLMs, same as in step 2.
+
+**Limits:** few questions, written by us; if the graph has a wrong fact, a perfect query still gives a wrong answer.
+
+**In one sentence:** *step 4 lets people ask the graph in plain English, and measures how often each LLM's query gets
+the right answer.*

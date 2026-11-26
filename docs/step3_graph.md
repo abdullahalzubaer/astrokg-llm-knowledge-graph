@@ -1,4 +1,4 @@
-[README](../README.md) · ← [Step 2: extraction + benchmark](step2_extraction.md) · Step 4: questions → SPARQL (not written yet) →
+[README](../README.md) · ← [Step 2: extraction + benchmark](step2_extraction.md) · [Step 4: questions → SPARQL](step4_questions.md) →
 
 # Step 3: RDF knowledge graph
 

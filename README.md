@@ -19,7 +19,7 @@ Steps, in the order they run (each doc: what we do and why; results go in the re
 | 1 | Fetch 1,050 papers with INSPIRE's experiment labels | [`step1_data.md`](docs/step1_data.md) | `01_fetch_inspire.py` |
 | 2 | LLM extraction (2a), benchmark Q1 against INSPIRE + choose the model (2b) | [`step2_extraction.md`](docs/step2_extraction.md) | `02_extract.py`, `02b_score_extraction.py` |
 | 3 | RDF graph from all papers (best model), vocabulary as SKOS | [`step3_graph.md`](docs/step3_graph.md) | [`03_build_graph.py`](scripts/03_build_graph.py) |
-| 4 | NL question → SPARQL (4a), benchmark Q2 (4b) | not yet | |
+| 4 | NL question → SPARQL (4a), benchmark Q2 (4b) | [`step4_questions.md`](docs/step4_questions.md) (plan) | `04_ask.py`, `04b_score_questions.py` (to write) |
 | 5 | QLoRA fine-tuned small model (optional) | not yet | |
 
 | Status and plan | |
