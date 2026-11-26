@@ -1,4 +1,4 @@
-[README](../README.md) · ← [Step 3: graph](step3_graph.md) · Step 5: QLoRA (not written yet) →
+[README](../README.md) · ← [Step 3: graph](step3_graph.md) · [Step 7: demo app](step7_demo.md) →
 
 # Step 4: questions in plain English → SPARQL (Q2)
 

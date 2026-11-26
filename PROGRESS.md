@@ -36,6 +36,7 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-26
 
+- **Demo doc** — `docs/step7_demo.md` (pages, D1–D10, W1–W4, public deployment plan, interview); app committed.
 - **Demo app, local** — `app.py` (Streamlit): tab Ask (question → query → answer, papers behind the answer,
   their picture), tab Explore (one source or experiment), tab How it works. Drawing code shared with
   `visualize.py` in `src/astrokg/view.py`. Free models only; runs on localhost.

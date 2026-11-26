@@ -21,6 +21,7 @@ Steps, in the order they run (each doc: what we do and why; results go in the re
 | 3 | RDF graph from all papers (best model), vocabulary as SKOS | [`step3_graph.md`](docs/step3_graph.md) | [`03_build_graph.py`](scripts/03_build_graph.py) |
 | 4 | NL question → SPARQL (4a), benchmark Q2 (4b) | [`step4_questions.md`](docs/step4_questions.md) | [`04_ask.py`](scripts/04_ask.py), [`04b_score_questions.py`](scripts/04b_score_questions.py) |
 | 5 | QLoRA fine-tuned small model (optional) | not yet | |
+| 7 | Demo app: ask, explore, inspect papers (local; public planned) | [`step7_demo.md`](docs/step7_demo.md) | [`app.py`](app.py) |
 
 | Status and plan | |
 |---|---|
