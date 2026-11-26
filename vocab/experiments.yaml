@@ -7,7 +7,7 @@
 IceCube:
   collaboration: "IceCube"
   inspire_names: ["ICECUBE"]
-  aliases: ["IceCube", "IceCube Neutrino Observatory", "IceCube-DeepCore", "DeepCore"]
+  aliases: ["IceCube", "IceCube Neutrino Observatory", "IceCube-DeepCore", "DeepCore", "IceCube Upgrade", "IceTop"]   # not IceCube-Gen2: own INSPIRE label
   messengers: [neutrino]
 
 KM3NeT:
@@ -61,5 +61,5 @@ Pierre Auger:
 Fermi-LAT:
   collaboration: "Fermi-LAT"
   inspire_names: ["FERMI-LAT"]
-  aliases: ["Fermi-LAT", "Fermi LAT", "Large Area Telescope"]
+  aliases: ["Fermi-LAT", "Fermi LAT", "Large Area Telescope", "Fermi Large Area Telescope"]
   messengers: [gamma ray]

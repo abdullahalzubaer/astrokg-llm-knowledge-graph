@@ -8,30 +8,48 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 |---|---|---|
 | 0 | Repo structure, docs | done |
 | 1 | Fetch INSPIRE-HEP papers | done |
-| 2 | LLM extraction (Pydantic, JSON mode) | next |
+| 2 | LLM extraction (2a) + benchmark Q1 (2b) | test done (8 models), Q1 scored, Qwen3.6 chosen; train running (Qwen3.6) |
 | 3 | Neo4j knowledge graph | open |
-| 4 | NL → Cypher | open |
-| 5 | Benchmark (Q1, Q2) | open |
-| 6 | QLoRA fine-tuning (optional) | open |
-| 7 | README results, GitHub | open |
-| 8 | Public demo: Streamlit on HF Spaces + Neo4j AuraDB Free (optional) | open |
+| 4 | NL → Cypher (4a) + benchmark Q2 (4b) | open |
+| 5 | QLoRA fine-tuning (optional) | open |
+| 6 | README results, GitHub | open |
+| 7 | Public demo: Streamlit on HF Spaces + Neo4j AuraDB Free (optional) | open |
 
 ## Findings
 
 - Data: 1,050 papers (10 experiments × 105): 250 test, 800 train; 2017–2026, median abstract 167 words.
 - 97 % of abstracts contain an alias of their own experiment (1,018 / 1,050): roughly the best recall possible.
 - 2/3 are conference papers (ICRC proceedings); 78 papers have more than one experiment label.
+- Q1 (`results/q1_extraction.csv`): LLMs beat text search through precision; top 6 models about equal
+  (overlapping intervals); best F1 Qwen3.6-35B (free) → chosen for the graph. 7 of 2,000 calls failed (loops, step 2 W1).
 
 ## Decisions waiting on you
 
-1. Models for steps 2, 4, 5: which free endpoints (NHR@FAU, InnKube, vLLM on Slurm) and which 3–4 models.
+1. Docker: `sudo usermod -aG docker $USER`, then log in again (needed for step 3).
 2. Before GitHub: commit the abstracts to the repo, or only the fetch script?
 
 ## Log (latest; older entries in `docs/log.md`)
 
 Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
+### 2026-11-26
+
+- **Steps renumbered in run order** — benchmark joins the step it measures: 1 data, 2 extraction + Q1, 3 graph,
+  4 NL → Cypher + Q2, 5 QLoRA (old 6), 6 GitHub, 7 demo. `05_score_extraction.py` → `02b_score_extraction.py`;
+  `docs/step5_benchmark.md` merged into `docs/step2_extraction.md` (old D1–D4 → D9–D12).
+  `overview.md` → `how_it_works.md`. README is the doc map; every doc links back. Entries below use the old numbers.
+
+- **Q1 scored, Qwen3.6 chosen** — `scripts/05_score_extraction.py` with text-search baseline, bootstrap intervals;
+  Claude Sonnet/Haiku 5.5 via OpenRouter ($0.85); aliases IceTop, ORCA6, brackets; docs: overview, step 2, step 5.
+  Qwen3.6 extracting the 800 train papers. Report started: `report/report.tex` (Setup, Q1, cost, limitations;
+  numbers and figure from `scripts/make_report.py`), 2 pages.
+
 ### 2026-11-25
+
+- **23:30** **Step 2 smoke test: 30/30 valid** — 6 free models (4 NHR@FAU, 2 InnKube) in `endpoints.yaml`;
+  pydantic-ai with NativeOutput (JSON schema as `response_format`), Pydantic validation, 2 retries;
+  `scripts/02_extract.py`; 5 papers per model, 0 retries; 0.6–64 s per paper (median). Alias "IceCube Upgrade"
+  added, Gen2 not (`docs/step2_extraction.md` D1, B1); reasoning left on (D2).
 
 - **22:00** **Step 8 planned** — optional public demo after step 5; capped paid key, read-only queries.
 

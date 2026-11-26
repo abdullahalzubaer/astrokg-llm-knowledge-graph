@@ -1,16 +1,35 @@
 # LLM routing: every model used must be listed here (keys in .env, never committed).
-# endpoints: name -> base_url (OpenAI-compatible), token_env (env var with the API key)
-# models:    model key used in code and logs -> endpoint, model_id sent to the API (if different)
+# endpoints: name -> base_url (OpenAI-compatible), token_env (env var with the API key),
+#            no_cache (optional): send the LiteLLM gateway directive cache: {no-cache: true},
+#            paid (optional): its models run only when named with --models
+# models:    model key used in code and logs -> endpoint, model_id sent to the API (if different),
+#            no_temperature (optional): send no temperature (the model rejects sampling parameters),
+#            price (optional): USD per 1M tokens [input, output], for paid models (checked on OpenRouter 2026-11-25)
 
 endpoints:
   nhr_fau:
     base_url: "https://hub.nhr.fau.de/api/llmgw/v1"
     token_env: "nhr_fau_api"
+    no_cache: true
   innkube:
     base_url: "https://llms.innkube.fim.uni-passau.de"
     token_env: "innkube_api"
-  openrouter:   # paid: only with approval
+    no_cache: true
+  openrouter:
     base_url: "https://openrouter.ai/api/v1"
     token_env: "openrouter_api"
+    paid: true    # only with approval; never run by default (scripts need --models)
 
-models: {}    # filled in at step 2
+# Served names checked with GET /models on 2026-11-25.
+models:
+  # NHR@FAU
+  "gpt-oss-120b":                       {endpoint: nhr_fau}
+  "deepseek-ai/DeepSeek-V4-Flash-0731": {endpoint: nhr_fau}
+  "Qwen/Qwen3.6-35B-A3B-FP8":           {endpoint: nhr_fau}
+  "ibm-granite/granite-4.1-3b":         {endpoint: nhr_fau}
+  # InnKube (Uni Passau)
+  "qwen38-27b":                         {endpoint: innkube}
+  "gemma4-31b-it":                      {endpoint: innkube}
+  # OpenRouter (paid, approved 2026-11-25; same price as the Anthropic API)
+  "claude-sonnet-5.5":                  {endpoint: openrouter, model_id: "anthropic/claude-sonnet-5.5", no_temperature: true, price: [2.0, 10.0]}
+  "claude-haiku-5.5":                   {endpoint: openrouter, model_id: "anthropic/claude-haiku-5.5", no_temperature: true, price: [0.1, 0.5]}

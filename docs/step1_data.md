@@ -1,4 +1,4 @@
-
+[README](../README.md) · Step 2: [extraction + benchmark](step2_extraction.md) →
 
 # Step 1: Fetch INSPIRE-HEP papers
 
@@ -34,8 +34,9 @@ write data/papers.jsonl and data/fetch_meta.json
 
 - **Name mapping:** INSPIRE writes `KM3Net` or `KM3NeT`, `HESS`, `AUGER`. `src/astrokg/vocab.py` maps these to one
   official name (`KM3NeT`, `H.E.S.S.`, `Pierre Auger`) using the vocabulary file ([D11](#d11)).
-- **Test vs train:** the 250 test papers measure the models (step 5); the 800 train papers are only for
-  fine-tuning (step 6). They never overlap, so the fine-tuned model is not tested on papers it has seen.
+- **Test vs train:** the 250 test papers measure the models (step 2); the 800 train papers are for
+  fine-tuning (step 5); the graph (step 3) gets all papers. Test and train never overlap, so the fine-tuned model
+  is not tested on papers it has seen.
 
 ## One request: what we send, what we get
 
@@ -163,7 +164,7 @@ other names. The posting calls this a *controlled vocabulary*.
 H.E.S.S.:                                   # official name
   collaboration: "H.E.S.S."                 # INSPIRE search term             (step 1)
   inspire_names: ["HESS"]                   # INSPIRE's label                 (step 1)
-  aliases: ["H.E.S.S.", "HESS", "High Energy Stereoscopic System"]   # names in abstracts  (steps 2, 5)
+  aliases: ["H.E.S.S.", "HESS", "High Energy Stereoscopic System"]   # names in abstracts  (step 2)    
   messengers: [gamma ray]                   # what it detects: graph edge     (step 3)
 ```
 
@@ -176,8 +177,8 @@ is not typical of astroparticle physics as a whole.
 collaboration itself.
 
 <a id="w3"></a>**W3.** A label names the paper's own experiment, not every experiment it mentions. If the LLM finds
-"Fermi-LAT" in an IceCube paper it may be right but look wrong → precision is only approximate (step 5 checks
-this with a script and an LLM judge).
+"Fermi-LAT" in an IceCube paper it may be right but look wrong → precision is only approximate (step 2 counts
+how many such names do appear in the abstract).
 
 <a id="w4"></a>**W4.** 32 abstracts contain no name of their own experiment: hard or impossible to extract.
 

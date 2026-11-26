@@ -5,21 +5,38 @@ natural-language-to-Cypher querying, and a benchmark of several LLMs (plus a QLo
 
 ## Where to read
 
-| File | What |
+**Start here:** [`docs/how_it_works.md`](docs/how_it_works.md), then the steps in order.
+
+| Understand | |
 |---|---|
-| `PROGRESS.md` | steps done / open, decisions, latest log (**read first**) |
-| `RESEARCH.md` | questions, data, graph schema, plan per step |
-| `AGENTS.md` | rules for working in this repo (people and coding agents) |
-| `docs/step1_data.md` | step 1: how the papers were fetched, data format |
-| `docs/basics.md` | astroparticle physics in simple words (Q&A) |
-| `docs/log.md` | older log entries |
+| [`docs/how_it_works.md`](docs/how_it_works.md) | who does what, one real LLM call, what is hand-made vs automatic |
+| [`docs/basics.md`](docs/basics.md) | astroparticle physics in simple words (Q&A) |
+
+Steps, in the order they run (each doc: what we do and why; results go in the report):
+
+| Step | What | Doc | Script |
+|---|---|---|---|
+| 1 | Fetch 1,050 papers with INSPIRE's experiment labels | [`step1_data.md`](docs/step1_data.md) | `01_fetch_inspire.py` |
+| 2 | LLM extraction (2a), benchmark Q1 against INSPIRE + choose the model (2b) | [`step2_extraction.md`](docs/step2_extraction.md) | `02_extract.py`, `02b_score_extraction.py` |
+| 3 | Neo4j graph from all papers (best model) | not yet | |
+| 4 | NL question → Cypher (4a), benchmark Q2 (4b) | not yet | |
+| 5 | QLoRA fine-tuned small model (optional) | not yet | |
+
+| Status and plan | |
+|---|---|
+| [`PROGRESS.md`](PROGRESS.md) | done / open / decisions waiting, latest log (older: `docs/log.md`) |
+| [`RESEARCH.md`](RESEARCH.md) | questions, data, graph schema, plan, limitations |
+| [`report/report.pdf`](report/report.pdf) | results (LaTeX; numbers from `scripts/make_report.py`) |
+| [`AGENTS.md`](AGENTS.md) | rules for working in this repo (people and coding agents) |
 
 ## Pipeline
 
 ```
-INSPIRE-HEP API ─► papers.jsonl ─► LLM extraction ─► Neo4j graph ─► NL question ─► Cypher ─► answer
-   (step 1)                       (step 2, Pydantic)    (step 3)        (step 4, LLM)
-                     benchmark of every LLM step against INSPIRE labels (step 5); QLoRA model (step 6)
+INSPIRE API ─► papers ─► LLM extraction ─► Neo4j graph ─► NL question → Cypher ─► answer
+  step 1                   step 2a            step 3        step 4a
+                           step 2b: benchmark Q1,           step 4b: benchmark Q2
+                           choose the model
+step 5 (optional): QLoRA small model trained on the best model's extraction
 ```
 
 ## Layout
@@ -28,7 +45,7 @@ INSPIRE-HEP API ─► papers.jsonl ─► LLM extraction ─► Neo4j graph ─
 data/        papers.jsonl (1,050 INSPIRE papers), raw API pages; built by step 1, never edited by hand
 vocab/       controlled vocabulary of experiments (hand-made)
 prompts/     versioned prompts (extraction, NL → Cypher)
-scripts/     one script per step: 01_fetch_inspire.py, 02_extract.py, ...
+scripts/     one script per step: 01_fetch_inspire.py, 02_extract.py, 02b_score_extraction.py (b = benchmark)
 src/astrokg/ shared code: LLM client, schema, graph loading, metrics
 results/     numbers only (tables, metrics), committed
 runs/        raw LLM outputs per run (git-ignored)
@@ -43,4 +60,4 @@ python3.10 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 cp .env.example .env    # add API keys
 ```
 
-Results: none yet (see `PROGRESS.md`).
+Results: [`report/report.pdf`](report/report.pdf).

@@ -38,16 +38,17 @@ Controlled vocabulary: each experiment and messenger has one canonical name plus
 
 ## Plan
 
+Steps are numbered in the order they run; each benchmark belongs to the step it measures.
+
 | Step | What | Depth |
 |---|---|---|
 | 1 | Fetch INSPIRE records → `data/papers.jsonl` | simple |
-| 2 | LLM extraction: Pydantic schema, JSON mode, validation + retry, vocabulary mapping, cost log | deep |
-| 3 | Load into Neo4j (Docker) | simple |
-| 4 | NL question → Cypher with schema in prompt; check, run, retry on error | medium |
-| 5 | Benchmark 3–4 LLMs on Q1 and Q2; bootstrap CIs; error analysis | deep |
-| 6 | QLoRA (PEFT, TRL) on Qwen2.5-1.5B with silver labels (optional) | simple |
-| 7 | README with results and limitations; GitHub | simple |
-| 8 | Public demo (optional): Streamlit on HF Spaces, Neo4j AuraDB Free; separate LLM key with spending cap (never the university keys), read-only DB user + query timeout, keys as platform secrets | simple |
+| 2 | (2a) LLM extraction: Pydantic schema, JSON mode, validation + retry, vocabulary mapping, cost log. (2b) Benchmark Q1 against a **text-search baseline** (no LLM); bootstrap CIs; error analysis; choose the best model | deep |
+| 3 | Load all 1,050 papers into Neo4j (Docker): extraction of the best model from step 2 (test papers reused, train papers extracted once more); INSPIRE labels kept as a property for comparison | simple |
+| 4 | (4a) NL question → Cypher with schema in prompt; check, run, retry on error. (4b) Benchmark Q2 | medium |
+| 5 | QLoRA (PEFT, TRL) on Qwen2.5-1.5B with silver labels: the best model's extraction of the 800 train papers (optional) | simple |
+| 6 | README with results and limitations; GitHub | simple |
+| 7 | Public demo (optional): Streamlit on HF Spaces, Neo4j AuraDB Free; separate LLM key with spending cap (never the university keys), read-only DB user + query timeout, keys as platform secrets | simple |
 
 ## Limitations (known so far)
 
