@@ -100,23 +100,6 @@ to an experiment. The query is shown, so this is visible, not hidden.
 
 ---
 
-## Interview
-
-**One sentence:**
-> "I built a small web app on the graph: questions in plain English become SPARQL, every answer comes with its query
-> and the papers behind it, and a paper inspector shows the LLM's extraction next to INSPIRE's labels."
-
-| Question | Answer |
-|---|---|
-| Why Streamlit? | Python only, one file, free hosting ([D1](#d1)) |
-| Is the demo the benchmarked system? | yes, the same code and prompt as step 4 ([D2](#d2)) |
-| How can a user trust an answer? | the query and the papers behind it are shown, with INSPIRE links ([D3](#d3), [D4](#d4)) |
-| What if the LLM writes a harmful query? | only read-only SELECT, at most 60 s ([D9](#d9)) |
-| What does it cost to run publicly? | a capped key, cached answers, a limit per visitor (plan above) |
-| Weakest part? | the picture of the answer is a rule of thumb ([W1](#w1)) |
-
----
-
 ## Short version
 
 **What it is:** a web page on top of the graph. You type a question; an LLM writes the database query; the page shows

@@ -179,23 +179,6 @@ report says so. This is not "LLM as a judge": the LLM sets the test once; the sc
 
 ---
 
-## Interview
-
-**One sentence:**
-> "Users ask in plain English; an LLM writes SPARQL over the knowledge graph, and I measured execution accuracy of
-> several LLMs on hand-written questions with reference queries."
-
-| Question | Answer |
-|---|---|
-| Why not let the LLM answer from the abstracts directly? | it cannot count or join over 1,050 papers reliably; the query is exact and checkable |
-| How do you score a query? | run it and the correct query, compare the answers (execution accuracy) ([D8](#d8)) |
-| How does the LLM know the graph? | a short description of its shape + 3 examples, not the data ([D1](#d1)) |
-| How does it find "the Crab"? | by the names stored in the graph, case ignored ([D2](#d2)) |
-| Is it safe to let an LLM query your database? | only SELECT queries are run; checked before running ([D3](#d3)) |
-| Weakest part? | few, self-written questions ([W1](#w1)); graph errors pass through ([W3](#w3)) |
-
----
-
 ## Short version
 
 **The problem:** the graph can answer questions, but only in SPARQL, a query language most physicists do not know.

@@ -76,7 +76,7 @@ Every paper whose answer says "Crab", "Crab Nebula" or "M1" points to `src:M_1` 
 
 ## Design decisions
 
-<a id="d1"></a>**D1. RDF with rdflib, not Neo4j.** The posting asks for FAIR data, controlled vocabularies and
+<a id="d1"></a>**D1. RDF with rdflib, not Neo4j.** The goal is FAIR data, controlled vocabularies and
 semantic enrichment; RDF, SKOS and SPARQL are the W3C standards for this. rdflib is a Python library: no database
 server, no Docker. Cost: SPARQL is longer than Neo4j's Cypher, so step 4 gives the LLM more room for errors.
 
@@ -136,24 +136,6 @@ time: match these names against INSPIRE's experiment database and check the matc
 
 ---
 
-## Interview
-
-**One sentence:**
-> "I built the knowledge graph in RDF, with papers identified by their INSPIRE URIs and the controlled vocabulary in
-> SKOS, so the data is FAIR and linkable; its quality equals the measured extraction quality."
-
-| Question | Answer |
-|---|---|
-| Why RDF, not Neo4j? | FAIR, W3C standards, the posting's controlled vocabularies; no server ([D1](#d1)) |
-| What is a triple, a URI? | subject – predicate – object; a URI is a global name (web address) for a thing |
-| How do you avoid two nodes for one experiment? | the vocabulary: every spelling maps to one URI ([D4](#d4)) |
-| And for sources (Crab, Crab Nebula, M1)? | SIMBAD, the astronomers' catalog: one ID per object, external ([D7](#d7)) |
-| Why not Swift, XMM-Newton? | only the 10 experiments measured in step 2; no vocabulary tuned to our outputs ([D5](#d5)) |
-| How is it FAIR? | global URIs (INSPIRE), standard formats (RDF, SKOS, Turtle), the file can be reused by anyone ([D3](#d3)) |
-| How good is the graph? | as good as step 2's extraction ([W2](#w2)); weakest part: sources ([W1](#w1), [W5](#w5)) |
-
----
-
 ## Short version
 
 **Where we are:** after step 2, each paper has a small answer from the LLM:
@@ -201,7 +183,7 @@ kept separately, only for comparison.
 **5. Saved as one text file** (`.ttl`); step 4 asks it questions.
 
 **Why RDF:** the official standard format for such networks. Every dot has a worldwide address, so others can link
-to our data; that is what "FAIR" in the posting means.
+to our data; that is what "FAIR" (findable, accessible, interoperable, reusable) means.
 
 **Limits:** only as good as the LLM's answers; some names SIMBAD does not know ("blazars"); sometimes a paper only
 uses the Crab as a reference, but we record "studies".

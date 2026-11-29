@@ -153,22 +153,6 @@ an IceCube paper, it may be right. The script counts how many such "extra" names
 
 ---
 
-## Interview
-
-**One sentence:**
-> "I benchmarked eight LLMs, open and commercial, on extracting experiments from 250 physics abstracts against
-> INSPIRE's curated labels, with a keyword baseline and bootstrap confidence intervals."
-
-| Question | Answer |
-|---|---|
-| Did you compare against a simple baseline? | Yes, text search over the vocabulary names ([D9](#d9)) |
-| Where does the ground truth come from? | INSPIRE's experiment labels, made by people ([W3](#w3) for its limit) |
-| Why micro F1? | Each paper can have several experiments; summing first weights every decision equally |
-| How do you know two models really differ? | Bootstrap interval; overlapping intervals → no clear winner ([D12](#d12)) |
-| What would you do with more time? | LLM judge or expert check for precision, more papers per experiment, fresh test set for the chosen model ([W4](#w4)) |
-
----
-
 ## Short version
 
 **2a. The LLM fills in a form.** For each paper it reads title + abstract and returns:
@@ -194,6 +178,3 @@ Baseline: plain text search for the names (no LLM).
 
 **Weaknesses:** INSPIRE labels only the main experiment (some "wrong" extras are right); vocabulary and winner
 were tuned on the same test papers; a fixed messenger list made some models loop until the time-out.
-
-**Interview line:** *"I benchmarked eight LLMs on extracting experiments from 250 abstracts against INSPIRE's labels,
-with a keyword baseline. The LLMs beat keywords through precision: they tell a paper's own data from a mention."*

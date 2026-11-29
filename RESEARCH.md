@@ -3,8 +3,7 @@
 ## Goal
 
 Build a small knowledge graph of astroparticle physics papers with LLMs and query it in natural language,
-then measure how well different LLMs do each step. Mirrors the FAU Physics-LLM work package
-"LLM-based information retrieval" on a weekend scale.
+then measure how well different LLMs do each step: LLM-based information retrieval on a small scale.
 
 ## Questions
 
@@ -26,7 +25,7 @@ then measure how well different LLMs do each step. Mirrors the FAU Physics-LLM w
 
 ## Graph schema (step 3): RDF
 
-**Why RDF, not Neo4j** (decided 2026-11-26): the posting asks for FAIR data, controlled vocabularies and semantic
+**Why RDF, not Neo4j** (decided 2026-11-26): the goal is FAIR data, controlled vocabularies and semantic
 enrichment; RDF, SKOS and SPARQL are the W3C standards for this. rdflib (Python) holds the graph and answers
 SPARQL without a server. Cost: SPARQL queries are longer than Cypher, more room for LLM errors in step 4.
 

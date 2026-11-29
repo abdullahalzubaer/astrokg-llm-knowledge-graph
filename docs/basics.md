@@ -43,6 +43,3 @@ papers of the other experiments compare their results with Fermi-LAT.
 
 **Why it matters for AstroKG:** the LLM reads an abstract and answers "which experiment's data does this paper
 use, and what messenger does it study?" These names are exactly what it must find.
-
-**Why it matters for FAU:** ECAP (the FAU institute behind the job) works on several of these experiments,
-e.g. KM3NeT and H.E.S.S. (check the ECAP website before the interview).

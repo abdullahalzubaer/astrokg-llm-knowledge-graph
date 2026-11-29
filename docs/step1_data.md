@@ -160,7 +160,7 @@ exact same dataset, and we can check what INSPIRE really sent.
 `KM3Net` / `KM3NeT`, `HESS`; abstracts: "High Energy Stereoscopic System"; the LLM: "IceCube Neutrino
 Observatory"). A computer treats each spelling as a different thing, so a correct answer would be scored wrong and
 the graph would get two nodes for one telescope. The file gives one official name per experiment and lists its
-other names. The posting calls this a *controlled vocabulary*.
+other names. This is called a *controlled vocabulary*.
 
 ```yaml
 H.E.S.S.:                                   # official name
@@ -194,30 +194,6 @@ how many such names do appear in the abstract).
 
 ---
 
-## Interview
-
-**One sentence (accurate, defensible):**
-> "I used httpx to call the INSPIRE REST API, with paging, simple retries and a pause between requests, and
-> cached the raw responses so the dataset can be rebuilt."
-
-Not "rate limiting": the code only pauses 1 s after each request; a "too many requests" (429) answer is retried
-like any other error.
-
-**Possible questions, short answers:**
-
-| Question | Answer |
-|---|---|
-| How did you get the data? | The sentence above: 20 requests, 1,050 papers from 10 experiments |
-| Why INSPIRE, not arXiv? | Experiment labels made by people → correct answers without hand labelling ([D1](#d1)) |
-| Where does your ground truth come from? How good is it? | INSPIRE's experiment labels; reliable for the paper's own experiment, not for others it mentions ([W3](#w3)) |
-| How do you avoid test papers leaking into fine-tuning? | Separate test/train split, joint papers kept once ([D8](#d8)), fixed seed ([D10](#d10)) |
-| Can someone reproduce your dataset? | Yes: raw API pages saved, `fetch_meta.json`, fixed seed ([D9](#d9)) |
-| Is the sample representative? | No: only collaboration papers, mostly conference papers ([W1](#w1), [W2](#w2)) |
-| What if the API fails? | 3 attempts, 5 s wait between them; 1 s pause after every request |
-| What would you improve? | Proper 429 handling (wait as long as INSPIRE asks), full texts from arXiv, balance by year and paper type, a domain expert checks a sample |
-
----
-
 ## Short version
 
 **Why:** to check whether an LLM finds a paper's experiment, we need papers whose correct answer is already known.
@@ -245,6 +221,3 @@ official name and lists its other spellings. Every step uses it, already this on
 - Only collaboration papers, two thirds conference papers: not typical of the field.
 - INSPIRE labels only the paper's own experiment, not every experiment it mentions.
 - 32 papers never name their own experiment in title or abstract: the label is known, but hard to extract.
-
-**Interview line:** *"I took 1,050 papers from the INSPIRE-HEP API and used INSPIRE's human-made experiment labels
-as ground truth, so I didn't have to label anything by hand."*

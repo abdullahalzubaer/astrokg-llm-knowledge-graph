@@ -39,7 +39,7 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 - **Abstracts: which may be published** — INSPIRE's terms: metadata CC0, abstracts only from arXiv/CERN. Step 1
   now records `abstract_source` (rebuild from cache identical otherwise); `scripts/06_public_abstracts.py` writes
   the 588 CC0 abstracts to `data/public/` (committed); `papers.jsonl` stays out of git. App shows only these.
-- **Demo doc** — `docs/step7_demo.md` (pages, D1–D10, W1–W4, public deployment plan, interview); app committed.
+- **Demo doc** — `docs/step7_demo.md` (pages, D1–D10, W1–W4, public deployment plan); app committed.
 - **Demo app, local** — `app.py` (Streamlit): tab Ask (question → query → answer, papers behind the answer,
   their picture), tab Explore (one source or experiment), tab How it works. Drawing code shared with
   `visualize.py` in `src/astrokg/view.py`. Free models only; runs on localhost.
@@ -62,7 +62,7 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 - **Step 3 built** — `scripts/03_build_graph.py` → `graph/astrokg.ttl` (9,444 triples). SIMBAD resolved 302 of
   852 source names (cache `graph/simbad_cache.json`); hand check: 3 wrong (W1). Crab, Crab Nebula, Crab nebula →
   one node `src:M_1`; 4 papers without LLM answer (W3).
-- **Graph: RDF instead of Neo4j** — the posting asks for FAIR, controlled vocabularies, semantic enrichment →
+- **Graph: RDF instead of Neo4j** — goal: FAIR, controlled vocabularies, semantic enrichment →
   RDF + SKOS + SPARQL (rdflib, no server, no Docker). Step 4 becomes NL → SPARQL. Schema in `RESEARCH.md`.
   Step 3 plan in `docs/step3_graph.md`: only our 10 experiments (D5); source names via SIMBAD (D7).
 - **Train extraction done** — Qwen3.6 × 800 train papers: 797 valid, 3 time-outs left after one retry (loop, W1).
