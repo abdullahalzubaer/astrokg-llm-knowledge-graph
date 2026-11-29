@@ -79,4 +79,6 @@ endpoints in [`endpoints.yaml`](endpoints.yaml) are the ones used for the benchm
   [terms of use](https://help.inspirehep.net/knowledge-base/terms-of-use/) allow it (source arXiv or CERN):
   `data/public/abstracts_cc0.jsonl`. The others are not in this repo.
 - **SIMBAD:** this research has made use of the SIMBAD database, operated at CDS, Strasbourg, France.
+- **Crab Nebula image** (`assets/crab_nebula.jpg`, in the app): NASA, ESA, J. Hester and A. Loll (Arizona State
+  University), public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg)).
 - **Code:** [MIT](LICENSE).
