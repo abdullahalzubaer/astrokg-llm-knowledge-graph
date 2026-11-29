@@ -3,7 +3,7 @@
 # Step 7: demo app
 
 **Goal:** a web page where anyone can ask the graph in plain English, see the answer, the papers behind it and a
-picture, and check the LLM's work paper by paper. Local, and public on Streamlit Community Cloud (below). No new results: the app
+picture, and check the LLM's work paper by paper. Local, and public at [astrokg.streamlit.app](https://astrokg.streamlit.app/) (below). No new results: the app
 shows what steps 1–4 built and measured.
 
 `[Dn]` = design decision, `[Wn]` = weakness; all at the end.

@@ -4,6 +4,9 @@ LLMs read INSPIRE-HEP abstracts and extract which experiments and sky objects a 
 knowledge graph (SKOS vocabulary, SIMBAD identifiers) that you can query in plain English (LLM → SPARQL). Two
 benchmarks compare 8 LLMs on both tasks.
 
+**Live demo: [astrokg.streamlit.app](https://astrokg.streamlit.app/)** (ask the graph; a limited number of
+questions per visitor)
+
 ![The demo app: a question in plain English, the answer, and the papers behind it as a network](docs/img/demo_ask.png)
 
 ## Results at a glance
