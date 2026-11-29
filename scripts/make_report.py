@@ -1,4 +1,5 @@
-"""Write every number of the LaTeX report from results/ and data/: report/generated/*.tex and the figures.
+"""Write every number of the LaTeX report from results/ and data/: report/generated/*.tex, the figures, and the
+results table in README.md.
 
 The report (report/report.tex) types no number by hand: it uses the macros and tables written here.
 
@@ -73,6 +74,23 @@ def q2(paid: set) -> str:
     ])
 
 
+def readme_results(q1_rows: list, paid: set):
+    """The results table in README.md (between the two markers): Q1 F1 and Q2 correct per method."""
+    with open(ROOT / "results" / "q2_questions.csv") as f:
+        q2 = {r["model"]: r for r in csv.DictReader(f)}
+    n = int(next(iter(q2.values()))["questions"])
+    table = f"| Method | Q1: F1 (experiments) | Q2: correct answers (of {n}) |\n|---|---|---|\n"
+    for r in q1_rows:
+        name = "Text search (baseline)" if r["method"] == BASELINE else short(r["method"])
+        name += " (paid)" if r["method"] in paid else ""
+        correct = q2[r["method"]]["correct"] if r["method"] in q2 else "–"
+        table += f"| {name} | {float(r['f1']):.3f} | {correct} |\n"
+    start, end = "<!-- results:start (scripts/make_report.py) -->", "<!-- results:end -->"
+    readme = (ROOT / "README.md").read_text()
+    before, rest = readme.split(start)
+    (ROOT / "README.md").write_text(before + start + "\n" + table + end + rest.split(end)[1])
+
+
 def main():
     GEN.mkdir(parents=True, exist_ok=True)
     cfg = yaml.safe_load(ENDPOINTS_FILE.read_text())
@@ -145,7 +163,8 @@ def main():
     ax.tick_params(axis="y", length=0)
     fig.tight_layout()
     fig.savefig(GEN / "q1_f1.pdf")
-    print("wrote", *(p.name for p in sorted(GEN.iterdir())))
+    readme_results([base] + models, paid)
+    print("wrote", *(p.name for p in sorted(GEN.iterdir())), "and the results table in README.md")
 
 
 if __name__ == "__main__":
