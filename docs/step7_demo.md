@@ -29,6 +29,8 @@ shows what steps 1–4 built and measured.
 | Tech stack | each tool and what it is used for |
 | Left side | what AstroKG is, the pages, the graph in numbers, the developer, "Download the graph (Turtle)" ([D7](#d7)) |
 
+![Picture of the answer to "Which experiments have papers on the Crab Nebula?"](img/demo_graph.png)
+
 ## How it works (Ask)
 
 ```

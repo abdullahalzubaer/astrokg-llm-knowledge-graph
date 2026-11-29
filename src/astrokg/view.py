@@ -51,8 +51,9 @@ def _network(g: Graph, papers, nodes, links) -> Network:
     net = Network(height="600px", width="100%", directed=True, cdn_resources="in_line")
     for node in nodes:
         colour, shape = STYLE[kind(g, node)]
-        net.add_node(str(node), label=html.escape(label(g, node)), color=colour, shape=shape, size=26,
-                     font={"size": 18, "color": "white" if shape == "box" else "black"})
+        # large font: vis.js hides labels that get too small when the whole network is fitted into view
+        net.add_node(str(node), label=html.escape(label(g, node)), color=colour, shape=shape, size=40,
+                     font={"size": 44, "color": "white" if shape == "box" else "black"})
     for paper in papers:
         pid = paper.split("/")[-1]
         colour, shape = STYLE["paper"]
