@@ -6,12 +6,21 @@ experiment with its papers. Page "Paper inspector": one paper, LLM vs INSPIRE. P
 The graph is the Turtle file from step 3; no database server.
 
     .venv/bin/streamlit run app.py
+
+Public mode (ASTROKG_PUBLIC=1, a secret on Streamlit Community Cloud): one paid model with its own capped key,
+answers cached, a question limit per visitor and per hour (docs/step7_demo.md, D11).
 """
 
 import asyncio
 import json
+import os
 import re
+import sys
 import threading
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "src"))              # runs without `pip install -e .` (the cloud)
 
 import pandas as pd
 import streamlit as st
@@ -27,6 +36,9 @@ from astrokg.view import (AK, MAX_PAPERS, answer_picture, kind, label, legend_ht
 
 DEVELOPER = "Abdullah Al Zubaer"
 DEFAULT_MODEL = "gemma4-31b-it"                                      # 30/30 in Q2 and the fastest (~2 s)
+PUBLIC = os.environ.get("ASTROKG_PUBLIC") == "1"                     # the Hugging Face Space
+PUBLIC_MODEL = "gemma4-31b-it-openrouter"                            # same model via OpenRouter, demo key ($5 cap)
+MAX_PER_VISITOR, MAX_PER_HOUR, MAX_CHARS = 20, 300, 300
 EXAMPLES = [
     "Which experiments have papers on the Crab Nebula?",
     "How many papers using KM3NeT data were published in each year?",
@@ -54,6 +66,36 @@ def event_loop():
     loop = asyncio.new_event_loop()
     threading.Thread(target=loop.run_forever, daemon=True).start()
     return loop
+
+
+@st.cache_resource
+def answers() -> dict:
+    """Valid answers by (model, question), shared by all visitors: a repeated question (or a page rerun) costs no call."""
+    return {}
+
+
+@st.cache_resource
+def hour_count() -> dict:
+    """Questions sent to the LLM in the current hour, all visitors together."""
+    return {"hour": None, "n": 0}
+
+
+def limit_reached(question: str) -> str | None:
+    """Public mode only: a reason to refuse a new LLM call, or None (and the call is counted)."""
+    if len(question) > MAX_CHARS:
+        return f"Please keep the question under {MAX_CHARS} characters."
+    asked = st.session_state.get("asked", 0)
+    if asked >= MAX_PER_VISITOR:
+        return (f"This public demo answers {MAX_PER_VISITOR} new questions per visitor, because each one is a paid LLM "
+                "call. The examples still work, and the code runs locally (see GitHub).")
+    count, hour = hour_count(), int(time.time() // 3600)
+    if count["hour"] != hour:
+        count.update(hour=hour, n=0)
+    if count["n"] >= MAX_PER_HOUR:
+        return "The demo has reached its limit for this hour; please try again later."
+    count["n"] += 1
+    st.session_state.asked = asked + 1
+    return None
 
 
 def cell(v, g) -> str | int:
@@ -119,12 +161,21 @@ def ask_page():
             st.session_state.question = example
     question = st.text_input("Your question", key="question",
                              placeholder="e.g. Which experiments have papers on the Crab Nebula?")
-    models = list_models()
-    model = st.selectbox("Model", models, index=models.index(DEFAULT_MODEL))
+    models = [PUBLIC_MODEL] if PUBLIC else list_models()
+    model = st.selectbox("Model", models, index=models.index(PUBLIC_MODEL if PUBLIC else DEFAULT_MODEL),
+                         disabled=PUBLIC)
 
     if question:
-        with st.spinner(f"{model} writes the query …"):
-            row = asyncio.run_coroutine_threadsafe(ask(agent(model), question), event_loop()).result()
+        key = (model, question.strip())
+        row = answers().get(key)
+        if row is None:
+            if PUBLIC and (reason := limit_reached(question)):
+                st.warning(reason)
+                return
+            with st.spinner(f"{model} writes the query …"):
+                row = asyncio.run_coroutine_threadsafe(ask(agent(model), question), event_loop()).result()
+            if row["ok"]:
+                answers()[key] = row
         if not row["ok"]:
             st.error(f"No valid query after {row['requests']} tries: {row['error']}")
         else:

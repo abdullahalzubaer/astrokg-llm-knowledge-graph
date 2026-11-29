@@ -3,7 +3,7 @@
 # Step 7: demo app
 
 **Goal:** a web page where anyone can ask the graph in plain English, see the answer, the papers behind it and a
-picture, and check the LLM's work paper by paper. Local now; public later (plan below). No new results: the app
+picture, and check the LLM's work paper by paper. Local, and public on Streamlit Community Cloud (below). No new results: the app
 shows what steps 1–4 built and measured.
 
 `[Dn]` = design decision, `[Wn]` = weakness; all at the end.
@@ -71,6 +71,9 @@ only, because it uses the university keys.
 questions; with a new event loop per question they belonged to a closed loop and every second question failed
 ("Event loop is closed"). Abstracts are LaTeX: `~` (a space in LaTeX) is converted, else Markdown strikes text out.
 
+<a id="d11"></a>**D11. Public mode, cost-capped.** Online (`ASTROKG_PUBLIC=1`): one model, gemma4-31b-it via OpenRouter (30/30 in Q2, about $0.0002 per question), with its own key and a $5 credit limit; valid answers cached (a repeated question costs nothing); at most 20 new questions per visitor and 300 per hour; questions up to 300
+characters.
+
 ## Weaknesses
 
 <a id="w1"></a>**W1. "Papers behind the answer" is a rule of thumb.** Exact for questions like "experiments with papers
@@ -78,8 +81,8 @@ on the Crab"; approximate for others (counts, vocabulary questions).
 
 <a id="w2"></a>**W2. Only 588 of 1,050 abstracts are shown.** INSPIRE's terms allow republishing abstracts from
 arXiv and CERN only (step 1, D12); for the others the page links to INSPIRE. The app uses only these also locally, so
-it shows what the public version will. The LLM's raw answers (`runs/`) are not in git yet: without them the
-inspector has no raw JSON.
+it shows what the public version will. Of the raw LLM answers (`runs/`, not in git) only the step 2 run of the
+graph's model is committed, for the inspector.
 
 <a id="w3"></a>**W3. The LLM can answer the same question differently.** E.g. gemma once read "papers on" as any link
 to an experiment. The query is shown, so this is visible, not hidden.
@@ -88,15 +91,17 @@ to an experiment. The query is shown, so this is visible, not hidden.
 
 ---
 
-## Public deployment plan
+## Public deployment
 
-| Topic | Plan |
+| Topic | How |
 |---|---|
-| Hosting | Hugging Face Spaces (free, Streamlit supported), built from the GitHub repo |
-| Files | the graph, `results/`, the prompt, the 588 CC0 abstracts (step 1, D12) |
-| LLM key | a separate key with a spending cap, stored as a platform secret; never the university keys |
-| Model | one model, chosen by Q2 score and price |
-| Cost guard | answers cached (same question, same model → no new call); a question limit per visitor |
+| Hosting | Streamlit Community Cloud (free), built from this GitHub repo: `app.py`, `requirements.txt` |
+| Secrets | `ASTROKG_PUBLIC = "1"` and `astrokg_demo_openrouter_api`, entered in the cloud's secrets form, never in git |
+| LLM key | a separate OpenRouter key with a $5 credit limit; never the university keys |
+| Model | gemma4-31b-it via OpenRouter: 30/30 in Q2, fastest ([D11](#d11)) |
+| Cost guard | answer cache, 20 questions per visitor, 300 per hour ([D11](#d11)) |
+
+Hugging Face Spaces was the first plan, but it now needs a paid plan for Python apps.
 
 ---
 

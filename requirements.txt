@@ -1,0 +1,12 @@
+# for Streamlit Community Cloud (the public demo); locally: pip install -e ".[graph,app]"
+# versions as tested locally
+httpx>=0.27
+pydantic>=2.6
+pyyaml>=6
+python-dotenv>=1.0
+pandas>=2.0
+openai==3.59.0
+pydantic-ai-slim[openai]==2.54.0
+rdflib==7.6.0
+pyvis==0.3.2
+streamlit==1.65.0

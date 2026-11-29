@@ -19,6 +19,10 @@ endpoints:
     base_url: "https://openrouter.ai/api/v1"
     token_env: "openrouter_api"
     paid: true    # only with approval; never run by default (scripts need --models)
+  openrouter_demo:
+    base_url: "https://openrouter.ai/api/v1"
+    token_env: "astrokg_demo_openrouter_api"
+    paid: true    # public demo only: its own key with a $5 credit limit, never the university keys
 
 # Served names checked with GET /models on 2026-11-25.
 models:
@@ -33,3 +37,5 @@ models:
   # OpenRouter (paid, approved 2026-11-25; same price as the Anthropic API)
   "claude-sonnet-5.5":                  {endpoint: openrouter, model_id: "anthropic/claude-sonnet-5.5", no_temperature: true, price: [2.0, 10.0]}
   "claude-haiku-5.5":                   {endpoint: openrouter, model_id: "anthropic/claude-haiku-5.5", no_temperature: true, price: [0.1, 0.5]}
+  # public demo (step 7): the Q2 model gemma4-31b-it, hosted by OpenRouter (price checked 2026-11-29)
+  "gemma4-31b-it-openrouter":           {endpoint: openrouter_demo, model_id: "google/gemma-4-31b-it", price: [0.2, 0.4]}
