@@ -7,7 +7,7 @@ benchmarks compare 8 LLMs on both tasks.
 **Live demo: [astrokg.streamlit.app](https://astrokg.streamlit.app/)** (ask the graph; a limited number of
 questions per visitor)
 
-![The demo app: a question in plain English, the answer, and the papers behind it as a network](docs/img/demo_ask.png)
+![The demo app: a question in plain English, the answer, and the papers behind it as a network](docs/img/demo_ask_v2.png)
 
 ## Results at a glance
 
