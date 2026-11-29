@@ -72,7 +72,7 @@ questions; with a new event loop per question they belonged to a closed loop and
 ("Event loop is closed"). Abstracts are LaTeX: `~` (a space in LaTeX) is converted, else Markdown strikes text out.
 
 <a id="d11"></a>**D11. Public mode, cost-capped.** Online (`ASTROKG_PUBLIC=1`): three Q2 models via OpenRouter, gemma4-31b-it (default: 30/30, fastest, about $0.0002 per
-question), Qwen3.6-35B (30/30, built the graph, about $0.002) and gpt-oss-120b (27/30), shown with their Q2 score; one key and a $5 credit limit; valid answers cached (a repeated question costs nothing); at most 20 new questions per visitor and 300 per hour; questions up to 300
+question), Qwen3.6-35B (30/30, built the graph, about $0.002) and gpt-oss-120b (27/30); one key and a $5 credit limit; valid answers cached (a repeated question costs nothing); at most 20 new questions per visitor and 300 per hour; questions up to 300
 characters.
 
 ## Weaknesses

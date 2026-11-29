@@ -37,10 +37,8 @@ from astrokg.view import (AK, MAX_PAPERS, answer_picture, kind, label, legend_ht
 DEVELOPER = "Abdullah Al Zubaer"
 DEFAULT_MODEL = "gemma4-31b-it"                                      # 30/30 in Q2 and the fastest (~2 s)
 PUBLIC = os.environ.get("ASTROKG_PUBLIC") == "1"                     # the Hugging Face Space
-# public models via OpenRouter, demo key ($5 cap) -> their name in the Q2 benchmark; the first is the default
-PUBLIC_MODELS = {"gemma4-31b-it-openrouter": "gemma4-31b-it",
-                 "qwen3.6-35b-a3b-openrouter": "Qwen/Qwen3.6-35B-A3B-FP8",
-                 "gpt-oss-120b-openrouter": "gpt-oss-120b"}
+# public models: Q2 models via OpenRouter, demo key ($5 cap); the first is the default
+PUBLIC_MODELS = ["gemma4-31b-it-openrouter", "qwen3.6-35b-a3b-openrouter", "gpt-oss-120b-openrouter"]
 MAX_PER_VISITOR, MAX_PER_HOUR, MAX_CHARS = 20, 300, 300
 EXAMPLES = [
     "Which experiments have papers on the Crab Nebula?",
@@ -165,9 +163,7 @@ def ask_page():
     question = st.text_input("Your question", key="question",
                              placeholder="e.g. Which experiments have papers on the Crab Nebula?")
     if PUBLIC:
-        q2 = pd.read_csv(ROOT / "results" / "q2_questions.csv").set_index("model")
-        model = st.selectbox("Model", list(PUBLIC_MODELS), format_func=lambda m: (
-            f"{m.removesuffix('-openrouter')} (Q2: {q2.loc[PUBLIC_MODELS[m], 'correct']}/{q2.loc[PUBLIC_MODELS[m], 'questions']})"))
+        model = st.selectbox("Model", PUBLIC_MODELS, format_func=lambda m: m.removesuffix("-openrouter"))
     else:
         models = list_models()
         model = st.selectbox("Model", models, index=models.index(DEFAULT_MODEL))
