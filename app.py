@@ -7,8 +7,8 @@ The graph is the Turtle file from step 3; no database server.
 
     .venv/bin/streamlit run app.py
 
-Public mode (ASTROKG_PUBLIC=1, a secret on Streamlit Community Cloud): one paid model with its own capped key,
-answers cached, a question limit per visitor and per hour (docs/step7_demo.md, D11).
+Public mode (ASTROKG_PUBLIC=1, a secret on Streamlit Community Cloud, or a line in .env): three models via OpenRouter
+with their own capped key, answers cached, a question limit per visitor and per hour (docs/step7_demo.md, D11).
 """
 
 import asyncio
@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))              # runs witho
 import pandas as pd
 import streamlit as st
 import yaml
+from dotenv import load_dotenv
 from rdflib import Literal, URIRef
 from rdflib import RDFS
 from rdflib.namespace import DCTERMS
@@ -36,7 +37,8 @@ from astrokg.view import (AK, MAX_PAPERS, answer_picture, kind, label, legend_ht
 
 DEVELOPER = "Abdullah Al Zubaer"
 DEFAULT_MODEL = "gemma4-31b-it"                                      # 30/30 in Q2 and the fastest (~2 s)
-PUBLIC = os.environ.get("ASTROKG_PUBLIC") == "1"                     # the Hugging Face Space
+load_dotenv(ROOT / ".env")                                           # keys and ASTROKG_PUBLIC, if there is a .env
+PUBLIC = os.environ.get("ASTROKG_PUBLIC") == "1"                     # the online demo, or a clone with an OpenRouter key
 # public models: Q2 models via OpenRouter, demo key ($5 cap); the first is the default
 PUBLIC_MODELS = ["gemma4-31b-it-openrouter", "qwen3.6-35b-a3b-openrouter", "gpt-oss-120b-openrouter"]
 MAX_PER_VISITOR, MAX_PER_HOUR, MAX_CHARS = 20, 300, 300
