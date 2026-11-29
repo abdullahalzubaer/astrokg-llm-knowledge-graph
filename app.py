@@ -400,9 +400,9 @@ pages = [st.Page(ask_page, title="Ask", icon=":material/chat:", default=True),
          st.Page(stack_page, title="Tech stack", icon=":material/build:")]
 current = st.navigation(pages, position="hidden")                   # links drawn below, under the description
 with st.sidebar:
+    st.markdown("## ✦ AstroKG")
     st.image(ROOT / "assets" / "crab_nebula.jpg", width="stretch",
              caption="Crab Nebula. Image: NASA, ESA, J. Hester and A. Loll (Arizona State University), public domain")
-    st.markdown("## ✦ AstroKG")
     st.caption(f"A knowledge graph of {n_papers:,} astroparticle physics papers (INSPIRE-HEP), built by LLMs from "
                "their abstracts: which experiments' data each paper uses and which sky objects it studies. "
                "Ask it in plain English, or explore it as a network.")
