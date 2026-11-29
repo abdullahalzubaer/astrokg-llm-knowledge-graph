@@ -37,7 +37,7 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 ### 2026-11-29
 
 - **Public demo live** — https://astrokg.streamlit.app/ (Streamlit Community Cloud; Hugging Face Spaces now needs a
-  paid plan). Public mode: gemma4-31b-it via OpenRouter with its own $5-capped key, answer cache, 20 questions per
+  paid plan). Public mode: gemma4-31b-it (default), Qwen3.6-35B, gpt-oss-120b via OpenRouter, one $5-capped key, answer cache, 20 questions per
   visitor, 300 per hour (step 7, D11). Tested in a clean environment from `requirements.txt`.
 - **GitHub** — public repo; README with generated results table, screenshots, limitations, data licence; MIT.
   Interview notes and job references removed from the docs; fine-tuning (step 5) marked as future work.
