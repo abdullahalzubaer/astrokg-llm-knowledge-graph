@@ -44,7 +44,7 @@ INSPIRE API ─► papers ─► LLM extraction ─► RDF graph ─► NL quest
 | 2 | LLM extraction (2a), benchmark Q1 against INSPIRE + choose the model (2b) | [`step2_extraction.md`](docs/step2_extraction.md) | `02_extract.py`, `02b_score_extraction.py` |
 | 3 | RDF graph from all papers (best model), vocabulary as SKOS | [`step3_graph.md`](docs/step3_graph.md) | [`03_build_graph.py`](scripts/03_build_graph.py) |
 | 4 | NL question → SPARQL (4a), benchmark Q2 (4b) | [`step4_questions.md`](docs/step4_questions.md) | [`04_ask.py`](scripts/04_ask.py), [`04b_score_questions.py`](scripts/04b_score_questions.py) |
-| 5 | QLoRA fine-tuned small model | planned | |
+| 5 | QLoRA fine-tuned small model | future work | |
 | 7 | Demo app: ask, explore, inspect papers | [`step7_demo.md`](docs/step7_demo.md) | [`app.py`](app.py) |
 
 Also: [`docs/basics.md`](docs/basics.md) (the physics in simple words), [`RESEARCH.md`](RESEARCH.md) (questions,

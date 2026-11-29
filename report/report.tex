@@ -40,12 +40,12 @@ often (\qTwoWorstCorrect/\nQuestions).
 \section{Setup}\label{sec:setup}
 
 \textbf{Questions.} Q1: how well do LLMs extract a paper's experiments from its abstract? Q2: how well do they turn
-questions into graph queries (SPARQL)? Q3 (optional): does a small fine-tuned model come close?
+questions into graph queries (SPARQL)? Whether a small fine-tuned model (QLoRA) comes close is future work.
 
 \textbf{Data.} \nPapers{} papers from the INSPIRE-HEP API, 105 for each of \nExperiments{} experiments (IceCube,
 KM3NeT, ANTARES, H.E.S.S., MAGIC, VERITAS, HAWC, LHAASO, Pierre Auger, Fermi-LAT), 2016 or later, abstract of at
 least 50 words, labelled by INSPIRE with the experiment. Split at random (seed 42): \nTest{} test papers for the
-benchmark, \nTrain{} train papers for the graph and fine-tuning. The correct answer is INSPIRE's experiment label.
+benchmark, \nTrain{} train papers for the graph (and for future fine-tuning). The correct answer is INSPIRE's experiment label.
 
 \textbf{Extraction.} One call per paper: instructions, title and abstract, and the JSON schema of the answer as
 \code{response\_format} (JSON mode, pydantic-ai). The answer lists the experiments whose data the paper uses, those
@@ -153,7 +153,7 @@ The free models cost nothing (university gateways); the two paid models cost \co
   outputs (the same for every method), and the best model was chosen on the papers it is scored on.
 \item \textbf{Sample.} Only collaboration papers with an INSPIRE label, two thirds conference papers; 25 test
   papers per experiment.
-\item \textbf{Q2 test.} \nQuestions{} questions, written by us with Claude's help (two tested models are Claude
+\item \textbf{Q2 test.} \nQuestions{} questions, written by us with Claude Opus 5.5 (effort high) in Claude Code (two tested models are Claude
   models) and checked by hand; too easy for the strong models. The correct answers come from the same graph, so Q2
   measures query writing, not whether the graph's facts are true. Names the graph does not have (typos, other
   names such as ``M1'') find nothing.

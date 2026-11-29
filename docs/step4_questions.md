@@ -172,7 +172,7 @@ is meant, and show the match to the user. That changes the prompt, so the benchm
 <a id="w5"></a>**W5. Prompt written by us.** The 3 examples steer the LLM's style; users who ask very differently may
 get worse queries.
 
-<a id="w6"></a>**W6. Test written with an LLM's help.** The questions and correct queries are written with Claude, and two
+<a id="w6"></a>**W6. Test written with an LLM's help.** The questions and correct queries are written with Claude Opus 5.5 (effort high) in Claude Code, and two
 tested models are Claude models; the test may follow Claude's style. Mitigation: the owner checks every question
 before any model runs, every correct query is run and its answer read, all models get the same prompt, and the
 report says so. This is not "LLM as a judge": the LLM sets the test once; the scoring is a script ([D8](#d8)).

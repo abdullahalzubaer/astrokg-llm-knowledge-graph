@@ -18,7 +18,7 @@ language, an LLM turns them into database queries; every LLM step is measured ag
 | 3 | script (rdflib) | best model's answers for all papers → RDF knowledge graph: facts as triples (Paper, Experiment, Messenger, Source); vocabulary as SKOS | done |
 | 4a | **LLM** | question in plain language + description of the graph → SPARQL query → run on the graph → answer | done |
 | 4b | script | LLM's answer vs the answer of a hand-written correct query (30 questions, 8 models) | done |
-| 5 | small LLM | QLoRA fine-tune of a 1.5B model on the step 2 answers; scored like 2b | optional |
+| 5 | small LLM | QLoRA fine-tune of a 1.5B model on the step 2 answers; scored like 2b | future work |
 
 **Why an LLM and a graph, not text search?** Text search plus a little code can count names, but:
 
@@ -37,10 +37,10 @@ assuming they are better.
 Step 1   paper 2635561: "Computing sky maps using the open-source package Gammapy and MAGIC data ..."
          INSPIRE label: MAGIC
 
-Step 2a  LLM (Claude Sonnet 5.5) answers:
-         {"uses_data_from": ["MAGIC"], "mentions": ["Gammapy"],
+Step 2a  LLM (Qwen3.6, the model chosen for the graph) answers:
+         {"uses_data_from": ["MAGIC"], "mentions": [],
           "messengers": ["gamma ray"], "sources": ["Crab Nebula"]}
-Step 2b  MAGIC = INSPIRE's label → correct (Gammapy is software; ignored, not one of our 10)
+Step 2b  MAGIC = INSPIRE's label → correct
 
 Step 3   in the graph, as triples: subject  predicate  object
          paper:2635561  ak:usesDataFrom  exp:MAGIC

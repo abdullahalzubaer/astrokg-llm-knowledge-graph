@@ -7,7 +7,7 @@ runs/
 .ipynb_checkpoints/
 .DS_Store
 
-# INSPIRE data: rebuilt by scripts/01_fetch_inspire.py; whether to commit abstracts is still open (PROGRESS.md)
+# INSPIRE data: rebuilt by scripts/01_fetch_inspire.py; only the CC0 abstracts are committed (data/public/)
 data/raw/
 data/papers.jsonl
 

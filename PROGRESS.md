@@ -11,8 +11,8 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 | 2 | LLM extraction (2a) + benchmark Q1 (2b) | done: 8 models × 250 test, Q1 scored, Qwen3.6 chosen; Qwen3.6 × 800 train: 797 valid, 3 time-outs |
 | 3 | RDF knowledge graph (rdflib, SKOS vocabulary) | done: `graph/astrokg.ttl`, 1,050 papers, 9,444 triples |
 | 4 | NL → SPARQL (4a) + benchmark Q2 (4b) | done: 8 models × 30 questions, `results/q2_questions.csv` |
-| 5 | QLoRA fine-tuning (optional) | open |
-| 6 | README results, GitHub | open |
+| 5 | QLoRA fine-tuning | future work |
+| 6 | README results, GitHub | done (private repo) |
 | 7 | Public demo: Streamlit on HF Spaces, graph from the Turtle file (optional) | local app done; public open |
 
 ## Findings
