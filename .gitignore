@@ -22,3 +22,6 @@ report/*.blg
 
 # interactive views, rebuilt by scripts/visualize.py
 graph/views/
+
+# personal study notes, kept on the laptop only
+docs/concepts_to_know.md
