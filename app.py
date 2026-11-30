@@ -373,7 +373,7 @@ def stack_page():
         ("Data", "httpx", "HTTP requests to INSPIRE and SIMBAD"),
         ("LLM extraction", "pydantic-ai", "LLM calls, JSON mode, retries (steps 2, 4)"),
         ("LLM extraction", "Pydantic", "the answer format (JSON schema) and its validation"),
-        ("LLMs", "OpenAI-compatible APIs", "NHR@FAU and Uni Passau gateways (free), OpenRouter (paid)"),
+        ("LLMs", "OpenAI-compatible APIs", "NHR@FAU and Uni Passau endpoints (university infrastructure), OpenRouter (paid)"),
         ("LLMs", "8 models", models),
         ("Knowledge graph", "RDF, Turtle", "W3C standard for linked data; the graph is one Turtle file (step 3)"),
         ("Knowledge graph", "SKOS", "controlled vocabulary of experiments and messengers"),

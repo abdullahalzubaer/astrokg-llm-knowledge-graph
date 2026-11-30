@@ -1,0 +1,302 @@
+%% AstroKG -- technical report (narrative version). Every number comes from generated/ (scripts/make_report.py).
+%% Build: .venv/bin/python scripts/make_report.py && cd report && latexmk -pdf technical_report.tex
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible, keepspaces=true,
+  frame=single, framesep=3pt, rulecolor=\color{gray}}
+\usetikzlibrary{positioning,arrows.meta}
+\setlist{nosep,leftmargin=*}
+\input{generated/macros}
+\emergencystretch=1em
+\newcommand{\code}[1]{\texttt{\small #1}}
+% primitive \input: works inside tabular before \midrule/\bottomrule (as in GradeLegal++)
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+
+\begin{document}
+
+\title{AstroKG: Building and Querying an Astroparticle Physics Knowledge Graph with LLMs}
+\subtitle{Technical Report, November 2026}
+
+\author{Abdullah Al Zubaer}
+\affiliation{%
+  \institution{University of Passau}
+  \city{Passau}
+  \country{Germany}
+}
+\authorsaddresses{}
+
+\begin{abstract}
+Physicists look for papers by the experiments whose data they use and the sky objects they study, but a search for
+names cannot tell a paper's own data from a mere mention. This report asks whether large language models (LLMs) can
+extract these facts from abstracts reliably enough to build a knowledge graph, and whether LLMs can then answer
+questions about the graph in natural language e.g. English. \nModels{} LLMs read the title and abstract of \nTest{} papers from
+INSPIRE-HEP (\url{https://inspirehep.net}) and return, as validated JSON, the experiments whose data each paper uses.
+Against INSPIRE's curated labels, the best model (\qOneBestModel) reaches F1 \qOneBestF; a text search for the
+experiment names reaches \qOneBaseF. The LLMs gain through precision: they separate a paper's own data from a
+mention. The best model's answers for all \nPapers{} papers form an RDF knowledge graph with standard identifiers.
+Asked \nQuestions{} questions in plain English, \qTwoPerfect{} of the \nModels{} LLMs write a SPARQL query with the
+correct answer for every question; only the smallest model fails often (\qTwoWorstCorrect/\nQuestions).
+Code,\footnotemark{} graph\footnotemark{} and a live demo\footnotemark{} are public.
+\end{abstract}
+
+\maketitle
+\addtocounter{footnote}{-2}\footnotetext{Code: \url{https://github.com/abdullahalzubaer/astrokg-llm-knowledge-graph}}
+\stepcounter{footnote}\footnotetext{Graph: \code{graph/astrokg.ttl} in the code repository.}
+\stepcounter{footnote}\footnotetext{Live demo: \url{https://astrokg.streamlit.app}}
+
+\section{Introduction}\label{sec:intro}
+
+A physicist who asks ``which papers use IceCube data on the Crab Nebula?'' needs two facts about each paper: the
+experiments whose data it uses, and the sky objects (sources) it studies. Both are usually stated in the abstract, but
+in free text. A search for names finds them, yet cannot tell whether a paper uses an experiment's data or only
+mentions it in passing, and the same source appears under several names (``Crab'', ``Crab Nebula'').
+
+LLMs can read an abstract and answer such questions. Before their answers can be used, two things must hold: the
+answers must be correct often enough, and they must be stored so that researchers can find and reuse them without
+learning a query language. AstroKG tests both on a small scale, with two research questions:
+
+\begin{description}[leftmargin=2.2em,style=sameline]
+  \item[Q1] How well do LLMs extract the experiments whose data a paper uses from its abstract, compared with
+    INSPIRE's labels and with a simple text search? (Section~\ref{sec:q1})
+  \item[Q2] How well do LLMs turn a question in plain English into a SPARQL query over the resulting knowledge graph?
+    (Section~\ref{sec:q2})
+\end{description}
+
+\noindent Section~\ref{sec:pipeline} describes the data and the pipeline that connects the two questions
+(Figure~\ref{fig:pipeline}): the answers of the best model in Q1 become the knowledge graph that Q2 queries.
+Section~\ref{sec:limits} lists the limitations, and Section~\ref{sec:conclusion} concludes with future work, including
+whether a small model fine-tuned with QLoRA can come close to the large ones.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=6mm and 4mm,
+    box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=8mm, text width=20mm},
+    arr/.style={-{Stealth[length=4pt]}}]
+  \node[box] (papers) {\nPapers{} abstracts\\(INSPIRE-HEP)};
+  \node[box, right=of papers] (llm1) {LLM extracts facts\\(JSON)};
+  \node[box, right=of llm1] (graph) {Knowledge graph\\(RDF)};
+  \node[box, below=of papers] (question) {Question in\\plain English};
+  \node[box, right=of question] (llm2) {LLM writes a\\SPARQL query};
+  \node[box, right=of llm2] (answer) {Answer and\\its papers};
+  \draw[arr] (papers) -- (llm1);
+  \draw[arr] (llm1) -- node[above, font=\scriptsize\bfseries] {Q1} (graph);
+  \draw[arr] (question) -- (llm2);
+  \draw[arr] (llm2) -- node[above, font=\scriptsize\bfseries] {Q2} (answer);
+  \draw[arr] (graph) -- node[right, font=\scriptsize, align=left] {query\\runs} (answer);
+\end{tikzpicture}
+\Description{Flow diagram: abstracts, LLM extraction, knowledge graph; question, LLM writes SPARQL, answer.}
+\caption{The AstroKG pipeline. Q1 scores the extraction, Q2 the questions to the graph.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.53\linewidth}\vspace{0pt}
+\centering
+\captionof{table}{Q1: extracting the experiments whose data a paper uses, \nTest{} test papers, scored against
+INSPIRE's labels. Bold: best, underlined: second best. All 95\,\% bootstrap intervals (1,000 resamples) lie within
+$\pm$\qOneCIHalf{} of F1 (Figure~\ref{fig:q1}). s/paper: median. Open-weight models via the NHR@FAU and University
+of Passau endpoints; $^\S$: commercial model via OpenRouter.}
+\label{tab:q1}
+\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Method & Precision & Recall & F1 & s/paper \\
+\midrule
+\tabinput{generated/q1_table.tex}
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth]{generated/q1_f1.pdf}
+\Description{Dot plot of F1 with 95 percent intervals for the text search and eight LLMs.}
+\caption{Q1: F1 per method with 95\,\% bootstrap interval; dashed line: text search. The intervals of the
+\qOneOverlap{} best LLMs overlap. $^\S$: commercial model.}
+\label{fig:q1}
+\end{minipage}
+\end{figure*}
+
+\section{Data and pipeline}\label{sec:pipeline}
+
+\paragraph{Papers.} A benchmark needs papers whose correct answer is known. INSPIRE-HEP, the literature database of
+high-energy physics, labels many collaboration papers with the experiment that wrote them; these labels are our
+ground truth. Astroparticle experiments are grouped by their \emph{messenger}, the kind of particle that carries
+information from a source to Earth: neutrinos, gamma rays (very high-energy light) or cosmic rays (charged particles
+such as protons). Through the INSPIRE API, we fetched \nPapers{} papers, 105 for each of \nExperiments{} neutrino,
+gamma-ray and cosmic-ray experiments (IceCube, KM3NeT, ANTARES, H.E.S.S., MAGIC, VERITAS, HAWC, LHAASO, Pierre Auger,
+Fermi-LAT), published in 2016 or later with an abstract of at least 50 words. A random split (seed 42) gives \nTest{}
+test papers for the benchmarks and \nTrain{} train papers kept for fine-tuning in future work.
+
+\paragraph{Extraction.} To become part of a graph, an answer must have a fixed form. Each model therefore gets one
+call per paper with instructions (prompt in Appendix~\ref{sec:prompt-extract}), title and abstract, and the JSON schema that its answer must follow (JSON mode,
+pydantic-ai). The answer has four lists: the experiments whose data the paper uses, those it only mentions, the
+messengers involved and the sources it studies, e.g.\ for the paper ``Use of Machine Learning for gamma/hadron
+separation with HAWC'':
+
+{\small
+\begin{verbatim}
+{"uses_data_from": ["HAWC"],
+ "mentions":       ["H.E.S.S.", "VERITAS"],
+ "messengers":     ["gamma ray"],
+ "sources":        ["Crab nebula"]}
+\end{verbatim}
+}
+
+\noindent Pydantic validates the answer; an invalid answer is sent back with the
+error, at most twice. Abstracts spell the same experiment in different ways (``H.E.S.S.'', ``HESS''), so experiment
+names are mapped onto a controlled vocabulary with one official name and its other spellings: a fixed
+list,\footnote{\label{fn:vocab}Written with Claude Opus 5.5 in Claude Code and extended after reading the model outputs
+(Section~\ref{sec:limits}).} matched exactly, without an LLM, after simple clean-up (lower case, no hyphens, generic words such as ``neutrino'' and
+detector numbers such as ``ORCA6'' removed; for a name like ``High-Altitude Water Cherenkov (HAWC) observatory'', the short name in brackets,
+``HAWC'', is also tried). Names
+outside the list are kept as other experiments.
+
+\paragraph{Knowledge graph.} The graph should be readable by others and by standard tools, so it uses the standards
+for research data rather than a custom database: RDF (built with rdflib), each paper identified by its INSPIRE
+address, the experiment vocabulary written in SKOS,\footnote{SKOS: \url{https://www.w3.org/2004/02/skos/}} and source names unified with the SIMBAD astronomical
+database,\footnote{SIMBAD: \url{https://simbad.cds.unistra.fr/simbad/}}
+so that ``Crab'' and ``Crab Nebula'' become one node with one identifier and a question finds all papers on it,
+whatever spelling they use. The graph holds the answers of the best model in Q1 (\qOneBestModel) for all \nPapers{}
+papers.
+
+\paragraph{Questions in plain English.} Few physicists write SPARQL, the query language for RDF. An LLM therefore
+receives a short description of the graph (its links, the \nExperiments{} experiment identifiers, how to find a
+source by name), three example questions with their queries, and the user's question (prompt in Appendix~\ref{sec:prompt-sparql}), and returns a SPARQL query.
+The query is checked before it runs (valid, read-only \code{SELECT}, at most 60\,s); on an error, the message is sent
+back, at most twice. A public demo (\url{https://astrokg.streamlit.app}) shows the answer together with the papers
+behind it.
+
+
+\section{Q1: extracting experiments}\label{sec:q1}
+
+\paragraph{Methods.} To see whether an LLM adds anything over a simple method, the baseline is a text search: an
+experiment counts as found if one of its names appears in the title or abstract. \nModels{} LLMs of different sizes
+are compared with it: \nModelsFree{} open-weight models served by NHR@FAU
+(gpt-oss-120b, DeepSeek-V4-Flash, Qwen3.6-35B-A3B, granite-4.1-3b) and the University of Passau (qwen38-27b,
+gemma4-31b-it), and two commercial models as a reference, Claude Sonnet 5.5 and Claude Haiku 5.5, through
+OpenRouter. Temperature is 0 where the model allows it, and reasoning is left at each model's default; in total
+\nCalls{} calls.
+
+\paragraph{Evaluation.} Only the experiments whose data a paper uses count, and only the \nExperiments{} in the
+vocabulary. Precision, recall and F1 are computed over all test papers together (micro average; the test set is
+balanced, so a macro average would add little), F1 with
+a 95\,\% bootstrap interval (1,000 resamples of the \nTest{} papers). A failed call counts as an empty answer.
+
+\paragraph{Results.} Table~\ref{tab:q1} lists precision, recall and F1 for every method, and Figure~\ref{fig:q1}
+shows F1 with its interval. The text search has the highest recall (\qOneBaseR) but the lowest precision
+(\qOneBaseP): it marks every experiment named in the abstract, including those a paper only mentions. The LLMs
+separate a paper's own data from a mention and gain through precision. The best model, \qOneBestModel, reaches F1
+\qOneBestF, and Claude Sonnet 5.5 is close behind. The intervals of the \qOneOverlap{} best LLMs overlap
+(Figure~\ref{fig:q1}), so the order among them is not established; only the smallest model (\qOneWorstModel, F1
+\qOneWorstF) falls below the text search. \qOneFailures{} of the \nCalls{} calls failed (time-out); with JSON mode,
+no answer was invalid.
+
+\paragraph{Errors.} The small model misspells H.E.S.S. (\emph{H.ES.S.S.}), so the name is not recognised. DeepSeek
+lists the paper's own experiment under ``only mentioned'' instead of ``uses data from'' in \qOneMentionDeepSeek{} of
+the \nTest{} test papers (the other models in at most \qOneMentionOthersMax), so the experiment counts as missed and
+its recall drops. The failed calls are loops: in multi-wavelength papers the model wanted ``X-rays'' as a messenger,
+the schema allowed only four values, and it repeated ``gamma ray'' until the time-out (a limitation of the schema, see Section~\ref{sec:limits}).
+
+\paragraph{Cost and speed.} The open-weight models ran on university endpoints, which do not bill per token. The
+commercial models cost \costQOneSonnet{} (Sonnet) and \costQOneHaiku{} (Haiku) for the \nTest{} test papers and were
+faster (\secPaidMax\,s per paper or less, against \secOpenMin--\secOpenMax\,s). As \qOneBestModel{} scored slightly
+higher than the best commercial model (Table~\ref{tab:q1}; within the intervals) and is an open-weight model that runs
+on a university endpoint, it was chosen to build the graph.
+
+\section{Q2: questions in plain English to SPARQL}\label{sec:q2}
+
+\paragraph{Test.} \nQuestions{} questions\footnote{Synthetic questions, written with Claude Opus 5.5 (effort high) in
+Claude Code; listed in \code{questions/q2\_v1.yaml}.} were written before any model run, \nQuestionsLevel{} per level by a fixed
+rule (easy: a single lookup; medium: one hurdle, such as finding a source by name, a count per group or a top list;
+hard: two or more, or ``not'', ``at least $N$'', two paths that must meet). Each correct query was checked against a
+second count from the raw files, without the graph.\footnote{\code{scripts/04\_check\_questions.py} reads the
+extraction answers and the vocabulary and answers each question with plain Python (sets, counts, loops), e.g.\ sources
+studied with both neutrino and gamma-ray data as the intersection of two sets; no RDF, no SPARQL. All \nQuestions{} answers agreed with the correct
+queries.} The same \nModels{} LLMs are tested; a text search has no
+counterpart here.
+
+\paragraph{Scoring.} Execution accuracy: the model's query and the correct query are both run, and their answers are
+compared as sets of rows (row and column order ignored). An experiment or source counts the same as its identifier
+or any of its names. The scoring is strict: an extra column is wrong, as the prompt asks only for the columns the
+question needs.
+
+\paragraph{Results.} Table~\ref{tab:q2} shows the correct answers per model and level. \qTwoPerfect{} open-weight
+models (\qTwoPerfectModels) answer every question, and Claude Sonnet 5.5 all but one. Errors grow with the level.
+We hypothesize that the test is simple to rank the strong models: it separates only the weakest, \qTwoWorstModel{}
+(\qTwoWorstCorrect/\nQuestions), which found no valid query after three tries for \qTwoWorstInvalid{} questions.
+The commercial models cost \costQTwoSonnet{} (Sonnet) and \costQTwoHaiku{} (Haiku) for the \nQuestions{} questions.
+
+\paragraph{Errors.} Of the \qTwoOthersWrong{} wrong answers of the other models, \qTwoOthersExtra{} hold the right
+items plus a count the question did not ask for. The rest are real mistakes: a model counted Pierre Auger (cosmic
+rays) as a gamma-ray experiment, and two models read ``sources studied by papers from at least 7 experiments'' as
+any link to an experiment, mentions included.
+
+\begin{table}[t]
+\caption{Q2: correct answers to \nQuestions{} questions in plain English (\nQuestionsLevel{} per level), found by
+running each model's SPARQL query. Bold: best, underlined: second best. With \nQuestions{} questions, 95\,\%
+bootstrap intervals (1,000 resamples) are wide, up to $\pm$\qTwoCIHalf. s/q: mean seconds per question. $^\S$:
+commercial model.}
+\label{tab:q2}
+\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Model & Correct & Easy & Medium & Hard & s/q \\
+\midrule
+\tabinput{generated/q2_table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Precision is understated.} INSPIRE labels a paper's main experiment only; \qOneExtraInText{} of the
+  \qOneExtra{} extra names the LLMs gave do appear in the abstract, so many are likely right.
+\item \textbf{Vocabulary and model choice on the same test set.} The experiment vocabulary (the list in
+  footnote~\ref{fn:vocab}) was extended after reading model
+  outputs (the same for every method), and the best model was chosen on the papers it is scored on.
+\item \textbf{Sample.} Only collaboration papers with an INSPIRE label, two thirds of them conference papers; \nTestPerExp{} test
+  papers per experiment. Sources and messengers are extracted but not scored, as
+  INSPIRE has no labels for them to compare against.
+\item \textbf{Fixed messenger list.} Only four messengers are allowed; X-ray, radio or optical data cannot be
+  recorded, which caused the \qOneFailures{} time-outs.
+\item \textbf{Q2 test.} \nQuestions{} questions, written by us with Claude Opus 5.5 (effort high) in agents hanress (two
+  tested models are Claude models). The correct answers come
+  from the same graph, so Q2 measures query writing, not whether the graph's facts are true. Names the graph does
+  not have (typos, other names such as ``M1'') find nothing.
+\end{itemize}
+
+\section{Conclusion and future work}\label{sec:conclusion}
+
+On this small benchmark study, open-weight LLMs extract the experiments a paper uses as well
+as the best commercial model, and better than a text search, because they separate a paper's own data from a
+mention. Stored as an RDF graph with standard identifiers, these answers can be queried in plain English: all but the
+smallest model turn most questions into a correct SPARQL query. Three steps would make the results stronger: harder
+questions written together with physicists, so that Q2 can rank the strong models; test labels checked by hand that
+list every experiment a paper uses, not only INSPIRE's main one, so that correct extra names no longer count as
+errors (and sources can be scored); and a small model fine-tuned with QLoRA on the \nTrain{} train papers, to see
+whether a cheaper model can come close to the large ones.
+
+\appendix
+\section{Prompts}\label{sec:prompts}
+
+Both prompts are versioned files in the code repository (\code{prompts/}) and are shown here unchanged.
+
+\subsection{Extraction (Q1, graph)}\label{sec:prompt-extract}
+
+The instructions below are sent with each paper as ``Title: \dots{} Abstract: \dots''; pydantic-ai adds the JSON
+schema of the answer (\code{src/astrokg/schema.py}).
+
+\lstinputlisting{../prompts/extract_v1.md}
+
+\subsection{Question to SPARQL (Q2, demo)}\label{sec:prompt-sparql}
+
+The instructions below are sent with the user's question.
+
+\lstinputlisting{../prompts/sparql_v1.md}
+
+\end{document}

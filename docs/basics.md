@@ -43,3 +43,15 @@ papers of the other experiments compare their results with Fermi-LAT.
 
 **Why it matters for AstroKG:** the LLM reads an abstract and answers "which experiment's data does this paper
 use, and what messenger does it study?" These names are exactly what it must find.
+
+---
+
+## 2. Short definitions (from the technical report)
+
+| Term | In simple words |
+|---|---|
+| **Experiment, collaboration** | A detector and the international team that runs it and publishes its results |
+| **Source** | An object in the sky that sends out particles, e.g. the Crab Nebula |
+| **Messenger** | The kind of particle that brings information from a source to Earth |
+| **RDF, SKOS** | Web standards for storing facts (RDF) and vocabularies (SKOS), readable by common tools |
+| **SIMBAD** | The reference database of astronomical objects, which gives each object one identifier |

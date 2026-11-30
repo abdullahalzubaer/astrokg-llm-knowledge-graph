@@ -121,7 +121,7 @@ running longer than 60 s → the error is sent back and the LLM tries again (at 
 retry, never a wrong or empty answer: the script cannot know it in 4a, and in 4b it would be cheating. The share of
 questions that needed a retry is reported. The query runs in a separate process that is stopped after 60 s.
 
-<a id="d5"></a>**D5. Same models as step 2, free ones first.** So Q1 and Q2 compare the same models. Temperature 0
+<a id="d5"></a>**D5. Same models as step 2, university-hosted ones first.** So Q1 and Q2 compare the same models. Temperature 0
 where allowed. The paid Claude models only with approval.
 
 <a id="d6"></a>**D6. 30 hand-written test questions, frozen before any LLM sees them.** 10 per level, by a fixed rule.

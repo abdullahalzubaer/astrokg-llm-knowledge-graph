@@ -11,7 +11,7 @@ runs/
 data/raw/
 data/papers.jsonl
 
-# LaTeX build files (report/report.pdf is kept)
+# LaTeX build files (report/technical_report.pdf is kept)
 report/*.aux
 report/*.log
 report/*.out
@@ -19,6 +19,7 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.bbl
 report/*.blg
+report/*.synctex.gz
 
 # interactive views, rebuilt by scripts/visualize.py
 graph/views/

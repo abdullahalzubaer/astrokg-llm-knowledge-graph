@@ -160,7 +160,7 @@ which experiment's data the paper **uses**, which it only **mentions**, what is 
 objects (sources). The server must answer in exactly this form (JSON mode); Pydantic checks it, and a bad answer
 is sent back once more. The vocabulary turns every spelling into one official name.
 
-**Who:** 8 models (6 free on university servers, 2 paid Claude) on the 250 test papers; the winner (Qwen3.6, free)
+**Who:** 8 models (6 open-weight on university servers, 2 paid Claude) on the 250 test papers; the winner (Qwen3.6, on a university server)
 then on the 800 train papers.
 
 **2b. We score it.** Only "uses" is compared with INSPIRE's label:
@@ -170,10 +170,10 @@ then on the 800 train papers.
 
 Baseline: plain text search for the names (no LLM).
 
-**What we found** (numbers: [report](../report/report.pdf)):
+**What we found** (numbers: [technical report](../report/technical_report.pdf)):
 - Text search finds almost everything but also counts every mention → low precision.
 - LLMs tell "used" from "mentioned" → higher precision and higher F1. That is their advantage.
-- The best models are about equal; Qwen3.6 was chosen: top F1 and free. The smallest model is worse than text search.
+- The best models are about equal; Qwen3.6 was chosen: top F1 and runs on a university server. The smallest model is worse than text search.
 - Rarely, an LLM names an experiment the text does not (KM3-230213A → KM3NeT, [B2](#b2)).
 
 **Weaknesses:** INSPIRE labels only the main experiment (some "wrong" extras are right); vocabulary and winner

@@ -21,8 +21,8 @@ One screen: what is done, what is open, what needs a decision. Plan: `RESEARCH.m
 - 97 % of papers name their own experiment in title or abstract (1,018 / 1,050): roughly the best recall possible.
 - 2/3 are conference papers (ICRC proceedings); 78 papers have more than one experiment label.
 - Q1 (`results/q1_extraction.csv`): LLMs beat text search through precision; top 6 models about equal
-  (overlapping intervals); best F1 Qwen3.6-35B (free) → chosen for the graph. 7 of 2,000 calls failed (loops, step 2 W1).
-- Q2 (`results/q2_questions.csv`): 4 free models 30/30 (DeepSeek-V4-Flash, Qwen3.6, qwen38-27b, Gemma4-31B),
+  (overlapping intervals); best F1 Qwen3.6-35B (university endpoint) → chosen for the graph. 7 of 2,000 calls failed (loops, step 2 W1).
+- Q2 (`results/q2_questions.csv`): 4 open-weight models 30/30 (DeepSeek-V4-Flash, Qwen3.6, qwen38-27b, Gemma4-31B),
   Claude Sonnet 5.5 29, gpt-oss-120b 27, Claude Haiku 5.5 26, Granite-3B 13. Ceiling: the test does not separate
   the top models. Most errors of the big models: right items plus an extra count column (W2); real errors on q26/q27.
 
@@ -33,6 +33,17 @@ None.
 ## Log (latest; older entries in `docs/log.md`)
 
 Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
+
+### 2026-11-30
+
+- **Technical report replaces the old report** — `report/technical_report.tex` (two-column acmart, 4 pages incl. the two prompts as appendix):
+  narrative (introduction, data and pipeline, Q1, Q2, limitations, conclusion), pipeline figure, Table 1 next to
+  the F1 figure, bold/underlined best and second best, intervals and endpoints in the captions, cost and speed
+  as text (no "free": university endpoints are not billed per token); short definitions of a few terms in
+  `docs/basics.md` (section 2).
+  `report/report.tex` and its PDF deleted; `make_report.py` writes only what this report uses; README and
+  step 2 doc link to `report/technical_report.pdf`.
+- **Demo wording** — Tech stack page: university endpoints instead of "(free)".
 
 ### 2026-11-29
 
