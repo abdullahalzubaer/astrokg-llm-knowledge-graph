@@ -36,6 +36,8 @@ from astrokg.view import (AK, MAX_PAPERS, answer_picture, kind, label, legend_ht
                           papers_behind)
 
 DEVELOPER = "Abdullah Al Zubaer"
+REPORT_URL = ("https://github.com/abdullahalzubaer/astrokg-llm-knowledge-graph/blob/main/"
+              "technical_report/technical_report.pdf")
 DEFAULT_MODEL = "gemma4-31b-it"                                      # 30/30 in Q2 and the fastest (~2 s)
 load_dotenv(ROOT / ".env")                                           # keys and ASTROKG_PUBLIC, if there is a .env
 PUBLIC = os.environ.get("ASTROKG_PUBLIC") == "1"                     # the online demo, or a clone with an OpenRouter key
@@ -228,9 +230,7 @@ def explore_page():
 
 def about_page():
     st.header("How it works")
-    detailed = st.toggle("Show details", value=False)
-    if not detailed:
-        st.markdown(f"""
+    st.markdown(f"""
 1. **Papers:** {n_papers:,} papers of 10 experiments from INSPIRE-HEP, with INSPIRE's experiment labels.
 2. **Extraction:** an LLM reads each title and abstract and returns, as validated JSON, the experiments whose data
    the paper uses, those it only mentions, and the sources it studies.
@@ -239,57 +239,10 @@ def about_page():
    read-only queries run.
 
 **Limits:** the graph is only as good as the extraction; names the graph does not have (typos, "M1") find nothing.
-""")
-    else:
-        q1 = pd.read_csv(ROOT / "results" / "q1_extraction.csv")
-        q2 = pd.read_csv(ROOT / "results" / "q2_questions.csv")
-        n_sources = sum(1 for _ in g.subjects(None, AK.Source))
-        best = q1[q1.method != "text search (baseline)"].sort_values("f1", ascending=False).iloc[0]
-        base = q1[q1.method == "text search (baseline)"].iloc[0]
 
-        st.subheader("1. Papers")
-        st.markdown(f"""
-{n_papers:,} papers from the INSPIRE-HEP API, 105 for each of 10 experiments (IceCube, KM3NeT, ANTARES, H.E.S.S.,
-MAGIC, VERITAS, HAWC, LHAASO, Pierre Auger, Fermi-LAT), 2016 or later. INSPIRE's curators label each paper with its
-experiment: these labels are the correct answers for measuring the LLMs. 250 papers are kept apart as a test set.
+Method, benchmarks and limitations: see the [technical report]({REPORT_URL}), or copy this address into your browser:
 """)
-        st.subheader("2. Extraction, and which LLM is best (Q1)")
-        st.markdown(f"""
-One LLM call per paper: instructions, title and abstract, and the required answer format (a JSON schema). The
-answer is checked (Pydantic); an invalid one is sent back with the error, at most twice. Experiment names are mapped
-onto a controlled vocabulary ("Fermi Large Area Telescope" → Fermi-LAT). Eight LLMs were scored on the 250 test papers
-against INSPIRE's labels, and compared with a plain text search for the experiment names. The best,
-**{short(best.method)}** (F1 {best.f1:.3f}), built the graph; the text search reaches {base.f1:.3f}: it finds almost
-every name but cannot tell a paper's own data from a mention.
-""")
-        st.dataframe(q1[["method", "precision", "recall", "f1"]]
-                     .assign(method=q1.method.map(short)).sort_values("f1", ascending=False), hide_index=True)
-
-        st.subheader("3. Knowledge graph")
-        st.markdown(f"""
-An RDF graph of {len(g):,} triples (subject – link – object), e.g. *paper – uses data from – MAGIC*,
-*paper – studies – Crab Nebula*, *MAGIC – detects – gamma rays*. Papers keep their INSPIRE address as ID, so anyone
-can look them up. Experiments form a controlled vocabulary (SKOS); the {n_sources} sky objects are unified with the
-SIMBAD catalogue ("Crab", "Crab Nebula" → one node). Saved as one Turtle file; no database server.
-""")
-        st.subheader("4. Questions → SPARQL, and which LLM writes the best queries (Q2)")
-        st.markdown(f"""
-The LLM gets a short description of the graph (its links, the 10 experiments, how to find a sky object by name),
-three example questions with their queries, and your question. Its query is checked before it runs: valid SPARQL,
-read-only, at most 60 s; on an error it is sent back, at most twice. Eight LLMs answered
-{int(q2.questions.iloc[0])} test questions written in advance (easy / medium / hard). Both the LLM's query and a
-hand-written correct query are run, and their answers compared (execution accuracy).
-""")
-        st.dataframe(q2[["model", "correct", "easy", "medium", "hard"]]
-                     .assign(model=q2.model.map(short)), hide_index=True)
-
-        st.subheader("Limits")
-        st.markdown("""
-- The graph is only as good as the extraction (Q1), and abstracts only, no full text.
-- INSPIRE labels a paper's main experiment only, so the measured precision is too low rather than too high.
-- The 30 test questions are self-written and too easy to rank the strong models.
-- Names the graph does not have (typos, other names such as "M1") find nothing; the page suggests close spellings.
-""")
+    st.code(REPORT_URL, language=None, wrap_lines=True)
 
 
 def paper_page():
@@ -408,6 +361,10 @@ with st.sidebar:
                "Ask it in plain English, or explore it as a network.")
     for pg in pages:
         st.page_link(pg)
+    st.link_button("Read the technical report (PDF)", REPORT_URL, icon=":material/description:", width="stretch",
+                   help="Method, results with 95 % intervals, errors and limitations.")
+    st.caption("Or copy this address into your browser:")
+    st.code(REPORT_URL, language=None, wrap_lines=True)                # plain URL with a copy icon
     st.divider()
     c1, c2 = st.columns(2)
     c1.metric("Papers", f"{n_papers:,}")
