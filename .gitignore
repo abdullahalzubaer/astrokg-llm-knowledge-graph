@@ -11,15 +11,15 @@ runs/
 data/raw/
 data/papers.jsonl
 
-# LaTeX build files (report/technical_report.pdf is kept)
-report/*.aux
-report/*.log
-report/*.out
-report/*.fls
-report/*.fdb_latexmk
-report/*.bbl
-report/*.blg
-report/*.synctex.gz
+# LaTeX build files (technical_report/technical_report.pdf is kept)
+technical_report/*.aux
+technical_report/*.log
+technical_report/*.out
+technical_report/*.fls
+technical_report/*.fdb_latexmk
+technical_report/*.bbl
+technical_report/*.blg
+technical_report/*.synctex.gz
 
 # interactive views, rebuilt by scripts/visualize.py
 graph/views/

@@ -1,9 +1,9 @@
-"""Write every number of the technical report from results/ and data/: report/generated/*.tex, the figure, and the
+"""Write every number of the technical report from results/ and data/: technical_report/generated/*.tex, the figure, and the
 results table in README.md.
 
-The report (report/technical_report.tex) types no number by hand: it uses the macros and tables written here.
+The report (technical_report/technical_report.tex) types no number by hand: it uses the macros and tables written here.
 
-    .venv/bin/python scripts/make_report.py && cd report && latexmk -pdf technical_report.tex
+    .venv/bin/python scripts/make_report.py && cd technical_report && latexmk -pdf technical_report.tex
 """
 
 import csv
@@ -17,7 +17,7 @@ import yaml
 
 from astrokg.llm import ENDPOINTS_FILE, ROOT
 
-GEN = ROOT / "report" / "generated"
+GEN = ROOT / "technical_report" / "generated"
 BASELINE = "text search (baseline)"
 
 # chart tokens (dataviz reference palette, light mode: print)

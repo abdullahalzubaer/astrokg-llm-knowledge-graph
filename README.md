@@ -12,7 +12,7 @@ questions per visitor)
 ## Results at a glance
 
 Q1: does the LLM find the experiments whose data a paper uses (F1 against INSPIRE's labels)? Q2: does the LLM turn a
-question into a SPARQL query with the correct answer? Details, intervals and costs: technical report [`report/technical_report.pdf`](report/technical_report.pdf).
+question into a SPARQL query with the correct answer? Details, intervals and costs: technical report [`technical_report/technical_report.pdf`](technical_report/technical_report.pdf).
 
 <!-- results:start (scripts/make_report.py) -->
 | Method | Q1: F1 (experiments) | Q2: correct answers (of 30) |

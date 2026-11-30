@@ -170,7 +170,7 @@ then on the 800 train papers.
 
 Baseline: plain text search for the names (no LLM).
 
-**What we found** (numbers: [technical report](../report/technical_report.pdf)):
+**What we found** (numbers: [technical report](../technical_report/technical_report.pdf)):
 - Text search finds almost everything but also counts every mention → low precision.
 - LLMs tell "used" from "mentioned" → higher precision and higher F1. That is their advantage.
 - The best models are about equal; Qwen3.6 was chosen: top F1 and runs on a university server. The smallest model is worse than text search.

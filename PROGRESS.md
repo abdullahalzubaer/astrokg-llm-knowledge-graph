@@ -36,13 +36,13 @@ Format: `### YYYY-MM-DD`, newest first; `**HH:MM** **Title** — what was done`.
 
 ### 2026-11-30
 
-- **Technical report replaces the old report** — `report/technical_report.tex` (two-column acmart, 4 pages incl. the two prompts as appendix):
+- **Technical report replaces the old report** — `technical_report/technical_report.tex` (two-column acmart, 4 pages incl. the two prompts as appendix):
   narrative (introduction, data and pipeline, Q1, Q2, limitations, conclusion), pipeline figure, Table 1 next to
   the F1 figure, bold/underlined best and second best, intervals and endpoints in the captions, cost and speed
   as text (no "free": university endpoints are not billed per token); short definitions of a few terms in
   `docs/basics.md` (section 2).
   `report/report.tex` and its PDF deleted; `make_report.py` writes only what this report uses; README and
-  step 2 doc link to `report/technical_report.pdf`.
+  step 2 doc link to `technical_report/technical_report.pdf`. Folder `report/` renamed to `technical_report/`.
 - **Demo wording** — Tech stack page: university endpoints instead of "(free)".
 
 ### 2026-11-29
