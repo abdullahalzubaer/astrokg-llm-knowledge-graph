@@ -362,7 +362,7 @@ with st.sidebar:
     for pg in pages:
         st.page_link(pg)
     st.link_button("Read the technical report (PDF)", REPORT_URL, icon=":material/description:", width="stretch",
-                   help="Method, results with 95 % intervals, errors and limitations.")
+                   help="Method, results, errors and limitations.")
     st.caption("Or copy this address into your browser:")
     st.code(REPORT_URL, language=None, wrap_lines=True)                # plain URL with a copy icon
     st.divider()
