@@ -1,0 +1,28 @@
+# Keeps the live demo (astrokg.streamlit.app) awake: Streamlit Community Cloud puts an app to sleep after
+# 12 hours without visitors. Every 6 hours a headless browser opens the app (and clicks the wake-up button if it
+# is asleep): up to 3 tries, 5 minutes apart, stopping at the first success. Needs no secrets.
+name: Keep the demo awake
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"      # 00:17, 06:17, 12:17, 18:17 UTC (GitHub may start a few minutes late)
+  workflow_dispatch:             # "Run workflow" button on GitHub, for a manual test
+
+permissions:
+  contents: read
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright==1.65.2
+          python -m playwright install --with-deps chromium
+      - name: Open the app
+        run: python scripts/keep_awake.py --attempts 3 --wait 300
