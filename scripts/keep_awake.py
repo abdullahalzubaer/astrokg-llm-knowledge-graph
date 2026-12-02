@@ -3,7 +3,7 @@
 Streamlit Community Cloud puts an app to sleep after 12 hours without visitors. A plain HTTP request only loads
 the page shell, so this script opens the app in a real (headless) browser. If the app is already asleep, it clicks
 the wake-up button (fallback). It tries up to ATTEMPTS times, WAIT seconds apart, and stops at the first success.
-Run by .github/workflows/keep-awake.yml every 6 hours; needs no keys.
+Run by .github/workflows/keep-awake.yml every hour; needs no keys.
 
     python scripts/keep_awake.py [--attempts 3] [--wait 300]
 """

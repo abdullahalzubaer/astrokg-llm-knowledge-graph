@@ -1,11 +1,12 @@
 # Keeps the live demo (astrokg.streamlit.app) awake: Streamlit Community Cloud puts an app to sleep after
-# 12 hours without visitors. Every 6 hours a headless browser opens the app (and clicks the wake-up button if it
+# 12 hours without visitors. Every hour a headless browser opens the app (and clicks the wake-up button if it
 # is asleep): up to 3 tries, 5 minutes apart, stopping at the first success. Needs no secrets.
 name: Keep the demo awake
 
 on:
   schedule:
-    - cron: "17 */6 * * *"      # 00:17, 06:17, 12:17, 18:17 UTC (GitHub may start a few minutes late)
+    - cron: "17 * * * *"        # every hour at :17 UTC; GitHub may start a run late or skip it, so
+                                 # hourly runs keep the app awake even when several are dropped
   workflow_dispatch:             # "Run workflow" button on GitHub, for a manual test
 
 permissions:
