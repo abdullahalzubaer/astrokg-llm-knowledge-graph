@@ -188,6 +188,9 @@ def ask_page():
                              placeholder="e.g. Which experiments have papers on the Crab Nebula?")
     if PUBLIC:
         model = st.selectbox("Model", PUBLIC_MODELS, format_func=lambda m: m.removesuffix("-openrouter"))
+        st.caption(f"The models run via OpenRouter, a paid service, so this demo has limits: {MAX_PER_VISITOR} new "
+                   f"questions per visitor and {MAX_PER_HOUR} per hour for everyone, each under {MAX_CHARS} "
+                   "characters. Questions already answered cost nothing and do not count.")
     else:
         models = list_models()
         model = st.selectbox("Model", models, index=models.index(DEFAULT_MODEL))
