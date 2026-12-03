@@ -130,6 +130,13 @@ records carry experiment labels made by people, so we get correct answers withou
 | NASA ADS | needs an API key; how complete its instrument tags are was not checked |
 | OpenAlex / Semantic Scholar | only broad topics, no experiment labels |
 
+<a id="d1b"></a>**Why these 10 experiments.** A practical choice, not a fixed rule. They cover all three
+messengers (neutrinos: IceCube, KM3NeT, ANTARES; gamma rays: H.E.S.S., MAGIC, VERITAS, HAWC, LHAASO, Fermi-LAT;
+cosmic rays: Pierre Auger); each is a large collaboration whose papers INSPIRE labels, so every paper has a correct
+answer; 10 × 105 papers give a balanced test set of 250 that is cheap to run for every model; and the name list
+(`vocab/experiments.yaml`) stays small enough to check by hand. More experiments can be added: fetch their papers,
+add their names to the vocabulary, rerun steps 2 and 3.
+
 <a id="d2"></a>**D2. Why search per collaboration.** Most papers have no experiment label (0 of 100 recent
 astro-ph.HE papers; 143 of 4,580 from 2022). Papers written by a collaboration almost always have one ([W1](#w1)).
 

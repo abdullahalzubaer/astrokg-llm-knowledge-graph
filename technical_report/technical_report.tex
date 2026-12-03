@@ -153,7 +153,7 @@ list,\footnote{\label{fn:vocab}Written with Claude Opus 5.5 in Claude Code and e
 (Section~\ref{sec:limits}).} matched exactly, without an LLM, after simple clean-up (lower case, no hyphens, generic words such as ``neutrino'' and
 detector numbers such as ``ORCA6'' removed; for a name like ``High-Altitude Water Cherenkov (HAWC) observatory'', the short name in brackets,
 ``HAWC'', is also tried). Names
-outside the list are kept as other experiments.
+outside the list (e.g.\ Swift) are left out, so the graph covers these 10 experiments only.
 
 \paragraph{Knowledge graph.} The graph should be readable by others and by standard tools, so it uses the standards
 for research data rather than a custom database: RDF (built with rdflib), each paper identified by its INSPIRE

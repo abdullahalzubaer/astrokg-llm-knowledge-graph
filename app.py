@@ -32,6 +32,7 @@ from rdflib.namespace import DCTERMS
 
 from astrokg.llm import ROOT, list_models
 from astrokg.sparql import ask, build_agent, is_empty, load_graph, suggest_names
+from astrokg.vocab import load_experiments
 from astrokg.view import (AK, MAX_PAPERS, answer_picture, kind, label, legend_html, neighbourhood,
                           papers_behind)
 
@@ -154,12 +155,29 @@ def short(model: str) -> str:
 
 g = graph()
 n_papers = sum(1 for _ in g.subjects(None, AK.Paper))
+EXPERIMENTS = ", ".join(load_experiments())                       # the 10 experiments the graph knows
 
 
 def ask_page():
     st.header("Ask")
     st.write(f"Ask {n_papers:,} astroparticle physics papers (INSPIRE-HEP) in plain English. An LLM read every "
              "abstract and built a knowledge graph; another LLM turns your question into a database query (SPARQL).")
+    st.write(f"It knows 10 experiments ({EXPERIMENTS}), the sky objects the papers study, and each paper's year "
+             "and title.")
+    with st.expander("What can I ask?"):
+        st.markdown("""
+**You can ask about**
+- papers by year, and which of the 10 experiments' data they use or only mention
+- the sky objects the papers study (e.g. Crab Nebula, TXS 0506+056)
+- which messenger each experiment detects (neutrinos, gamma rays, cosmic rays)
+- combinations and counts of these, e.g. sky objects studied with both MAGIC and Fermi-LAT data
+
+**It cannot answer**
+- other experiments (e.g. Swift, CTA) or papers outside these {n:,}
+- what a paper found: results, numbers, methods
+- authors, institutes, citations or journals
+- the text of the abstracts, or facts about sky objects (position, distance, type)
+""".replace("{n:,}", f"{n_papers:,}"))
     cols = st.columns(len(EXAMPLES))
     for col, example in zip(cols, EXAMPLES):
         if col.button(example, width="stretch"):
@@ -195,6 +213,8 @@ def ask_page():
                 for name, close in suggest_names(row["query"], g).items():
                     st.warning(f'The graph has no name "{name}".'
                                + (f" Did you mean: {', '.join(close)}?" if close else ""))
+                st.info("No result. AstroKG only knows the 10 experiments and the sky objects in these papers; "
+                        "see \"What can I ask?\" above.")
         with st.expander(f"SPARQL query by {model} ({row['seconds']} s, {row['retries']} retries)"):
             st.code(row["query"], language="sparql")
 
