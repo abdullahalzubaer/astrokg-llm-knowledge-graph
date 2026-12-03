@@ -71,8 +71,8 @@ only, because it uses the university keys.
 questions; with a new event loop per question they belonged to a closed loop and every second question failed
 ("Event loop is closed"). Abstracts are LaTeX: `~` (a space in LaTeX) is converted, else Markdown strikes text out.
 
-<a id="d11"></a>**D11. Public mode, cost-capped.** Online (`ASTROKG_PUBLIC=1`): three Q2 models via OpenRouter, gemma4-31b-it (default: 30/30, fastest, about $0.0002 per
-question), Qwen3.6-35B (30/30, built the graph, about $0.002) and gpt-oss-120b (27/30); one key and a $5 credit limit; valid answers cached (a repeated question costs nothing); at most 20 new questions per visitor and 300 per hour; questions up to 300
+<a id="d11"></a>**D11. Public mode, cost-capped.** Online (`ASTROKG_PUBLIC=1`): seven of the eight Q2 models via OpenRouter, the same versions as in the benchmark: gemma4-31b-it (default: 30/30, fastest, about $0.0002 per
+question), Qwen3.6-35B (30/30, built the graph, about $0.002), Qwen3.8-27B (30/30, about $0.001), DeepSeek-V4-Flash-0731 (30/30, about $0.0002), gpt-oss-120b (27/30), Claude Sonnet 5.5 (29/30, about $0.0035, the most expensive) and Claude Haiku 5.5 (26/30, about $0.0002); Granite-4.1-3B is not on OpenRouter (added 2026-12-03, prices checked that day); one key and a $5 credit limit; valid answers cached (a repeated question costs nothing); at most 20 new questions per visitor and 300 per hour; questions up to 300
 characters.
 
 ## Weaknesses

@@ -63,7 +63,7 @@ printf 'ASTROKG_PUBLIC=1\nastrokg_demo_openrouter_api=YOUR_OPENROUTER_KEY\n' > .
 ```
 
 The Ask page needs an LLM: with an [OpenRouter key](https://openrouter.ai/keys) in `.env` (never committed) it uses
-the same three models as the live demo, at well under one cent per question. Without a key the other pages still
+the same seven models as the live demo, at well under one cent per question. Without a key the other pages still
 work. The graph (`graph/astrokg.ttl`) and the results are in the repo, so nothing has to be rebuilt. The other
 endpoints in [`endpoints.yaml`](endpoints.yaml) are the ones used for the benchmarks.
 

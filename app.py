@@ -7,7 +7,7 @@ The graph is the Turtle file from step 3; no database server.
 
     .venv/bin/streamlit run app.py
 
-Public mode (ASTROKG_PUBLIC=1, a secret on Streamlit Community Cloud, or a line in .env): three models via OpenRouter
+Public mode (ASTROKG_PUBLIC=1, a secret on Streamlit Community Cloud, or a line in .env): seven models via OpenRouter
 with their own capped key, answers cached, a question limit per visitor and per hour (docs/step7_demo.md, D11).
 """
 
@@ -43,7 +43,9 @@ DEFAULT_MODEL = "gemma4-31b-it"                                      # 30/30 in 
 load_dotenv(ROOT / ".env")                                           # keys and ASTROKG_PUBLIC, if there is a .env
 PUBLIC = os.environ.get("ASTROKG_PUBLIC") == "1"                     # the online demo, or a clone with an OpenRouter key
 # public models: Q2 models via OpenRouter, demo key ($5 cap); the first is the default
-PUBLIC_MODELS = ["gemma4-31b-it-openrouter", "qwen3.6-35b-a3b-openrouter", "gpt-oss-120b-openrouter"]
+PUBLIC_MODELS = ["gemma4-31b-it-openrouter", "qwen3.6-35b-a3b-openrouter", "qwen3.8-27b-openrouter",  # report's
+                 "deepseek-v4-flash-0731-openrouter", "gpt-oss-120b-openrouter",               # models except
+                 "claude-sonnet-5.5-openrouter", "claude-haiku-5.5-openrouter"]                # Granite (not on OpenRouter)
 MAX_PER_VISITOR, MAX_PER_HOUR, MAX_CHARS = 20, 300, 300
 EXAMPLES = [
     "Which experiments have papers on the Crab Nebula?",
