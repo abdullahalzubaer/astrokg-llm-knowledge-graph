@@ -114,7 +114,9 @@ case. Experiments have only 10 names, so they are listed and used directly (`exp
 
 <a id="d3"></a>**D3. Only reading queries.** Before running, rdflib parses the query; anything that is not a `SELECT`
 (e.g. delete or insert) is refused. The graph cannot be changed by an LLM, which also matters for the public demo
-(step 7).
+(step 7). Also refused, since 2026-12-03: `SERVICE <url>` and `FROM <url>`, which would make the server
+fetch data from other web addresses (rdflib really sends the request), and answers of more than 5,000 rows
+(memory). None of the 30 test questions or the stored model queries needs them (`tests/test_sparql_safety.py`).
 
 <a id="d4"></a>**D4. Up to two retries with the error message, as in step 2.** Invalid SPARQL, not a SELECT, or
 running longer than 60 s → the error is sent back and the LLM tries again (at most 3 calls). Only errors trigger a

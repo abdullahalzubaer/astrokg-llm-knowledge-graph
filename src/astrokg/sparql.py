@@ -5,6 +5,7 @@ Used by scripts/04_ask.py (one question) and the benchmark 4b (all questions).
 
 import asyncio
 import difflib
+import itertools
 import multiprocessing
 import re
 import time
@@ -14,12 +15,14 @@ from pydantic_ai.exceptions import UnexpectedModelBehavior
 from pydantic_ai.messages import ModelResponse, TextPart
 from rdflib import SKOS, Graph, Literal, URIRef
 from rdflib.plugins.sparql import prepareQuery
+from rdflib.plugins.sparql.parserutils import CompValue
 
 from astrokg.llm import ROOT, build_model
 
 GRAPH = ROOT / "graph" / "astrokg.ttl"
 MAX_RETRIES = 2                                                      # D4: two more tries after an invalid query, as in step 2
 QUERY_TIMEOUT_S = 60                                                 # a query running longer counts as an error
+MAX_ROWS = 5000                                                      # a larger answer counts as an error (memory)
 
 
 def load_graph() -> Graph:
@@ -33,11 +36,25 @@ def extract_query(text: str) -> str:
     return (m.group(1) if m else text).strip()
 
 
+def _parts(node):
+    """Every part of a parsed query (rdflib's CompValue tree)."""
+    yield node
+    children = node.values() if isinstance(node, dict) else node if isinstance(node, (list, tuple)) else ()
+    for child in children:
+        if isinstance(child, (dict, list, tuple)):
+            yield from _parts(child)
+
+
 def check(query: str, g: Graph):
-    """Parse the query; refuse anything that is not a SELECT (D3). Raises an exception if invalid."""
+    """Parse the query; refuse anything that is not a SELECT (D3), and anything that would make the server fetch
+    other data from the web: SERVICE <url> (rdflib really sends the request) and FROM <url>. Raises if invalid."""
     prepared = prepareQuery(query, initNs=dict(g.namespaces()))
     if prepared.algebra.name != "SelectQuery":
         raise ValueError(f"only SELECT queries are allowed, this is a {prepared.algebra.name}")
+    if prepared.algebra.get("datasetClause"):
+        raise ValueError("FROM is not allowed: query the graph itself")
+    if any(isinstance(n, CompValue) and n.name == "ServiceGraphPattern" for n in _parts(prepared.algebra)):
+        raise ValueError("SERVICE is not allowed: query the graph itself")
     return prepared
 
 
@@ -51,7 +68,10 @@ def run_query(query: str, g: Graph) -> tuple[list[str], list[tuple]]:
     def child():
         try:
             result = g.query(prepared)
-            send.send((True, ([str(v) for v in result.vars], [tuple(r) for r in result])))
+            rows = [tuple(r) for r in itertools.islice(result, MAX_ROWS + 1)]
+            if len(rows) > MAX_ROWS:
+                raise ValueError(f"the answer has more than {MAX_ROWS} rows; count or group the results instead")
+            send.send((True, ([str(v) for v in result.vars], rows)))
         except Exception as exc:
             send.send((False, f"{type(exc).__name__}: {exc}"))
 
