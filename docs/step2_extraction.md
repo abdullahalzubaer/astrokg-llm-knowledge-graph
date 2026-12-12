@@ -83,7 +83,7 @@ the server forces the answer into it. Pydantic then checks it and, if invalid, p
 asks again. pydantic-ai's default would use tool calling instead; NativeOutput is real JSON mode.
 
 <a id="d5"></a>**D5. Experiments as free text, messengers as a fixed list.** Experiment names are open (the model may
-write "Swift" or "XMM-Newton"), then mapped onto the vocabulary; names outside it are kept as "other". Messengers
+write "Swift" or "XMM-Newton"), then mapped onto the vocabulary; names outside it are left out, so the graph covers our 10 experiments only. Messengers
 are a closed list of 4 values. This difference matters: only the closed list caused failures ([W1](#w1)).
 
 <a id="d6"></a>**D6. Temperature 0 where allowed.** Same answer every run as far as possible. The Claude models reject

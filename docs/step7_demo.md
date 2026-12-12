@@ -25,7 +25,7 @@ shows what steps 1–4 built and measured.
 | Ask | example questions or your own → answer table (CSV download), the LLM's SPARQL query, the papers behind the answer (links to INSPIRE), a picture of them ([D3](#d3)–[D5](#d5)) |
 | Explore the graph | one source or experiment, its papers and what they link to, as a network |
 | Paper inspector | one paper: abstract, experiments by the LLM next to INSPIRE's label, sky objects with SIMBAD links, the raw LLM answer ([D6](#d6)) |
-| How it works | steps 1–4 in 5 lines; "Show details": each step with the Q1 and Q2 tables |
+| How it works | steps 1–4 in short, the limits, and the link to the technical report (method, benchmarks, limitations) |
 | Tech stack | each tool and what it is used for |
 | Left side | what AstroKG is, the pages, the graph in numbers, the developer, "Download the graph (Turtle)" ([D7](#d7)) |
 
@@ -99,7 +99,7 @@ to an experiment. The query is shown, so this is visible, not hidden.
 | Hosting | Streamlit Community Cloud (free), built from this GitHub repo: `app.py`, `requirements.txt` |
 | Secrets | `ASTROKG_PUBLIC = "1"` and `astrokg_demo_openrouter_api`, entered in the cloud's secrets form, never in git |
 | LLM key | a separate OpenRouter key with a $5 credit limit; never the university keys |
-| Models | gemma4-31b-it (default), Qwen3.6-35B, gpt-oss-120b, via OpenRouter ([D11](#d11)) |
+| Models | seven of the eight benchmarked models via OpenRouter, gemma4-31b-it the default; Granite is not on OpenRouter ([D11](#d11)) |
 | Cost guard | answer cache, 20 questions per visitor, 300 per hour ([D11](#d11)) |
 
 Hugging Face Spaces was the first plan, but it now needs a paid plan for Python apps.
