@@ -155,13 +155,50 @@ detector numbers such as ``ORCA6'' removed; for a name like ``High-Altitude Wate
 ``HAWC'', is also tried). Names
 outside the list (e.g.\ Swift) are left out, so the graph covers these 10 experiments only.
 
-\paragraph{Knowledge graph.} The graph should be readable by others and by standard tools, so it uses the standards
-for research data rather than a custom database: RDF (built with rdflib), each paper identified by its INSPIRE
-address, the experiment vocabulary written in SKOS,\footnote{SKOS: \url{https://www.w3.org/2004/02/skos/}} and source names unified with the SIMBAD astronomical
-database,\footnote{SIMBAD: \url{https://simbad.cds.unistra.fr/simbad/}}
-so that ``Crab'' and ``Crab Nebula'' become one node with one identifier and a question finds all papers on it,
-whatever spelling they use. The graph holds the answers of the best model in Q1 (\qOneBestModel) for all \nPapers{}
-papers.
+\paragraph{Knowledge graph.} A question like ``which papers use IceCube data on the Crab Nebula?'' combines facts from many papers: the
+experiments whose data each paper uses and the sources it studies. To answer it exactly and show the papers behind
+each answer, these facts must be joined wherever papers name the same experiment or source, whatever spelling they
+use. They should also be extracted once and then queried many times without an LLM reading the abstracts again, and
+be readable by others and by standard tools. We therefore store them as a knowledge graph (Figure~\ref{fig:kg}):
+papers, experiments and sources are nodes, and each fact is a link between two of them (a paper \emph{uses data from}
+an experiment, a paper \emph{studies} a source). It uses the standards for research data rather than a custom
+database: RDF (built with rdflib), each paper identified by its INSPIRE address, the experiment vocabulary written in
+SKOS,\footnote{SKOS: \url{https://www.w3.org/2004/02/skos/}} and source names unified with the SIMBAD astronomical
+database,\footnote{SIMBAD: \url{https://simbad.cds.unistra.fr/simbad/}} so that ``Crab'' and ``Crab Nebula'' become
+one node with one identifier. The graph holds the answers of the best model in Q1 (\qOneBestModel) for all
+\nPapers{} papers.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=4pt]},
+    n/.style={draw, align=center, inner sep=2.5pt, minimum height=6mm},
+    paper/.style={n, rounded corners=6pt, fill=gray!12},
+    exp/.style={n, fill=blue!10},
+    src/.style={n, fill=orange!20},
+    msg/.style={n, rounded corners=1pt, fill=green!12},
+    lab/.style={font=\tiny\itshape, fill=white, inner sep=1pt}]
+  \node[src]   (crab)  at (0, 1.55)   {Crab Nebula\\(SIMBAD: M 1)};
+  \node[paper] (p1)    at (-2.0, 0.35) {paper 2635561};
+  \node[paper] (p2)    at (2.0, 0.35)  {paper 1897515};
+  \node[exp]   (magic) at (-2.6, -1.0) {MAGIC};
+  \node[exp]   (hawc)  at (0.9, -1.0)  {HAWC};
+  \node[exp]   (hess)  at (2.9, -1.0)  {H.E.S.S.};
+  \node[msg]   (gamma) at (0.2, -2.1)  {gamma ray};
+  \draw[->] (p1) -- node[lab] {studies} (crab);
+  \draw[->] (p2) -- node[lab] {studies} (crab);
+  \draw[->] (p1) -- node[lab] {uses data from} (magic);
+  \draw[->] (p2) -- node[lab] {uses data from} (hawc);
+  \draw[->, dashed] (p2) -- node[lab] {mentions} (hess);
+  \draw[->, gray] (magic) -- node[lab] {detects} (gamma);
+  \draw[->, gray] (hawc) -- node[lab] {detects} (gamma);
+  \draw[->, gray] (hess) -- (gamma);
+\end{tikzpicture}
+\Description{Two papers link to the shared Crab Nebula node (studies), to MAGIC and HAWC (uses data from) and to
+H.E.S.S. (mentions); the three experiments link to gamma ray (detects).}
+\caption{A small part of the knowledge graph. Both papers study the Crab Nebula, so they share one node; the links
+from experiments to messengers (grey) come from the hand-made vocabulary.}
+\label{fig:kg}
+\end{figure}
 
 \paragraph{Questions in plain English.} Few physicists write SPARQL, the query language for RDF. An LLM therefore
 receives a short description of the graph (its links, the \nExperiments{} experiment identifiers, how to find a
