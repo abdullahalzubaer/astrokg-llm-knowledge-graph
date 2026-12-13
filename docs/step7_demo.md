@@ -36,7 +36,7 @@ shows what steps 1–4 built and measured.
 ```
 question → LLM writes SPARQL (step 4 prompt) → checked: valid, read-only, ≤ 60 s; error → up to 2 retries   [D2]
 → answer table; empty? "Did you mean ...?"
-→ papers behind the answer: the papers it lists, else papers linked to what the question names and returns [D4] [W1]
+→ papers behind the answer: the papers it lists or counts, else papers linked to what the question names and returns [D4] [W1]
 → picture of those papers (≤ 150, else a note)                                                            [D5]
 ```
 
@@ -78,8 +78,9 @@ characters.
 ## Weaknesses
 
 <a id="w1"></a>**W1. "Papers behind the answer" is a rule of thumb.** Exact when the answer lists papers (e.g. "which papers
-use neutrino data?") and for questions like "experiments with papers on the Crab"; approximate for others (counts,
-vocabulary questions).
+use neutrino data?"), for counts of papers (the model's query is rerun with the count replaced by the list of
+counted papers, e.g. 1 paper, not all 210 IceCube or KM3NeT papers) and for questions like "experiments with papers on
+the Crab"; approximate for others (counts of sources, vocabulary questions).
 
 <a id="w2"></a>**W2. Only 588 of 1,050 abstracts are shown.** INSPIRE's terms allow republishing abstracts from
 arXiv and CERN only (step 1, D12); for the others the page links to INSPIRE. The app uses only these also locally, so

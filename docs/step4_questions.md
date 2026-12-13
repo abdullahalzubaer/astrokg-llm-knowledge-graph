@@ -72,7 +72,7 @@ SELECT ?exp (COUNT(?paper) AS ?n) WHERE {          # give me: experiment, number
 for each model:                                                         [D5]
   for each test question:                                               [D6]
     4a → the LLM's answer (empty if all 3 tries fail)
-    compare with the answer of the hand-written correct query           [D7] [D8]
+    compare with the answer of the correct query (written with Claude)           [D7] [D8]
   share of questions answered correctly, overall and per level; also: valid queries, retries, seconds   [D9]
 write results/q2_questions.csv
 ```
@@ -126,16 +126,16 @@ questions that needed a retry is reported. The query runs in a separate process 
 <a id="d5"></a>**D5. Same models as step 2, university-hosted ones first.** So Q1 and Q2 compare the same models. Temperature 0
 where allowed. The paid Claude models only with approval.
 
-<a id="d6"></a>**D6. 30 hand-written test questions, frozen before any LLM sees them.** 10 per level, by a fixed rule.
+<a id="d6"></a>**D6. 30 test questions written with Claude's help, frozen before any LLM sees them.** 10 per level, by a fixed rule.
 Hurdles: finding a source by name, counting per group, excluding something, a top list, going on from a paper's
 experiment to its messenger. Easy = none, medium = one, hard = two or more, or a hard pattern (two chains of links that
 must meet, "not" / "no", "at least N"). Scores per level show *where* models fail. Each correct query is checked three
 ways: it runs and gives a non-empty answer (an empty answer would also be "matched" by a broken query); its answer
 equals a second count in plain Python from the raw files, without graph or SPARQL; a few answers are read against the
 paper titles. Top lists have no tie at the cut. Written first and versioned (`q2_v1.yaml`), so the questions are not
-adjusted to what the LLMs do well (step 2, W2). The owner checks them before the first run.
+adjusted to what the LLMs do well (step 2, W2). The owner is not a physicist and did not check them; the independent count is the check.
 
-<a id="d7"></a>**D7. The correct answer comes from the same graph.** The hand-written query runs on the same file.
+<a id="d7"></a>**D7. The correct answer comes from the same graph.** The correct query runs on the same file.
 Q2 thus measures only *query writing*; whether the graph's facts are true is Q1's job.
 
 <a id="d8"></a>**D8. Execution accuracy.** Both answers are compared as sets of rows: row order
@@ -175,8 +175,9 @@ is meant, and show the match to the user. That changes the prompt, so the benchm
 get worse queries.
 
 <a id="w6"></a>**W6. Test written with an LLM's help.** The questions and correct queries are written with Claude Opus 5.5 (effort high) in Claude Code, and two
-tested models are Claude models; the test may follow Claude's style. Mitigation: the owner checks every question
-before any model runs, every correct query is run and its answer read, all models get the same prompt, and the
+tested models are Claude models; the test may follow Claude's style. Mitigation: every correct query is run and checked against an independent
+count in plain Python from the raw files (all 30 agree), before any model runs; no domain expert has checked the
+questions yet (next step); all models get the same prompt, and the
 report says so. This is not "LLM as a judge": the LLM sets the test once; the scoring is a script ([D8](#d8)).
 
 ---
@@ -194,7 +195,7 @@ the graph's internal address for them.
 
 **Safety:** only reading queries are run; the LLM cannot change the graph.
 
-**How we check it (Q2):** 30 test questions (10 easy, 10 medium, 10 hard), each with a correct query written by hand. We run the LLM's query
+**How we check it (Q2):** 30 test questions (10 easy, 10 medium, 10 hard), each with a correct query written with Claude's help. We run the LLM's query
 and the correct one and compare the **answers**, not the query text. Several LLMs, same as in step 2.
 
 **Limits:** few questions, written by us; if the graph has a wrong fact, a perfect query still gives a wrong answer.

@@ -2,8 +2,8 @@
 
 Every correct query must (1) run, (2) give a non-empty answer, and (3) give the same answer as a second,
 independent count in plain Python straight from the raw files (LLM answers, papers, SIMBAD cache, vocabulary), with
-no graph and no SPARQL. Top lists must have no tie at the cut. Prints each question with its answer, for the
-owner's check. Free, offline.
+no graph and no SPARQL. Top lists must have no tie at the cut. Prints each question with its answer, so it
+can be read. Free, offline.
 
     .venv/bin/python scripts/04_check_questions.py
 """

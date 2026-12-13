@@ -17,7 +17,7 @@ language, an LLM turns them into database queries; every LLM step is measured ag
 | 2b | script | LLM answer vs INSPIRE label → precision / recall / F1 per model, and a text search (Ctrl+F, no LLM) as baseline → choose the best model | done |
 | 3 | script (rdflib) | best model's answers for all papers → RDF knowledge graph: facts as triples (Paper, Experiment, Messenger, Source); vocabulary as SKOS | done |
 | 4a | **LLM** | question in plain language + description of the graph → SPARQL query → run on the graph → answer | done |
-| 4b | script | LLM's answer vs the answer of a hand-written correct query (30 questions, 8 models) | done |
+| 4b | script | LLM's answer vs the answer of a correct query written with Claude (30 questions, 8 models) | done |
 | 5 | small LLM | QLoRA fine-tune of a 1.5B model on the step 2 answers; scored like 2b | future work |
 
 **Why an LLM and a graph, not text search?** Text search plus a little code can count names, but:
@@ -53,7 +53,7 @@ Step 4a  question: "Which experiments have papers on the Crab Nebula?"
                                   FILTER(LCASE(STR(?l)) = "crab nebula")      find the source by its name
                                   ?p ak:studies ?s ; ak:usesDataFrom ?e }
          answer: 8 experiments (MAGIC, LHAASO, Fermi-LAT, ...); this paper is one of MAGIC's
-Step 4b  same answer as the hand-written query? → correct
+Step 4b  same answer as the correct query? → correct
 ```
 
 ## Manual vs automatic

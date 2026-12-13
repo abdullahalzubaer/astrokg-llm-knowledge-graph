@@ -1,8 +1,8 @@
 """Interactive pictures of parts of the graph (pyvis), used by scripts/visualize.py and the demo app (app.py).
 
 Two pictures: the neighbourhood of one source or experiment (its papers and what they link to), and the papers
-behind an answer (the papers the answer lists, or else the papers that link what the question names to what the
-answer returns).
+behind an answer (the papers the answer lists or counts, or else the papers that link what the question names to
+what the answer returns).
 """
 
 import html
@@ -101,13 +101,31 @@ def nodes_in_answer(rows, g: Graph) -> set:
     return found
 
 
+def counted_papers(query: str, g: Graph) -> set:
+    """The papers a counting query counts: its COUNT(?p) turned into SELECT DISTINCT ?p over the same WHERE block
+    (grouping, order and limit dropped). Empty if it counts something else or the new query fails."""
+    from astrokg.sparql import run_query                             # here: sparql imports pydantic-ai, view should not
+    count = re.search(r"COUNT\s*\(\s*(?:DISTINCT\s+)?\?(\w+)\s*\)", query, re.I)
+    select, where = re.search(r"\bSELECT\b", query, re.I), re.search(r"\bWHERE\b", query, re.I)
+    if not (count and select and where) or where.start() < select.start():
+        return set()
+    listing = query[:select.start()] + f"SELECT DISTINCT ?{count.group(1)} " + query[where.start():query.rindex("}") + 1]
+    try:
+        _, rows = run_query(listing, g)
+    except Exception:
+        return set()
+    return {r[0] for r in rows if isinstance(r[0], URIRef) and (r[0], RDF.type, AK.Paper) in g}
+
+
 def papers_behind(query: str, rows, g: Graph) -> tuple[list, set, list]:
-    """The papers behind an answer: the papers the answer lists, if it lists any (exact); else papers linked to
-    something the question names and, if the answer has sources or experiments, to one of those (a heuristic).
-    Returns (papers, nodes, links)."""
+    """The papers behind an answer: the papers the answer lists, if it lists any (exact); for a count of papers, the
+    counted papers (exact); else papers linked to something the question names and, if the answer has sources or
+    experiments, to one of those (a heuristic). Returns (papers, nodes, links)."""
     asked, answered = nodes_in_query(query, g), nodes_in_answer(rows, g)
     links = [AK.usesDataFrom, AK.studies] + ([AK.mentions] if "ak:mentions" in query else [])
     listed = {v for row in rows for v in row if isinstance(v, URIRef) and (v, RDF.type, AK.Paper) in g}
+    if not listed and not answered:                  # e.g. "how many papers use IceCube data, although INSPIRE ...?"
+        listed = counted_papers(query, g)
     if listed:                                       # e.g. "which papers use neutrino data?": a messenger, no node
         nodes = asked | answered or {e for p in listed for e in g.objects(p, AK.usesDataFrom)}
         return sorted(listed), nodes, links

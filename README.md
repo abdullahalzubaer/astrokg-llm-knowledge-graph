@@ -71,7 +71,7 @@ endpoints in [`endpoints.yaml`](endpoints.yaml) are the ones used for the benchm
 
 - INSPIRE's label is the correct answer in Q1, but it names a paper's main experiment only: some "errors" are right.
 - Q2 has a ceiling: several models answer every question, so it cannot rank the strongest ones.
-- Small, hand-written test sets; more in [`RESEARCH.md`](RESEARCH.md).
+- Small test sets (the Q2 questions written with Claude's help); more in [`RESEARCH.md`](RESEARCH.md).
 
 ## Data and licence
 

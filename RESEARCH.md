@@ -10,7 +10,7 @@ then measure how well different LLMs do each step: LLM-based information retriev
 | # | Question | Measured by |
 |---|---|---|
 | Q1 | How well do LLMs extract experiments and messengers from abstracts? | precision / recall / F1 vs INSPIRE labels |
-| Q2 | How well do LLMs turn natural-language questions into SPARQL? | execution accuracy on 30 hand-written questions (10 easy, 10 medium, 10 hard) |
+| Q2 | How well do LLMs turn natural-language questions into SPARQL? | execution accuracy on 30 questions written with Claude's help (10 easy, 10 medium, 10 hard) |
 | Q3 | Does a small QLoRA fine-tuned model come close to large models on Q1? (future work) | same F1 as Q1 |
 
 ## Data (step 1)
@@ -72,6 +72,6 @@ Steps are numbered in the order they run; each benchmark belongs to the step it 
 - Abstracts only, no full text. 32 of 1,050 papers name none of their labelled experiments in title or abstract: hard to extract.
 - 2/3 are conference proceedings (short, written by the collaboration); journal papers are the minority.
 - Papers chosen per collaboration, so the sample is not representative of astro-ph.HE.
-- Q2: 30 self-written test questions (written with Claude Opus 5.5 (effort high) in Claude Code, checked by the owner and an independent count);
+- Q2: 30 self-written test questions (written with Claude Opus 5.5 (effort high) in Claude Code, checked by an independent count; not yet by a domain expert);
   a correct query on a wrong graph fact still gives a wrong answer; names the graph lacks (typos, "M1") find nothing.
   Details: `docs/step4_questions.md`, W1–W6.

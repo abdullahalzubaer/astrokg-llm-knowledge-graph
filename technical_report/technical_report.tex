@@ -2,6 +2,8 @@
 %% Build: .venv/bin/python scripts/make_report.py && cd technical_report && latexmk -pdf technical_report.tex
 \documentclass[sigconf,nonacm]{acmart}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
 \usepackage{enumitem}
 \usepackage{tikz}
 \usepackage{listings}
@@ -126,10 +128,27 @@ Method & Precision & Recall & F1 & s/paper \\
 high-energy physics, labels many collaboration papers with the experiment that wrote them; these labels are our
 ground truth. Astroparticle experiments are grouped by their \emph{messenger}, the kind of particle that carries
 information from a source to Earth: neutrinos, gamma rays (very high-energy light) or cosmic rays (charged particles
-such as protons). Through the INSPIRE API, we fetched \nPapers{} papers, 105 for each of \nExperiments{} neutrino,
-gamma-ray and cosmic-ray experiments (IceCube, KM3NeT, ANTARES, H.E.S.S., MAGIC, VERITAS, HAWC, LHAASO, Pierre Auger,
-Fermi-LAT), published in 2016 or later with an abstract of at least 50 words. A random split (seed 42) gives \nTest{}
-test papers for the benchmarks and \nTrain{} train papers kept for fine-tuning in future work.
+such as protons). Through the INSPIRE API, we fetched \nPapers{} papers, the 105 most recent for each of
+\nExperiments{} neutrino, gamma-ray and cosmic-ray experiments (Table~\ref{tab:data}), published in 2016 or later
+with an abstract of at least 50 words. A random split (seed 42) gives \nTest{} test papers for the benchmarks and
+\nTrain{} train papers kept for fine-tuning in future work.
+
+\begin{table}[t]
+\caption{The dataset: \nPapers{} INSPIRE-HEP papers, the 105 most recent per experiment with an abstract of at
+least 50 words (median \nWordsMedian{} words); \nTestPerExp{} per experiment for testing (\nTest{}), the rest for
+training (\nTrain{}). Conf.: conference papers. INSPIRE's experiment labels are the correct answers; \nMultiGold{} papers have more than one.}
+\label{tab:data}
+\small
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+Experiment & Messenger & Years & Conf. & Article \\
+\midrule
+\tabinput{generated/dataset_table.tex}
+\midrule
+Total & & \nYearFirst--\nYearLast & \nConference & \nArticle \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Extraction.} To become part of a graph, an answer must have a fixed form. Each model therefore gets one
 call per paper with instructions (prompt in Appendix~\ref{sec:prompt-extract}), title and abstract, and the JSON schema that its answer must follow (JSON mode,
@@ -162,10 +181,13 @@ use. They should also be extracted once and then queried many times without an L
 be readable by others and by standard tools. We therefore store them as a knowledge graph (Figure~\ref{fig:kg}):
 papers, experiments and sources are nodes, and each fact is a link between two of them (a paper \emph{uses data from}
 an experiment, a paper \emph{studies} a source). It uses the standards for research data rather than a custom
-database: RDF (built with rdflib), each paper identified by its INSPIRE address, the experiment vocabulary written in
-SKOS,\footnote{SKOS: \url{https://www.w3.org/2004/02/skos/}} and source names unified with the SIMBAD astronomical
-database,\footnote{SIMBAD: \url{https://simbad.cds.unistra.fr/simbad/}} so that ``Crab'' and ``Crab Nebula'' become
-one node with one identifier. The graph holds the answers of the best model in Q1 (\qOneBestModel) for all
+database: RDF, the W3C standard that writes each fact as a triple (subject, link, object) with global addresses (built with rdflib and saved as one Turtle file), each paper identified by its INSPIRE address (e.g.\ \url{inspirehep.net/literature/1897515}), so anyone can open the paper and link to it. Papers spell the same thing in different ways, so every spelling must
+lead to one node. The 10 experiments form a hand-made vocabulary that lists the official name and the other spellings
+of each (e.g.\ ``H.E.S.S.'', ``HESS''), written in SKOS, the W3C standard for
+vocabularies;\footnote{SKOS: \url{https://www.w3.org/2004/02/skos/}} source names are matched with SIMBAD, the
+astronomers' reference database of sky objects, which knows all names of an object and gives it one
+identifier,\footnote{SIMBAD: \url{https://simbad.cds.unistra.fr/simbad/}} so that ``Crab'' and ``Crab Nebula''
+become one node. The graph holds the answers of the best model in Q1 (\qOneBestModel) for all
 \nPapers{} papers.
 
 \begin{figure}[t]
@@ -247,7 +269,8 @@ on a university endpoint, it was chosen to build the graph.
 \section{Q2: questions in plain English to SPARQL}\label{sec:q2}
 
 \paragraph{Test.} \nQuestions{} questions\footnote{Synthetic questions, written with Claude Opus 5.5 (effort high) in
-Claude Code; listed in \code{questions/q2\_v1.yaml}.} were written before any model run, \nQuestionsLevel{} per level by a fixed
+Claude Code; listed in \code{questions/q2\_v1.yaml}.} were written before any model run (all listed in
+Table~\ref{tab:questions}, Appendix~\ref{sec:questions}), \nQuestionsLevel{} per level by a fixed
 rule (easy: a single lookup; medium: one hurdle, such as finding a source by name, a count per group or a top list;
 hard: two or more, or ``not'', ``at least $N$'', two paths that must meet). Each correct query was checked against a
 second count from the raw files, without the graph.\footnote{\code{scripts/04\_check\_questions.py} reads the
@@ -341,5 +364,25 @@ schema of the answer (\code{src/astrokg/schema.py}).
 The instructions below are sent with the user's question.
 
 \lstinputlisting{../prompts/sparql_v1.md}
+
+\section{Q2 test questions}\label{sec:questions}
+Table~\ref{tab:questions} lists the \nQuestions{} questions of Q2, as each model received them.
+
+\begin{table}[!htbp]
+\caption{The \nQuestions{} Q2 test questions in plain English, \nQuestionsLevel{} per level (easy: a single lookup;
+medium: one hurdle; hard: two or more), written before any model run (\code{questions/q2\_v1.yaml}).}
+\label{tab:questions}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\newcommand{\qidw}{1.6em}\newcommand{\qtextw}{0.7\columnwidth}
+\begin{tabular}{@{}l l@{}}
+\toprule
+Level & \begin{tabular}{@{}p{\qidw}p{\qtextw}@{}}ID & Question\end{tabular} \\
+\midrule
+\tabinput{generated/questions_table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \end{document}
