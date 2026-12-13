@@ -1,7 +1,8 @@
 """Interactive pictures of parts of the graph (pyvis), used by scripts/visualize.py and the demo app (app.py).
 
 Two pictures: the neighbourhood of one source or experiment (its papers and what they link to), and the papers
-behind an answer (the papers that link what the question names to what the answer returns).
+behind an answer (the papers the answer lists, or else the papers that link what the question names to what the
+answer returns).
 """
 
 import html
@@ -101,10 +102,15 @@ def nodes_in_answer(rows, g: Graph) -> set:
 
 
 def papers_behind(query: str, rows, g: Graph) -> tuple[list, set, list]:
-    """The papers behind an answer: papers linked to something the question names and, if the answer has sources or
-    experiments, to one of those. Returns (papers, nodes, links). A heuristic for the picture, not a proof."""
+    """The papers behind an answer: the papers the answer lists, if it lists any (exact); else papers linked to
+    something the question names and, if the answer has sources or experiments, to one of those (a heuristic).
+    Returns (papers, nodes, links)."""
     asked, answered = nodes_in_query(query, g), nodes_in_answer(rows, g)
     links = [AK.usesDataFrom, AK.studies] + ([AK.mentions] if "ak:mentions" in query else [])
+    listed = {v for row in rows for v in row if isinstance(v, URIRef) and (v, RDF.type, AK.Paper) in g}
+    if listed:                                       # e.g. "which papers use neutrino data?": a messenger, no node
+        nodes = asked | answered or {e for p in listed for e in g.objects(p, AK.usesDataFrom)}
+        return sorted(listed), nodes, links
     linked = lambda nodes: {p for n in nodes for pred in links for p in g.subjects(pred, n)}
     if asked and answered:
         papers = linked(asked) & linked(answered)
