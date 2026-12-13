@@ -31,8 +31,8 @@
 \begin{abstract}
 Physicists look for papers by the experiments whose data they use and the sky objects they study, but a search for
 names cannot tell a paper's own data from a mere mention. This report asks whether large language models (LLMs) can
-extract these facts from abstracts reliably enough to build a knowledge graph, and whether LLMs can then answer
-questions about the graph in natural language e.g. English. \nModels{} LLMs read the title and abstract of \nTest{} papers from
+extract these facts from abstracts reliably enough to build a knowledge graph, and whether LLMs can then turn
+questions in plain English into SPARQL queries that answer them from the graph. \nModels{} LLMs read the title and abstract of \nTest{} papers from
 INSPIRE-HEP (\url{https://inspirehep.net}) and return, as validated JSON, the experiments whose data each paper uses.
 Against INSPIRE's curated labels, the best model (\qOneBestModel) reaches F1 \qOneBestF; a text search for the
 experiment names reaches \qOneBaseF. The LLMs gain through precision: they separate a paper's own data from a
